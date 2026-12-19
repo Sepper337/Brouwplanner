@@ -73,6 +73,7 @@
 		2161F2BEEF040217979422B9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkbookEngineTests.swift"; sourceTree = "<group>"; };
 		0FBFE975469992B665D863B9 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "export_workbook.py"; sourceTree = "<group>"; };
 		23CD2F38276E763C3F7C25C0 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_assets.py"; sourceTree = "<group>"; };
+		7A275C539BFDCAF64E666B8A = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_design.py"; sourceTree = "<group>"; };
 		33F0068C0823B1DE4BD7D883 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_project.py"; sourceTree = "<group>"; };
 		5B1CDBF5A7120CD7887D281E = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "verify_project.py"; sourceTree = "<group>"; };
 		87FAE92849398C5B361976D6 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "verify_workbook.py"; sourceTree = "<group>"; };
@@ -154,6 +155,7 @@
 		75FBBBA9798CC24E7D28C780 = {isa = PBXGroup; path = Tools; sourceTree = "<group>"; children = (
 			0FBFE975469992B665D863B9,
 			23CD2F38276E763C3F7C25C0,
+			7A275C539BFDCAF64E666B8A,
 			33F0068C0823B1DE4BD7D883,
 			5B1CDBF5A7120CD7887D281E,
 			87FAE92849398C5B361976D6,

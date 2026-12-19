@@ -69,6 +69,31 @@ def main():
         if (width, height) != (1024, 1024):
             errors.append(f"App-icoon heeft verkeerd formaat: {width}x{height}")
 
+    design_files = {
+        "01-recepten.png": (780, 1688),
+        "02-recept.png": (780, 1688),
+        "03-brouwstaat.png": (780, 1688),
+        "04-catalogus.png": (780, 1688),
+        "05-hulp.png": (780, 1688),
+        "overzicht.png": (2040, 944),
+        "overzicht-full.png": (4080, 1888),
+    }
+    design_document = (ROOT / "Design/DESIGN.md").read_text()
+    for name, expected_size in design_files.items():
+        path = ROOT / "Design" / name
+        if not path.is_file():
+            errors.append(f"Designbestand ontbreekt: {name}")
+            continue
+        data = path.read_bytes()
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"Designbestand is geen geldige PNG: {name}")
+            continue
+        size = struct.unpack(">II", data[16:24])
+        if size != expected_size:
+            errors.append(f"Verkeerd formaat voor {name}: {size}, verwacht {expected_size}")
+        if f"]({name})" not in design_document:
+            errors.append(f"Designbestand wordt niet in DESIGN.md getoond: {name}")
+
     if errors:
         print("Projectcontrole mislukt:")
         for error in errors:
@@ -80,6 +105,7 @@ def main():
         "appSources": len(list((ROOT / "Brouwplanner").rglob("*.swift"))),
         "testSources": len(list((ROOT / "BrouwplannerTests").rglob("*.swift"))),
         "formulas": formula_count,
+        "designImages": len(design_files),
         "scheme": scheme_path.name,
     }, indent=2))
 
