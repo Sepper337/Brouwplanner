@@ -1,1 +1,79 @@
 # Brouwplanner
+
+Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F vervangt. De app werkt volledig lokaal, zonder account, netwerkdienst of externe Swift-packages.
+
+## Functionaliteit
+
+- Meerdere recepten met automatisch lokale opslag, dupliceren en verwijderen.
+- Alle invoervelden van de Planner en de printbare Brouwtabel.
+- Mouten, granen, suikers, extracten, hop, kruiden, brouwzouten en additieven.
+- Maischschema's, water- en volumeberekeningen, high-gravity-correcties en rendement.
+- EBC-kleur, IBU, SG, °Plato en Brix, inclusief refractometercorrecties.
+- Giststarters, vergistingsgraad, alcohol, restsuiker en bottelsuiker.
+- Flesvoorraad, brouwlogboek, notities en een brouwstaat voor AirPrint en delen.
+- Doorzoekbare catalogus met 54 bieren, 43 mouten/granen, 28 suikers/extracten, 45 hopsoorten, 106 gisten en 29 additieven.
+- Oorspronkelijke cel-toelichtingen, invoervalidaties en eenhedenomrekening.
+
+## Openen en bouwen
+
+Vereisten: een Mac met Xcode 16 of nieuwer. De deployment target is iOS 17.0.
+
+1. Open `Brouwplanner.xcodeproj` in Xcode.
+2. Kies het scheme **Brouwplanner** en een iPhone-simulator.
+3. Kies bij **Signing & Capabilities** je eigen Apple-team voor een fysiek toestel.
+4. Druk op **Run** of **Cmd+R**.
+5. Draai de tests met **Cmd+U**.
+
+Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bundle-ID naar keuze en het gebruikelijke Apple-reviewproces nodig. Die stappen zijn niet in deze repository uitgevoerd.
+
+## Architectuur
+
+- `Brouwplanner/Engine/WorkbookEngine.swift` evalueert de werkmapformules met celverwijzingen, named ranges, bereiken en formule-overschrijvingen.
+- `Brouwplanner/Engine/FormulaParser.swift` ondersteunt de operatoren en functies die deze werkmap gebruikt: `IF`, `VLOOKUP`, `LOOKUP`, `SUM`, `ISNUMBER`, `INT`, `TANH`, `PI` en de native vervanging van `SetRGB`.
+- `Brouwplanner/Resources/workbook.json` bevat alle cellen, 563 formules, 79 named ranges, 37 toelichtingen en 27 validaties. Het oorspronkelijke Excel-bestand is tijdens gebruik niet nodig.
+- `Brouwplanner/Models/AppModel.swift` koppelt de native schermen aan de rekenkern en receptopslag.
+- `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten als JSON in de Application Support-map van de app.
+- `Brouwplanner/Views/` bevat de SwiftUI-schermen en de AirPrint-brouwstaat.
+
+De rekenkern is specifiek voor deze werkmap en is geen algemene Excel-vervanger.
+
+## Verificatie
+
+Voer de onafhankelijke formulecontrole uit met:
+
+```bash
+python3 Tools/verify_workbook.py Brouwplanner/Resources/workbook.json
+```
+
+De controle evalueert alle 563 formules en vergelijkt ze met de door Excel opgeslagen resultaten. Alle 562 standaardformules komen overeen. `Planner!Y17` is het enige bewuste verschil: de oude `SetRGB`-macro gaf `#NAME?` in het XLSX-bestand en wordt nu native als RGBA-kleur berekend.
+
+Aanvullende controles:
+
+```bash
+python3 -m py_compile Tools/*.py
+python3 Tools/verify_project.py
+```
+
+De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen en lokale opslag.
+
+Deze Linux-omgeving heeft geen Swift-toolchain of Xcode. Daarom is `xcodebuild` hier niet uitgevoerd; de Xcode-build en XCTest-suite moeten op een Mac worden gedraaid.
+
+## Gegevens opnieuw genereren
+
+De gegenereerde bestanden zijn bewust ingecheckt zodat de app direct in Xcode open kan. Na een wijziging in de bronwerkmap:
+
+```bash
+python3 Tools/export_workbook.py "/pad/naar/brouwplanner.xlsx" Brouwplanner/Resources/workbook.json
+python3 Tools/verify_workbook.py Brouwplanner/Resources/workbook.json
+python3 Tools/generate_assets.py
+python3 Tools/generate_project.py
+python3 Tools/verify_project.py
+```
+
+`generate_project.py` overschrijft `project.pbxproj` en het gedeelde scheme. Handmatige wijzigingen in die gegenereerde bestanden gaan daarbij verloren.
+
+## Privacy en bronvermelding
+
+Recepten verlaten het toestel niet. Er is geen analytics, advertising of cloudsynchronisatie ingebouwd.
+
+De bronwerkmap vermeldt R. Baert, Reynaert Wijn & Biergilde en Herman H. voor het tekstbestand/tabel VHF; deze vermeldingen zijn ook in de geëxporteerde werkmapgegevens bewaard.
