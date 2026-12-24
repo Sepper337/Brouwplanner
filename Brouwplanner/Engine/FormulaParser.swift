@@ -188,7 +188,7 @@ private struct FormulaLexer {
             break
         }
         let text = String(characters[start..<position])
-        guard let value = Double(text) else {
+        guard let value = Double(text), value.isFinite else {
             throw FormulaParseError.invalidNumber(text)
         }
         return value

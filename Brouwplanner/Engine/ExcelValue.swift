@@ -52,11 +52,15 @@ indirect enum ExcelValue: Equatable {
         case .empty:
             return 0
         case .number(let value):
-            return value
+            return value.isFinite ? value : nil
         case .bool(let value):
             return value ? 1 : 0
         case .string(let value):
-            return Double(value.trimmingCharacters(in: .whitespacesAndNewlines))
+            let normalized = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard let number = Double(normalized), number.isFinite else {
+                return nil
+            }
+            return number
         case .error(_), .range(_):
             return nil
         }
@@ -67,12 +71,12 @@ indirect enum ExcelValue: Equatable {
         case .empty:
             return false
         case .number(let value):
-            return value != 0
+            return value.isFinite ? (value != 0) : nil
         case .bool(let value):
             return value
         case .string(let value):
             let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-            if let number = Double(trimmed) {
+            if let number = Double(trimmed), number.isFinite {
                 return number != 0
             }
             switch trimmed.lowercased() {
@@ -124,6 +128,9 @@ indirect enum ExcelValue: Equatable {
     }
 
     static func formatNumber(_ value: Double) -> String {
+        guard value.isFinite else {
+            return "Ongeldig getal"
+        }
         if value == 0 {
             return "0"
         }
@@ -131,6 +138,12 @@ indirect enum ExcelValue: Equatable {
     }
 
     static func compare(_ lhs: ExcelValue, _ rhs: ExcelValue) -> ComparisonResult? {
+        if case .number(let value) = lhs, !value.isFinite {
+            return nil
+        }
+        if case .number(let value) = rhs, !value.isFinite {
+            return nil
+        }
         if lhs.isError || rhs.isError {
             return nil
         }

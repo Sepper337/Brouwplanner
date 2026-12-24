@@ -2,6 +2,7 @@ import Foundation
 
 struct RecipeStore {
     let fileURL: URL
+    static let maximumBytes = 25 * 1024 * 1024
 
     init(fileURL: URL? = nil) {
         if let fileURL {
@@ -19,7 +20,7 @@ struct RecipeStore {
         guard FileManager.default.fileExists(atPath: fileURL.path) else {
             return []
         }
-        let data = try Data(contentsOf: fileURL)
+        let data = try SecureJSONFile.read(from: fileURL, maxBytes: Self.maximumBytes)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .custom { decoder in
             try Self.decodeDate(from: decoder)
@@ -28,17 +29,16 @@ struct RecipeStore {
     }
 
     func save(_ recipes: [Recipe]) throws {
-        try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: nil)
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .secondsSince1970
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let data = try encoder.encode(recipes)
-        try data.write(to: fileURL, options: .atomic)
+        try SecureJSONFile.write(data, to: fileURL, maxBytes: Self.maximumBytes)
     }
 
     private static func decodeDate(from decoder: Decoder) throws -> Date {
         let container = try decoder.singleValueContainer()
-        if let interval = try? container.decode(Double.self) {
+        if let interval = try? container.decode(Double.self), interval.isFinite {
             return Date(timeIntervalSince1970: interval)
         }
         let text = try container.decode(String.self)

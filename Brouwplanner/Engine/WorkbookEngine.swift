@@ -389,7 +389,8 @@ final class WorkbookEngine {
                 guard let number = value.doubleValue else {
                     return .error("#VALUE!")
                 }
-                components.append(min(255, max(0, Int(number.rounded()))))
+                let clamped = min(255, max(0, number.rounded()))
+                components.append(Int(clamped))
             }
             if components.count == 4 {
                 return .string(String(format: "#%02X%02X%02X%02X", components[0], components[1], components[2], components[3]))
@@ -415,6 +416,9 @@ final class WorkbookEngine {
         }
         let columnValue = scalar(evaluate(arguments[2], currentSheet: currentSheet))
         guard let columnNumber = columnValue.doubleValue else {
+            return .error("#VALUE!")
+        }
+        guard columnNumber.isFinite, columnNumber > 0, columnNumber < Double(Int.max) else {
             return .error("#VALUE!")
         }
         let columnIndex = Int(columnNumber.rounded(.down))

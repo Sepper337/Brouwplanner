@@ -245,7 +245,10 @@ struct CustomIngredient: Identifiable, Codable, Equatable {
             .replacingOccurrences(of: ",", with: ".")
             .replacingOccurrences(of: "%", with: "")
             .replacingOccurrences(of: " ", with: "")
-        return Double(normalized)
+        guard let value = Double(normalized), value.isFinite else {
+            return nil
+        }
+        return value
     }
 
     var validationError: String? {

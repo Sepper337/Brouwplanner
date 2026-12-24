@@ -56,6 +56,8 @@ final class AppModel: ObservableObject {
     let engine: WorkbookEngine
     private let store: RecipeStore
     private let ingredientStore: CustomIngredientStore
+    private var canModifyRecipes = false
+    private var canModifyIngredients = false
 
     var maltOptions: [PickerOption] {
         ingredientOptions(for: .malt)
@@ -111,18 +113,24 @@ final class AppModel: ObservableObject {
         self.engine = resolvedEngine
         var loadedRecipes: [Recipe] = []
         var loadedIngredients: [CustomIngredient] = []
+        var recipesReadable = true
+        var ingredientsReadable = true
         do {
             loadedRecipes = try store.load()
         } catch {
+            recipesReadable = false
             let message = "De opgeslagen recepten konden niet worden gelezen: \(error.localizedDescription)"
             initialLoadError = initialLoadError.map { "\($0)\n\(message)" } ?? message
         }
         do {
             loadedIngredients = try ingredientStore.load()
         } catch {
+            ingredientsReadable = false
             let message = "De eigen ingrediënten konden niet worden gelezen: \(error.localizedDescription)"
             initialLoadError = initialLoadError.map { "\($0)\n\(message)" } ?? message
         }
+        canModifyRecipes = recipesReadable
+        canModifyIngredients = ingredientsReadable
         recipes = loadedRecipes
         customIngredients = loadedIngredients
         selectedRecipeID = loadedRecipes.first?.id
@@ -132,6 +140,9 @@ final class AppModel: ObservableObject {
     }
 
     func createRecipe() {
+        guard requireRecipeMutation() else {
+            return
+        }
         let recipe = Recipe(cells: [CellKey.planner("A1"): .string("Nieuw brouwsel")])
         recipes.insert(recipe, at: 0)
         selectRecipe(recipe.id)
@@ -149,6 +160,9 @@ final class AppModel: ObservableObject {
     }
 
     func duplicateRecipe(_ id: Recipe.ID) {
+        guard requireRecipeMutation() else {
+            return
+        }
         guard let recipe = recipes.first(where: { $0.id == id }) else {
             return
         }
@@ -161,6 +175,9 @@ final class AppModel: ObservableObject {
     }
 
     func deleteRecipe(_ id: Recipe.ID) {
+        guard requireRecipeMutation() else {
+            return
+        }
         recipes.removeAll { $0.id == id }
         if selectedRecipeID == id {
             selectedRecipeID = recipes.first?.id
@@ -172,6 +189,9 @@ final class AppModel: ObservableObject {
 
     @discardableResult
     func saveCustomIngredient(_ ingredient: CustomIngredient) -> Bool {
+        guard requireIngredientMutation() else {
+            return false
+        }
         var candidate = ingredient
         candidate.normalize()
         candidate.updatedAt = Date()
@@ -211,6 +231,9 @@ final class AppModel: ObservableObject {
 
     @discardableResult
     func deleteCustomIngredient(_ id: CustomIngredient.ID) -> Bool {
+        guard requireIngredientMutation() else {
+            return false
+        }
         guard let index = customIngredients.firstIndex(where: { $0.id == id }) else {
             return false
         }
@@ -268,7 +291,7 @@ final class AppModel: ObservableObject {
                     return
                 }
                 let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                if let number = Double(normalized) {
+                if let number = Double(normalized), number.isFinite {
                     self.validationMessage = nil
                     self.updateCell(key, .number(number))
                 } else {
@@ -289,7 +312,7 @@ final class AppModel: ObservableObject {
                     return
                 }
                 let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                if let number = Double(normalized) {
+                if let number = Double(normalized), number.isFinite {
                     self.updateCell(key, .number(number))
                 } else {
                     self.updateCell(key, .string(text))
@@ -313,7 +336,7 @@ final class AppModel: ObservableObject {
                     return
                 }
                 let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                guard let number = Double(normalized) else {
+                guard let number = Double(normalized), number.isFinite else {
                     self.validationMessage = "Voer een geldig percentage in voor \(key)."
                     return
                 }
@@ -525,13 +548,32 @@ final class AppModel: ObservableObject {
 
     private func flexibleStoredValue(_ text: String) -> StoredValue {
         let normalized = text.replacingOccurrences(of: ",", with: ".")
-        if let number = Double(normalized) {
+        if let number = Double(normalized), number.isFinite {
             return .number(number)
         }
         return .string(text)
     }
 
+    private func requireRecipeMutation() -> Bool {
+        guard canModifyRecipes else {
+            saveError = "Wijzigen is uitgeschakeld omdat de bestaande recepten niet konden worden gelezen. Herstel de opslag en herstart de app."
+            return false
+        }
+        return true
+    }
+
+    private func requireIngredientMutation() -> Bool {
+        guard canModifyIngredients else {
+            saveError = "Wijzigen is uitgeschakeld omdat de bestaande ingrediënten niet konden worden gelezen. Herstel de opslag en herstart de app."
+            return false
+        }
+        return true
+    }
+
     private func updateCells(_ updates: [(String, StoredValue?)]) {
+        guard requireRecipeMutation() else {
+            return
+        }
         guard let id = selectedRecipeID, let index = recipes.firstIndex(where: { $0.id == id }) else {
             return
         }
@@ -544,6 +586,9 @@ final class AppModel: ObservableObject {
     }
 
     private func persist() {
+        guard requireRecipeMutation() else {
+            return
+        }
         do {
             try store.save(recipes)
             saveError = nil

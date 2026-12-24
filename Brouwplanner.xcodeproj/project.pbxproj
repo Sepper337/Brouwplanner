@@ -23,6 +23,7 @@
 		4AD4713C161859607F24FCAB = {isa = PBXBuildFile; fileRef = 555CBE0890F352FDF83A7DBB; };
 		A02F2E1ADAB51FADD6B9BA64 = {isa = PBXBuildFile; fileRef = 1E7598BB490C15B2F060A178; };
 		AB3468B2186C715D4967F5A8 = {isa = PBXBuildFile; fileRef = B09BF78A379F644EF4EE7FBC; };
+		5B68CFC642C7A47E60BE4F67 = {isa = PBXBuildFile; fileRef = CCABED73E0684DBF0B973E86; };
 		7B35994AE5DC133BEC6C4CA1 = {isa = PBXBuildFile; fileRef = 370945FAB552ECECA9261985; };
 		6408DE9F0B7A2B7FC0A80FC6 = {isa = PBXBuildFile; fileRef = 595844670D6C2E6BB81B5126; };
 		97EDCFFD1346302EC0F5ABB2 = {isa = PBXBuildFile; fileRef = 4E6FA4EA3D0E7A41BAA961FA; };
@@ -39,6 +40,7 @@
 		80091952F4D6C09419D3E737 = {isa = PBXBuildFile; fileRef = 2125E0932BACA61D089AC6F5; };
 		0B0D91EC7C034AB27B9F93C0 = {isa = PBXBuildFile; fileRef = D580AFF6DA39D040B8BCA4D9; };
 		0EF04E41150586625BAE661D = {isa = PBXBuildFile; fileRef = D6C006856472EB08547B6AF5; };
+		4E5D8161E66B5A1ED429CD47 = {isa = PBXBuildFile; fileRef = 0E317FDC6546B45CFD1A0116; };
 		42B123550F0946E917EF3B84 = {isa = PBXBuildFile; fileRef = 81CC223949353E48C34E3C7E; };
 		276C418BF8701DDAF7C58534 = {isa = PBXBuildFile; fileRef = 2161F2BEEF040217979422B9; };
 		B4C51A02A437B6BCAB1DD058 = {isa = PBXBuildFile; fileRef = 571CD3829D85311D5626CD79; };
@@ -65,6 +67,7 @@
 		555CBE0890F352FDF83A7DBB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkbookOptions.swift"; sourceTree = "<group>"; };
 		1E7598BB490C15B2F060A178 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredientStore.swift"; sourceTree = "<group>"; };
 		B09BF78A379F644EF4EE7FBC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStore.swift"; sourceTree = "<group>"; };
+		CCABED73E0684DBF0B973E86 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SecureJSONFile.swift"; sourceTree = "<group>"; };
 		370945FAB552ECECA9261985 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetView.swift"; sourceTree = "<group>"; };
 		595844670D6C2E6BB81B5126 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogView.swift"; sourceTree = "<group>"; };
 		4E6FA4EA3D0E7A41BAA961FA = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CellControls.swift"; sourceTree = "<group>"; };
@@ -79,6 +82,7 @@
 		2125E0932BACA61D089AC6F5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredientTests.swift"; sourceTree = "<group>"; };
 		D580AFF6DA39D040B8BCA4D9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FormulaParserTests.swift"; sourceTree = "<group>"; };
 		D6C006856472EB08547B6AF5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStoreTests.swift"; sourceTree = "<group>"; };
+		0E317FDC6546B45CFD1A0116 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StorageSecurityTests.swift"; sourceTree = "<group>"; };
 		81CC223949353E48C34E3C7E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TestSupport.swift"; sourceTree = "<group>"; };
 		2161F2BEEF040217979422B9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkbookEngineTests.swift"; sourceTree = "<group>"; };
 		0FBFE975469992B665D863B9 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "export_workbook.py"; sourceTree = "<group>"; };
@@ -160,11 +164,13 @@
 		3327624882D6CB974216B83B = {isa = PBXGroup; path = Storage; sourceTree = "<group>"; children = (
 			1E7598BB490C15B2F060A178,
 			B09BF78A379F644EF4EE7FBC,
+			CCABED73E0684DBF0B973E86,
 		); };
 		092DEE1B9E766B1416E25C03 = {isa = PBXGroup; path = BrouwplannerTests; sourceTree = "<group>"; children = (
 			2125E0932BACA61D089AC6F5,
 			D580AFF6DA39D040B8BCA4D9,
 			D6C006856472EB08547B6AF5,
+			0E317FDC6546B45CFD1A0116,
 			81CC223949353E48C34E3C7E,
 			2161F2BEEF040217979422B9,
 		); };
@@ -226,6 +232,7 @@
 			4AD4713C161859607F24FCAB,
 			A02F2E1ADAB51FADD6B9BA64,
 			AB3468B2186C715D4967F5A8,
+			5B68CFC642C7A47E60BE4F67,
 			7B35994AE5DC133BEC6C4CA1,
 			6408DE9F0B7A2B7FC0A80FC6,
 			97EDCFFD1346302EC0F5ABB2,
@@ -242,6 +249,7 @@
 			80091952F4D6C09419D3E737,
 			0B0D91EC7C034AB27B9F93C0,
 			0EF04E41150586625BAE661D,
+			4E5D8161E66B5A1ED429CD47,
 			42B123550F0946E917EF3B84,
 			276C418BF8701DDAF7C58534,
 		); runOnlyForDeploymentPostprocessing = 0; };

@@ -7,10 +7,18 @@ struct BeerColor {
     let alpha: Int
 
     init(engine: WorkbookEngine) {
-        red = Int(engine.double(forKey: CellKey.planner("Y5")) ?? 255)
-        green = Int(engine.double(forKey: CellKey.planner("Y8")) ?? 255)
-        blue = Int(engine.double(forKey: CellKey.planner("Y11")) ?? 255)
-        alpha = Int(engine.double(forKey: CellKey.planner("Y14")) ?? 255)
+        red = Self.channel(engine.double(forKey: CellKey.planner("Y5")))
+        green = Self.channel(engine.double(forKey: CellKey.planner("Y8")))
+        blue = Self.channel(engine.double(forKey: CellKey.planner("Y11")))
+        alpha = Self.channel(engine.double(forKey: CellKey.planner("Y14")))
+    }
+
+    private static func channel(_ value: Double?) -> Int {
+        guard let value, value.isFinite else {
+            return 255
+        }
+        let clamped = min(255, max(0, value.rounded()))
+        return Int(clamped)
     }
 
     var color: Color {

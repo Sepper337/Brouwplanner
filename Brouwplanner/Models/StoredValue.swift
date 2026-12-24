@@ -34,7 +34,7 @@ enum StoredValue: Codable, Equatable {
             self = .empty
             return
         }
-        if let value = try? container.decode(Double.self, forKey: .number) {
+        if let value = try? container.decode(Double.self, forKey: .number), value.isFinite {
             self = .number(value)
             return
         }
@@ -81,6 +81,9 @@ enum StoredValue: Codable, Equatable {
         case .empty:
             break
         case .number(let value):
+            guard value.isFinite else {
+                throw EncodingError.invalidValue(value, .init(codingPath: container.codingPath, debugDescription: "Niet-eindig getal"))
+            }
             try container.encode(value, forKey: .number)
         case .string(let value):
             try container.encode(value, forKey: .string)
@@ -99,7 +102,13 @@ enum StoredValue: Codable, Equatable {
         guard let nested = try? container.nestedContainer(keyedBy: AssociatedValueKey.self, forKey: key) else {
             return nil
         }
-        return try? nested.decode(T.self, forKey: .value)
+        guard let value = try? nested.decode(T.self, forKey: .value) else {
+            return nil
+        }
+        if let number = value as? Double, !number.isFinite {
+            return nil
+        }
+        return value
     }
 
     var text: String {

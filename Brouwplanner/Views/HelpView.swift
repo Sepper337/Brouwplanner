@@ -113,9 +113,13 @@ struct UnitConvertersView: View {
 
     private func converted(_ text: String, using transformation: (Double) -> Double) -> String {
         let normalized = text.replacingOccurrences(of: ",", with: ".")
-        guard let value = Double(normalized) else {
+        guard let value = Double(normalized), value.isFinite else {
             return "—"
         }
-        return String(format: "%.3f", transformation(value))
+        let result = transformation(value)
+        guard result.isFinite else {
+            return "—"
+        }
+        return String(format: "%.3f", result)
     }
 }
