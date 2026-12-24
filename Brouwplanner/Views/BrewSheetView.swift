@@ -52,7 +52,6 @@ struct BrewSheetView: View {
     private func printSheet() {
         let controller = UIPrintInteractionController.shared
         let formatter = UISimpleTextPrintFormatter(text: BrewSheetText(model: model).make())
-        formatter.perPage = 54
         controller.printFormatter = formatter
         controller.present(animated: true, completionHandler: nil)
     }

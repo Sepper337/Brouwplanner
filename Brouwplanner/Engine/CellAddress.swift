@@ -33,7 +33,7 @@ struct CellAddress: Hashable, CustomStringConvertible {
               let match = regex.firstMatch(in: cleanedAddress, range: NSRange(cleanedAddress.startIndex..., in: cleanedAddress)),
               let columnRange = Range(match.range(at: 1), in: cleanedAddress),
               let rowRange = Range(match.range(at: 2), in: cleanedAddress),
-              let column = columnNumber(String(cleanedAddress[columnRange])),
+              let column = Self.columnNumber(String(cleanedAddress[columnRange])),
               let row = Int(cleanedAddress[rowRange]) else {
             return nil
         }

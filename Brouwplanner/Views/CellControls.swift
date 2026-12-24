@@ -139,6 +139,12 @@ struct CellTextBlock: View {
     let key: String
     let model: AppModel
 
+    init(_ title: String, key: String, model: AppModel) {
+        self.title = title
+        self.key = key
+        self.model = model
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
