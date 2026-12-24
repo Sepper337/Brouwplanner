@@ -109,6 +109,15 @@ def main():
             errors.append("GEBRUIKERSHANDLEIDING.pdf bevat te weinig pagina's")
     if "](GEBRUIKERSHANDLEIDING.pdf)" not in (ROOT / "README.md").read_text():
         errors.append("De README linkt niet naar de PDF van de gebruikershandleiding")
+    if not (ROOT / "SECURITY.md").is_file():
+        errors.append("SECURITY.md ontbreekt")
+    if "](SECURITY.md)" not in (ROOT / "README.md").read_text():
+        errors.append("De README linkt niet naar de securityreview")
+    for path in (ROOT / "Brouwplanner").rglob("*.swift"):
+        source = path.read_text()
+        for forbidden in ["URLSession", "NWConnection", "NSExpression", "WKWebView", "JavaScriptCore"]:
+            if forbidden in source:
+                errors.append(f"Onveilige of buiten scope vallende API {forbidden} in {path.relative_to(ROOT)}")
 
     if errors:
         print("Projectcontrole mislukt:")

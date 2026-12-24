@@ -4,7 +4,7 @@ Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F verv
 
 Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
 
-Bekijk de [designmock-ups en ontwerpkeuzes](Design/DESIGN.md) voor de vijf hoofdschermen en het [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md) voor de nieuwste bedieningsverbeteringen.
+Bekijk de [designmock-ups en ontwerpkeuzes](Design/DESIGN.md) voor de vijf hoofdschermen en het [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md) voor de nieuwste bedieningsverbeteringen. Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
 
 ## Functionaliteit
 
