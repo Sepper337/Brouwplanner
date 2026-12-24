@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Appversie** | 1.0 |
+| **Appversie** | 1.1 |
 | **Systeemvereiste** | iOS 17 of nieuwer |
 | **Taal** | Nederlands |
 | **Gegevensopslag** | Automatisch en lokaal op je iPhone |
@@ -23,7 +23,7 @@
 5. [Recepten beheren](#recepten-beheren)
 6. [Waarden, eenheden en formules](#waarden-eenheden-en-formules)
 7. [Brouwstaat printen en delen](#brouwstaat-printen-en-delen)
-8. [Catalogus en hulp](#catalogus-en-hulp)
+8. [Catalogus, eigen ingrediënten en hulp](#catalogus-eigen-ingrediënten-en-hulp)
 9. [Gegevens, privacy en back-ups](#gegevens-privacy-en-back-ups)
 10. [De app op je iPhone zetten](#de-app-op-je-iphone-zetten)
 11. [Probleemoplossing](#probleemoplossing)
@@ -40,11 +40,11 @@ Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je
 |---|---|
 | Recepten samenstellen en bewerken | Een algemene Excel-editor |
 | Brouwberekeningen en eenheden omrekenen | Een brouwbesturing of sensoren |
-| Ingrediënten opzoeken | Professioneel brouw- of veiligheidsadvies |
+| Ingrediënten opzoeken en eigen ingrediënten beheren | Professioneel brouw- of veiligheidsadvies |
 | Metingen en het brouwlogboek bijhouden | Een cloudback-updienst |
 | Een brouwstaat printen en delen | Het handmatig controleren van je recept |
 
-> **Goed om te weten:** de kern van de app werkt zonder internet. Je receptgegevens verlaten je iPhone niet, tenzij je zelf een brouwstaat deelt of print.
+> **Goed om te weten:** de kern van de app werkt zonder internet. Je recept- en ingrediëntgegevens verlaten je iPhone niet, tenzij je zelf een brouwstaat deelt of print.
 
 ## Snel starten
 
@@ -54,7 +54,8 @@ Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je
 4. Voeg bij **Mouten en granen** je storting toe.
 5. Controleer bij **Voorspelling** de berekende waarden en bij **Water, volumes en rendement** de benodigde hoeveelheden.
 6. Vul de maisch-, hop- en additiefgegevens verder aan.
-7. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
+7. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt met eigenschappen toe te voegen en kies het daarna in het recept.
+8. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
 
 > **Tip:** werk de recepteditor van boven naar beneden af. Zo vul je eerst de gegevens in waarvan latere berekeningen afhankelijk zijn.
 
@@ -65,7 +66,7 @@ Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je
 | **Recepten** | Je brouwsels overzichtelijk houden | Nieuw brouwsel maken, openen, dupliceren en verwijderen |
 | **Recept** | Alles voor één brouwsel invoeren | Ingrediënten, maischschema, metingen, bottelen en notities |
 | **Brouwstaat** | Een compact werkdocument maken | Kerngegevens controleren, via AirPrint printen en als tekst delen |
-| **Catalogus** | Bieren en ingrediënten opzoeken | Zoeken en detailgegevens bekijken |
+| **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, filteren, details bekijken en eigen ingrediënten beheren |
 | **Hulp** | Uitleg en gereedschappen vinden | Eenheden omrekenen, temperaturen en cel-toelichtingen lezen |
 
 ## Een brouwsel van begin tot eind
@@ -107,7 +108,7 @@ Open **Water, volumes en rendement** voor de gedetailleerde berekeningen, zoals 
 | **Suikers en extracten in de kookketel** | 5 regels | Ingrediënt en hoeveelheid, aangevuld met berekende extractwaarden |
 | **Totalen** | Samenvatting | Totale storting, extract en kleur vóór het koken |
 
-Tik op een ingrediëntrij om de keuze- en invoervelden te openen. Lege regels kun je ongebruikt laten.
+Tik op een ingrediëntrij om de keuze- en invoervelden te openen. Lege regels kun je ongebruikt laten. Eigen mouten en suikers herken je aan **(eigen)** achter de naam; hun opbrengst, kleur en vergistingsgegevens worden bij keuze naar het recept gekopieerd.
 
 ### 4. Het maischschema instellen
 
@@ -128,7 +129,7 @@ In **Maischschema** vind je:
 | **Geïsomeriseerd hopextract** | 1 regel | Hoeveelheid en alfazuur van een extract |
 | **Kruiden, brouwzouten en additieven** | 9 regels | Additief, hoeveelheid, tijdstip en eenheid |
 
-Bij hop kun je bij het toevoegmoment een aantal minuten of een tekst zoals **FWH**, **koud** of **gistvat** gebruiken, afhankelijk van het veld en de toelichting.
+Bij hop kun je bij het toevoegmoment een aantal minuten of een tekst zoals **FWH**, **koud** of **gistvat** gebruiken, afhankelijk van het veld en de toelichting. Bij een eigen hopsoort of additief worden alfazuur, vorm, eenheid en advies uit je eigen gegevens overgenomen.
 
 ### 6. Metingen en gisting registreren
 
@@ -157,10 +158,20 @@ Gebruik daarna:
 |---|---|---|
 | **Nieuw brouwsel** | Tik in **Recepten** of **Recept** op **+** | Een nieuw recept wordt gemaakt en geopend |
 | **Openen** | Tik op een recept in de lijst | De recepteditor opent met dat brouwsel |
-| **Dupliceren** | Veeg een recept naar links en tik op **Dupliceer** | Een kopie met “kopie” in de naam wordt gemaakt |
-| **Verwijderen** | Veeg naar links, tik op **Verwijder** en bevestig | Het recept wordt definitief verwijderd |
+| **Dupliceren** | Houd een recept ingedrukt en kies **Dupliceer**, of veeg naar links | Een kopie met “kopie” in de naam wordt gemaakt |
+| **Verwijderen via Wijzig** | Tik linksboven op **Wijzig**, gebruik het verwijdericoon en bevestig | Het recept wordt definitief verwijderd |
+| **Verwijderen via contextmenu of vegen** | Houd het recept ingedrukt of veeg naar links, kies **Verwijder** en bevestig | Het recept wordt definitief verwijderd |
+| **Terug naar de lijst** | Tik in **Recept** linksboven op **Recepten** of rechtsboven op **Gereed** | Je keert terug naar **Recepten** |
 
-De lijst is gesorteerd op recent gewijzigde brouwsels. Wijzigingen worden automatisch bewaard; er is geen aparte opslaanknop.
+De lijst is gesorteerd op recent gewijzigde brouwsels. Wijzigingen worden automatisch bewaard; een aparte opslaanknop is niet nodig.
+
+### Toetsenbord en bevestigingsknoppen
+
+- Tik op **Gereed** rechtsboven het toetsenbord om het toetsenbord te sluiten. Bij scrollbare invoerschermen kun je het toetsenbord ook weg scrollen.
+- **Recepten** en **Gereed** brengen je van de recepteditor terug naar het overzicht.
+- Een catalogusdetail heeft linksboven **Catalogus** om terug te gaan.
+- Een formulier in een sheet heeft **Annuleer** links en **Bewaar** rechts.
+- Een verwijdervraag heeft altijd **Annuleer** en een rode **Verwijder**-knop.
 
 > **Let op:** verwijderen kun je niet in de app ongedaan maken. Controleer daarom bij de bevestigingsvraag of je het juiste brouwsel hebt geselecteerd.
 
@@ -204,17 +215,18 @@ De brouwstaat bevat onder andere brouwgegevens, mouten, suikers, maischschema, h
 
 > **Let op:** een gedeelde of geprinte brouwstaat is een verslag, geen volledige back-up van alle receptgegevens.
 
-## Catalogus en hulp
+## Catalogus, eigen ingrediënten en hulp
 
-### Catalogus doorzoeken
+### Catalogus doorzoeken en filteren
 
 1. Open **Catalogus**.
-2. Tik in het zoekveld en voer een bier of ingrediënt in.
-3. Tik op een resultaat om de detailgegevens te lezen.
+2. Tik in het zoekveld en voer een naam of eigenschap in, zoals `hop`, `alfazuur` of `EBC`.
+3. Gebruik linksboven het menu **Categorie** om eventueel één groep te tonen.
+4. Tik op een resultaat om alle beschikbare detailgegevens te lezen en te selecteren.
 
-Er wordt gezocht in de naam, de subtitel en de detailwaarden, zonder rekening te houden met hoofdletters. Zonder zoekterm zie je alle groepen.
+Er wordt gezocht in de naam, subtitel, eigenschapsnamen en detailwaarden, zonder rekening te houden met hoofdletters. Met **Alle categorieën** en een leeg zoekveld zie je alles.
 
-| Groep | Aantal |
+| Standaardgroep | Aantal |
 |---|---:|
 | Bieren | 54 |
 | Mouten en granen | 43 |
@@ -222,7 +234,40 @@ Er wordt gezocht in de naam, de subtitel en de detailwaarden, zonder rekening te
 | Hop | 45 |
 | Gisten | 106 |
 | Kruiden en additieven | 29 |
-| **Totaal** | **305** |
+| **Totaal standaard** | **305** |
+
+Zodra je eigen ingrediënten bewaart, verschijnt daarnaast de groep **Mijn ingrediënten**. Die groep is niet inbegrepen in de 305 standaarditems.
+
+### Eigen ingrediënt toevoegen
+
+1. Open **Catalogus** en tik rechtsboven op **+**.
+2. Geef een unieke naam en kies een categorie.
+3. Vul de eigenschappen in. Velden met `*` zijn verplicht voor een betrouwbare berekening.
+4. Tik rechtsboven op **Bewaar**. Met **Annuleer** verwerp je de wijzigingen.
+
+| Categorie | Verplichte velden | Optionele informatie |
+|---|---|---|
+| **Mout of graan** | Opbrengst, kleur en vergistingscorrectie | Notities |
+| **Suiker of extract** | Opbrengst, kleur en vergistbaarheid | Notities |
+| **Hop** | Alfazuur en vorm | Eigenschappen, vervangers, biertype en notities |
+| **Gist** | SVG op mout, SVG op suiker, adviestemperatuur en korrel/vloeibaar | Notities en gistomschrijving |
+| **Additief** | Eenheid | Advies en notities |
+| **Bier** | Geen verplichte velden | °Plato, SG, alcohol, EBC, IBU en notities |
+
+Gebruik een komma of punt voor decimalen. Bij gist mag de temperatuur ook een bereik zijn, bijvoorbeeld `18...22`. De categorie **Bier** is bedoeld voor je eigen catalogus en verschijnt niet als ingrediëntkeuze in een recept.
+
+### Eigen ingrediënten gebruiken en beheren
+
+Open in **Recept** de bijbehorende ingrediëntrij en kies de naam met **(eigen)** erachter:
+
+- Bij mout en suiker worden opbrengst, kleur en vergistingscorrectie of vergistbaarheid naar de berekening gekopieerd.
+- Bij hop worden alfazuur, vorm en eigenschappen overgenomen.
+- Bij hoofdgist worden vergistingsgegevens, temperatuur, vorm en omschrijving toegepast; bij bottelgist wordt de omschrijving overgenomen.
+- Bij een additief worden eenheid en advies overgenomen.
+
+De app herstelt de oorspronkelijke formules wanneer je daarna een standaardingrediënt kiest. Bij een eigen ingrediënt betekent **Herstel ingrediëntenwaarden** dat de eigen eigenschappen opnieuw worden toegepast. Controleer na het kiezen van een eigen ingrediënt de voorspelling en vul de hoeveelheid in.
+
+Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Verwijder ingrediënt**. Eigenschappen worden bij keuze naar een recept gekopieerd: latere wijzigingen aan het ingrediënt veranderen bestaande recepten niet automatisch. Wissel zo nodig eerst naar een ander ingrediënt en kies het eigen ingrediënt opnieuw om nieuwe waarden toe te passen. Bij het verwijderen van een eigen ingrediënt behouden bestaande recepten de al gekopieerde waarden.
 
 ### Hulp en gegevens
 
@@ -239,7 +284,7 @@ Er wordt gezocht in de naam, de subtitel en de detailwaarden, zonder rekening te
 
 ### Wat gebeurt er met je gegevens?
 
-- Recepten en metingen worden automatisch in de lokale opslag van de app bewaard.
+- Recepten, metingen en eigen ingrediënten worden automatisch in de lokale opslag van de app bewaard.
 - Je hebt geen account nodig. De app bevat geen analyse- of advertentiediensten en geen cloudsynchronisatie.
 - Het oorspronkelijke Excel-bestand is tijdens normaal gebruik niet nodig.
 - Delen en printen gebeurt alleen wanneer jij daarvoor kiest.
@@ -272,7 +317,10 @@ Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7
 | Een getal wordt niet geaccepteerd | Staan er letters of eenheden in het veld? | Gebruik alleen het getal; een komma of punt mag als decimaal |
 | Een berekende waarde is rood of onlogisch | Zijn verplichte velden leeg of onrealistisch? | Controleer de invoer en gebruik waar beschikbaar **Herstel formule of standaard** |
 | Diagnostiek verschijnt in **Hulp** | Welke cel of formule wordt genoemd? | Noteer de melding en controleer die cel en zijn afhankelijkheden |
-| De catalogus toont geen resultaten | Is de zoekterm te lang of anders gespeld? | Wis het zoekveld of gebruik een korter deel van de naam |
+| De catalogus toont geen resultaten | Is de zoekterm te lang of staat er een categoriefilter aan? | Wis het zoekveld, kies **Alle categorieën** of gebruik een korter deel van de naam |
+| Het toetsenbord blijft over de invoer staan | Is de Gereed-balk zichtbaar? | Tik op **Gereed** of scroll de invoer interactief |
+| Een eigen ingrediënt ontbreekt in het recept | Kloppen categorie en verplichte eigenschappen? | Open de catalogusdetail en controleer de gegevens met **Wijzig ingrediënt** |
+| Een eigen ingrediënt geeft een onlogische voorspelling | Zijn hoeveelheid en eigenschappen realistisch ingevuld? | Controleer opbrengst, kleur, vergistingsgegevens, alfazuur en eenheden |
 | AirPrint vindt geen printer | Staan iPhone en printer op hetzelfde wifi-netwerk? | Controleer de printer en kies anders **Deel brouwstaat** |
 | Opslaan mislukt | Is er voldoende vrije opslagruimte? | Lees de melding onder **Opslag of gegevens**, maak ruimte en probeer opnieuw |
 | Een recept is per ongeluk verwijderd | Is er een recente apparaatback-up? | Herstellen is in de app niet mogelijk; gebruik een back-up |
@@ -291,6 +339,14 @@ Nee. De benodigde cellen, formules, tabellen en toelichtingen zitten in de app.
 **Kan ik meerdere recepten bewaren?**
 
 Ja. Maak zoveel brouwsels als je nodig hebt en wissel er via **Recepten** tussen.
+
+**Kan ik eigen ingrediënten toevoegen?**
+
+Ja. Gebruik **Catalogus → +**, kies een categorie en vul de eigenschappen in. Eigen ingrediënten worden net als recepten alleen lokaal bewaard.
+
+**Wijzigt een bestaand recept als ik een eigen ingrediënt later bewerk?**
+
+Nee. De eigenschappen worden bij keuze naar het recept gekopieerd. Wissel zo nodig naar een ander ingrediënt en kies het eigen ingrediënt opnieuw als je gewijzigde waarden in een bestaand recept wilt toepassen.
 
 **Kan ik een formule overschrijven?**
 

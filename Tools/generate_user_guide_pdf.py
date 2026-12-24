@@ -346,12 +346,14 @@ class Renderer:
             y -= 30
         page.rect(LEFT, 196, CONTENT_WIDTH, 82, AMBER_LIGHT)
         page.rect(LEFT, 196, 4, 82, AMBER)
-        quote = wrap_segments(parse_inline("De kern werkt zonder internet. Je recepten blijven lokaal op je iPhone."), CONTENT_WIDTH - 28, 10)
+        quote = wrap_segments(parse_inline("De kern werkt zonder internet. Je recepten en eigen ingrediënten blijven lokaal op je iPhone."), CONTENT_WIDTH - 28, 10)
         y = 252
         for tokens in quote:
             page.rich_line(LEFT + 16, y, tokens, 10, TEXT)
             y -= 14
-        page.text(LEFT, 82, "Versie 1.0  •  Nederlands", 8, "F1", MUTED)
+        version = next((value for label, value in self.cover["metadata"] if label == "Appversie"), "1.0")
+        language = next((value for label, value in self.cover["metadata"] if label == "Taal"), "Nederlands")
+        page.text(LEFT, 82, f"Versie {version}  •  {language}", 8, "F1", MUTED)
 
     def render(self):
         for block in self.blocks:

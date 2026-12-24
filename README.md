@@ -4,18 +4,20 @@ Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F verv
 
 Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
 
-Bekijk de [designmock-ups en ontwerpkeuzes](Design/DESIGN.md) voor de vijf hoofdschermen.
+Bekijk de [designmock-ups en ontwerpkeuzes](Design/DESIGN.md) voor de vijf hoofdschermen en het [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md) voor de nieuwste bedieningsverbeteringen.
 
 ## Functionaliteit
 
-- Meerdere recepten met automatisch lokale opslag, dupliceren en verwijderen.
+- Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
+- Consistente Terug/Gereed-navigatie en een Gereed-toetsenbordbalk.
+- Eigen ingrediënten met categorie-specifieke eigenschappen, lokale opslag, zoeken, filteren, bewerken en verwijderen.
 - Alle invoervelden van de Planner en de printbare Brouwtabel.
 - Mouten, granen, suikers, extracten, hop, kruiden, brouwzouten en additieven.
 - Maischschema's, water- en volumeberekeningen, high-gravity-correcties en rendement.
 - EBC-kleur, IBU, SG, °Plato en Brix, inclusief refractometercorrecties.
 - Giststarters, vergistingsgraad, alcohol, restsuiker en bottelsuiker.
 - Flesvoorraad, brouwlogboek, notities en een brouwstaat voor AirPrint en delen.
-- Doorzoekbare catalogus met 54 bieren, 43 mouten/granen, 28 suikers/extracten, 45 hopsoorten, 106 gisten en 29 additieven.
+- Doorzoekbare en filterbare catalogus met 54 bieren, 43 mouten/granen, 28 suikers/extracten, 45 hopsoorten, 106 gisten, 29 additieven en je eigen ingrediënten.
 - Oorspronkelijke cel-toelichtingen, invoervalidaties en eenhedenomrekening.
 
 ## Openen en bouwen
@@ -37,6 +39,7 @@ Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bund
 - `Brouwplanner/Resources/workbook.json` bevat alle cellen, 563 formules, 79 named ranges, 37 toelichtingen en 27 validaties. Het oorspronkelijke Excel-bestand is tijdens gebruik niet nodig.
 - `Brouwplanner/Models/AppModel.swift` koppelt de native schermen aan de rekenkern en receptopslag.
 - `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten als JSON in de Application Support-map van de app.
+- `Brouwplanner/Storage/CustomIngredientStore.swift` bewaart eigen ingrediënten en hun eigenschappen afzonderlijk als lokale JSON.
 - `Brouwplanner/Views/` bevat de SwiftUI-schermen en de AirPrint-brouwstaat.
 
 De rekenkern is specifiek voor deze werkmap en is geen algemene Excel-vervanger.
@@ -58,7 +61,7 @@ python3 -m py_compile Tools/*.py
 python3 Tools/verify_project.py
 ```
 
-De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen en lokale opslag.
+De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
 
 Deze Linux-omgeving heeft geen Swift-toolchain of Xcode. Daarom is `xcodebuild` hier niet uitgevoerd; de Xcode-build en XCTest-suite moeten op een Mac worden gedraaid.
 
@@ -78,6 +81,6 @@ python3 Tools/verify_project.py
 
 ## Privacy en bronvermelding
 
-Recepten verlaten het toestel niet. Er is geen analytics, advertising of cloudsynchronisatie ingebouwd.
+Recepten en eigen ingrediënten verlaten het toestel niet. Er is geen analytics, advertising of cloudsynchronisatie ingebouwd.
 
 De bronwerkmap vermeldt R. Baert, Reynaert Wijn & Biergilde en Herman H. voor het tekstbestand/tabel VHF; deze vermeldingen zijn ook in de geëxporteerde werkmapgegevens bewaard.
