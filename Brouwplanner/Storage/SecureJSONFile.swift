@@ -54,3 +54,54 @@ enum SecureJSONFile {
         try FileManager.default.setAttributes(protection, ofItemAtPath: url.path)
     }
 }
+
+enum StorageDateCoder {
+    static func encode(_ date: Date, to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        let value = BitPatternDate(
+            secondsBitPattern: String(date.timeIntervalSince1970.bitPattern)
+        )
+        try container.encode(value)
+    }
+
+    static func decode(from decoder: Decoder) throws -> Date {
+        let container = try decoder.singleValueContainer()
+        if let value = try? container.decode(BitPatternDate.self) {
+            guard let bitPattern = UInt64(value.secondsBitPattern) else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Ongeldige datum-bitpattern"
+                )
+            }
+            let interval = Double(bitPattern: bitPattern)
+            guard interval.isFinite else {
+                throw DecodingError.dataCorruptedError(
+                    in: container,
+                    debugDescription: "Niet-eindige datum"
+                )
+            }
+            return Date(timeIntervalSince1970: interval)
+        }
+        if let interval = try? container.decode(Double.self), interval.isFinite {
+            return Date(timeIntervalSince1970: interval)
+        }
+        let text = try container.decode(String.self)
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let date = formatter.date(from: text) {
+            return date
+        }
+        formatter.formatOptions = [.withInternetDateTime]
+        if let date = formatter.date(from: text) {
+            return date
+        }
+        throw DecodingError.dataCorruptedError(
+            in: container,
+            debugDescription: "Ongeldige datum: \(text)"
+        )
+    }
+}
+
+private struct BitPatternDate: Codable {
+    let secondsBitPattern: String
+}

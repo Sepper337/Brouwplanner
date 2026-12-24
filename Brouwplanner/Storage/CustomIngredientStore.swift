@@ -23,34 +23,18 @@ struct CustomIngredientStore {
         let data = try SecureJSONFile.read(from: fileURL, maxBytes: Self.maximumBytes)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .custom { decoder in
-            try Self.decodeDate(from: decoder)
+            try StorageDateCoder.decode(from: decoder)
         }
         return try decoder.decode([CustomIngredient].self, from: data)
     }
 
     func save(_ ingredients: [CustomIngredient]) throws {
         let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .secondsSince1970
+        encoder.dateEncodingStrategy = .custom { date, encoder in
+            try StorageDateCoder.encode(date, to: encoder)
+        }
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let data = try encoder.encode(ingredients)
         try SecureJSONFile.write(data, to: fileURL, maxBytes: Self.maximumBytes)
-    }
-
-    private static func decodeDate(from decoder: Decoder) throws -> Date {
-        let container = try decoder.singleValueContainer()
-        if let interval = try? container.decode(Double.self), interval.isFinite {
-            return Date(timeIntervalSince1970: interval)
-        }
-        let text = try container.decode(String.self)
-        let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        if let date = formatter.date(from: text) {
-            return date
-        }
-        formatter.formatOptions = [.withInternetDateTime]
-        if let date = formatter.date(from: text) {
-            return date
-        }
-        throw DecodingError.dataCorruptedError(in: container, debugDescription: "Ongeldige datum: \(text)")
     }
 }

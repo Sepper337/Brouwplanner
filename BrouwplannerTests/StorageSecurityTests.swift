@@ -111,6 +111,33 @@ final class StorageSecurityTests: XCTestCase {
         XCTAssertThrowsError(try FormulaParser.parse("1e999"))
     }
 
+    func testDateBitPatternsRoundTripExactly() throws {
+        let directory = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let createdAt = Date(timeIntervalSince1970: Double(bitPattern: 0x3FF0000000000001))
+        let updatedAt = Date(timeIntervalSince1970: 1_700_000_000.1234567)
+        let ingredient = CustomIngredient(
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            name: "Datumtest",
+            category: .additive,
+            values: [.unit: "g"]
+        )
+        var recipe = Recipe(date: createdAt)
+        recipe.updatedAt = updatedAt
+        let ingredientStore = CustomIngredientStore(
+            fileURL: directory.appendingPathComponent("ingredients.json")
+        )
+        let recipeStore = RecipeStore(
+            fileURL: directory.appendingPathComponent("recipes.json")
+        )
+
+        try ingredientStore.save([ingredient])
+        try recipeStore.save([recipe])
+        XCTAssertEqual(try ingredientStore.load(), [ingredient])
+        XCTAssertEqual(try recipeStore.load(), [recipe])
+    }
+
     func testExtremeColorComponentsAreClamped() throws {
         let cells = [
             WorkbookCell(address: "A1", value: nil, formula: "SETRGB(1e300,-1e300,0)", cached: nil),
@@ -134,7 +161,7 @@ final class StorageSecurityTests: XCTestCase {
         XCTAssertEqual(color.green, 0)
         XCTAssertEqual(color.blue, 255)
         XCTAssertEqual(color.alpha, 0)
-        XCTAssertEqual(color.hex, "#FF0000")
+        XCTAssertEqual(color.hex, "#FF00FF")
     }
 
     private func temporaryDirectory() throws -> URL {
