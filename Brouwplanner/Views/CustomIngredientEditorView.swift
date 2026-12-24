@@ -38,10 +38,12 @@ struct CustomIngredientEditorView: View {
                     }
                 }
 
-                Section("Eigenschappen") {
+                Section {
                     ForEach(category.propertyKeys, id: \.self) { key in
                         propertyEditor(for: key)
                     }
+                } header: {
+                    Text("Eigenschappen")
                 } footer: {
                     Text("Velden met * zijn verplicht. Gebruik een komma of punt voor decimalen.")
                 }
