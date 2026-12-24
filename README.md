@@ -2,6 +2,8 @@
 
 Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F vervangt. De app werkt volledig lokaal, zonder account, netwerkdienst of externe Swift-packages.
 
+Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
+
 Bekijk de [designmock-ups en ontwerpkeuzes](Design/DESIGN.md) voor de vijf hoofdschermen.
 
 ## Functionaliteit
