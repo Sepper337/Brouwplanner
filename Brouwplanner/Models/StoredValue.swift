@@ -50,19 +50,19 @@ enum StoredValue: Codable, Equatable {
             self = .error(value)
             return
         }
-        if let value = associatedValue(Double.self, from: container, forKey: .number) {
+        if let value = Self.associatedValue(Double.self, from: container, forKey: .number) {
             self = .number(value)
             return
         }
-        if let value = associatedValue(String.self, from: container, forKey: .string) {
+        if let value = Self.associatedValue(String.self, from: container, forKey: .string) {
             self = .string(value)
             return
         }
-        if let value = associatedValue(Bool.self, from: container, forKey: .bool) {
+        if let value = Self.associatedValue(Bool.self, from: container, forKey: .bool) {
             self = .bool(value)
             return
         }
-        if let value = associatedValue(String.self, from: container, forKey: .error) {
+        if let value = Self.associatedValue(String.self, from: container, forKey: .error) {
             self = .error(value)
             return
         }
