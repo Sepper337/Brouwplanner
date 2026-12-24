@@ -9,11 +9,43 @@ final class RecipeStoreTests: XCTestCase {
         recipe.set(.string("Testbier"), forKey: CellKey.planner("A1"))
         recipe.set(.number(40), forKey: CellKey.planner("B3"))
         recipe.set(.empty, forKey: CellKey.planner("C47"))
+        recipe.updatedAt = Date(timeIntervalSince1970: 1_700_000_000.123456)
         try store.save([recipe])
         let loaded = try store.load()
         XCTAssertEqual(loaded, [recipe])
         XCTAssertEqual(loaded.first?.name, "Testbier")
         try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+    }
+
+    func testStoredValueDecodesWorkbookAndLegacyFormats() throws {
+        let decoder = JSONDecoder()
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"number":40}"#.utf8)), .number(40))
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"string":"Testbier"}"#.utf8)), .string("Testbier"))
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"bool":true}"#.utf8)), .bool(true))
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"error":"#NAME?"}"#.utf8)), .error("#NAME?"))
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data("\"empty\"".utf8)), .empty)
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"number":{"_0":40}}"#.utf8)), .number(40))
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"string":{"_0":"Legacy"}}"#.utf8)), .string("Legacy"))
+    }
+
+    func testLoadSupportsLegacyISO8601Dates() throws {
+        let store = TestSupport.temporaryStore()
+        try FileManager.default.createDirectory(at: store.fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent()) }
+        let json = """
+        [{
+            "id": "00000000-0000-0000-0000-000000000001",
+            "createdAt": "2023-11-14T22:13:20Z",
+            "updatedAt": "2023-11-14T22:13:20Z",
+            "cells": {"planner!A1": {"string": "Testbier"}}
+        }]
+        """
+        try Data(json.utf8).write(to: store.fileURL)
+        let loaded = try store.load()
+        XCTAssertEqual(loaded.count, 1)
+        XCTAssertEqual(loaded.first?.createdAt, Date(timeIntervalSince1970: 1_700_000_000))
+        XCTAssertEqual(loaded.first?.updatedAt, Date(timeIntervalSince1970: 1_700_000_000))
+        XCTAssertEqual(loaded.first?.name, "Testbier")
     }
 }
 

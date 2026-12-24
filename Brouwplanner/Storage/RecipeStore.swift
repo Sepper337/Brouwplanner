@@ -21,16 +21,36 @@ struct RecipeStore {
         }
         let data = try Data(contentsOf: fileURL)
         let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
+        decoder.dateDecodingStrategy = .custom { decoder in
+            try Self.decodeDate(from: decoder)
+        }
         return try decoder.decode([Recipe].self, from: data)
     }
 
     func save(_ recipes: [Recipe]) throws {
         try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true, attributes: nil)
         let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
+        encoder.dateEncodingStrategy = .secondsSince1970
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let data = try encoder.encode(recipes)
         try data.write(to: fileURL, options: .atomic)
+    }
+
+    private static func decodeDate(from decoder: Decoder) throws -> Date {
+        let container = try decoder.singleValueContainer()
+        if let interval = try? container.decode(Double.self) {
+            return Date(timeIntervalSince1970: interval)
+        }
+        let text = try container.decode(String.self)
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let date = formatter.date(from: text) {
+            return date
+        }
+        formatter.formatOptions = [.withInternetDateTime]
+        if let date = formatter.date(from: text) {
+            return date
+        }
+        throw DecodingError.dataCorruptedError(in: container, debugDescription: "Ongeldige datum: \(text)")
     }
 }
