@@ -205,7 +205,7 @@ def main():
                 "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Brouwplanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Brouwplanner",
             }
         for key, value in settings.items():
-            rendered = quote(value) if any(character in value for character in " $/") or key == "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" else value
+            rendered = quote(value) if any(character in value for character in " $/,") or key == "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone" else value
             lines.append(f"\t\t\t{key} = {rendered};")
         lines.append("\t\t}; " + f"name = {configuration}; }};")
     lines.append("/* End XCBuildConfiguration section */")

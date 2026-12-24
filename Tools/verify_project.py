@@ -12,6 +12,10 @@ PROJECT = ROOT / "Brouwplanner.xcodeproj/project.pbxproj"
 def main():
     errors = []
     text = PROJECT.read_text()
+    for line_number, line in enumerate(text.splitlines(), 1):
+        match = re.match(r"^\s*[A-Za-z_][A-Za-z0-9_]* = ([^\"{(].*);$", line)
+        if match and "," in match.group(1):
+            errors.append(f"Niet-geciteerde komma in projectinstelling op regel {line_number}: {line.strip()}")
     definitions = re.findall(r"^\s*([0-9A-F]{24}) = \{", text, re.MULTILINE)
     duplicates = sorted({identifier for identifier in definitions if definitions.count(identifier) > 1})
     if duplicates:
