@@ -22,7 +22,7 @@ final class RecipeStoreTests: XCTestCase {
         XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"number":40}"#.utf8)), .number(40))
         XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"string":"Testbier"}"#.utf8)), .string("Testbier"))
         XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"bool":true}"#.utf8)), .bool(true))
-        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"error":"#NAME?"}"#.utf8)), .error("#NAME?"))
+        XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data("{\"error\":\"#NAME?\"}".utf8)), .error("#NAME?"))
         XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data("\"empty\"".utf8)), .empty)
         XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"number":{"_0":40}}"#.utf8)), .number(40))
         XCTAssertEqual(try decoder.decode(StoredValue.self, from: Data(#"{"string":{"_0":"Legacy"}}"#.utf8)), .string("Legacy"))
