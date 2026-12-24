@@ -98,6 +98,18 @@ def main():
         if f"]({name})" not in design_document:
             errors.append(f"Designbestand wordt niet in DESIGN.md getoond: {name}")
 
+    guide_pdf = ROOT / "GEBRUIKERSHANDLEIDING.pdf"
+    if not guide_pdf.is_file():
+        errors.append("De PDF van de gebruikershandleiding ontbreekt")
+    else:
+        data = guide_pdf.read_bytes()
+        if not data.startswith(b"%PDF-") or not data.rstrip().endswith(b"%%EOF"):
+            errors.append("GEBRUIKERSHANDLEIDING.pdf heeft een ongeldige PDF-structuur")
+        if len(re.findall(rb"/Type /Page(?!s)\b", data)) < 2:
+            errors.append("GEBRUIKERSHANDLEIDING.pdf bevat te weinig pagina's")
+    if "](GEBRUIKERSHANDLEIDING.pdf)" not in (ROOT / "README.md").read_text():
+        errors.append("De README linkt niet naar de PDF van de gebruikershandleiding")
+
     if errors:
         print("Projectcontrole mislukt:")
         for error in errors:

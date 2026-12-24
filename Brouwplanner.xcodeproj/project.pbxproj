@@ -75,6 +75,7 @@
 		23CD2F38276E763C3F7C25C0 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_assets.py"; sourceTree = "<group>"; };
 		7A275C539BFDCAF64E666B8A = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_design.py"; sourceTree = "<group>"; };
 		33F0068C0823B1DE4BD7D883 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_project.py"; sourceTree = "<group>"; };
+		44C1B58BDEA3D09F67499BD7 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "generate_user_guide_pdf.py"; sourceTree = "<group>"; };
 		5B1CDBF5A7120CD7887D281E = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "verify_project.py"; sourceTree = "<group>"; };
 		87FAE92849398C5B361976D6 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "verify_workbook.py"; sourceTree = "<group>"; };
 		B9ED8E48DCE21EB4C43B517A = {isa = PBXFileReference; lastKnownFileType = text.json; path = "workbook.json"; sourceTree = "<group>"; };
@@ -157,6 +158,7 @@
 			23CD2F38276E763C3F7C25C0,
 			7A275C539BFDCAF64E666B8A,
 			33F0068C0823B1DE4BD7D883,
+			44C1B58BDEA3D09F67499BD7,
 			5B1CDBF5A7120CD7887D281E,
 			87FAE92849398C5B361976D6,
 		); };
