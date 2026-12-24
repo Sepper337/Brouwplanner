@@ -22,4 +22,10 @@ enum TestSupport {
             .appendingPathComponent("BrouwplannerTests-\(UUID().uuidString)", isDirectory: true)
         return RecipeStore(fileURL: directory.appendingPathComponent("recipes.json"))
     }
+
+    static func temporaryIngredientStore() -> CustomIngredientStore {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("BrouwplannerTests-\(UUID().uuidString)", isDirectory: true)
+        return CustomIngredientStore(fileURL: directory.appendingPathComponent("custom-ingredients.json"))
+    }
 }

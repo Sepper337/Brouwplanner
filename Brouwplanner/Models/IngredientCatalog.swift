@@ -28,7 +28,7 @@ struct CatalogGroup: Identifiable, Equatable {
 struct IngredientCatalog {
     let groups: [CatalogGroup]
 
-    init(engine: WorkbookEngine) {
+    init(engine: WorkbookEngine, customIngredients: [CustomIngredient] = []) {
         var beers: [CatalogEntry] = []
         for row in 3...56 {
             let name = Self.string(engine, "A", row)
@@ -151,7 +151,7 @@ struct IngredientCatalog {
             ))
         }
 
-        groups = [
+        var catalogGroups = [
             CatalogGroup(title: "Bieren", entries: beers),
             CatalogGroup(title: "Mouten en granen", entries: malts),
             CatalogGroup(title: "Suikers en extracten", entries: sugars),
@@ -159,6 +159,13 @@ struct IngredientCatalog {
             CatalogGroup(title: "Gisten", entries: yeasts),
             CatalogGroup(title: "Kruiden en additieven", entries: additives),
         ]
+        if !customIngredients.isEmpty {
+            let entries = customIngredients
+                .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+                .map(\.catalogEntry)
+            catalogGroups.append(CatalogGroup(title: "Mijn ingrediënten", entries: entries))
+        }
+        groups = catalogGroups
     }
 
     private static func string(_ engine: WorkbookEngine, _ column: String, _ row: Int) -> String {

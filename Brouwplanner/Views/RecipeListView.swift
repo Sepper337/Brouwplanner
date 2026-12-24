@@ -3,7 +3,7 @@ import SwiftUI
 @MainActor
 struct RecipeListView: View {
     @ObservedObject var model: AppModel
-    @State private var recipePendingDeletion: Recipe?
+    @State private var recipesPendingDeletion: [Recipe] = []
 
     var body: some View {
         NavigationStack {
@@ -16,38 +16,65 @@ struct RecipeListView: View {
                     )
                 } else {
                     List {
-                        ForEach(model.sortedRecipes) { recipe in
-                            Button {
-                                model.selectRecipe(recipe.id)
-                            } label: {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(recipe.name)
-                                        .font(.headline)
-                                        .foregroundStyle(.primary)
-                                    Text(recipe.updatedAt.formatted(date: .abbreviated, time: .shortened))
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            }
-                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                Button(role: .destructive) {
-                                    recipePendingDeletion = recipe
-                                } label: {
-                                    Label("Verwijder", systemImage: "trash")
-                                }
+                        Section {
+                            ForEach(model.sortedRecipes) { recipe in
                                 Button {
-                                    model.duplicateRecipe(recipe.id)
+                                    model.selectRecipe(recipe.id)
                                 } label: {
-                                    Label("Dupliceer", systemImage: "plus.square.on.square")
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(recipe.name)
+                                            .font(.headline)
+                                            .foregroundStyle(.primary)
+                                        Text(recipe.updatedAt.formatted(date: .abbreviated, time: .shortened))
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
                                 }
-                                .tint(.orange)
+                                .contextMenu {
+                                    Button {
+                                        model.duplicateRecipe(recipe.id)
+                                    } label: {
+                                        Label("Dupliceer", systemImage: "plus.square.on.square")
+                                    }
+                                    Button(role: .destructive) {
+                                        recipesPendingDeletion = [recipe]
+                                    } label: {
+                                        Label("Verwijder", systemImage: "trash")
+                                    }
+                                }
+                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                    Button(role: .destructive) {
+                                        recipesPendingDeletion = [recipe]
+                                    } label: {
+                                        Label("Verwijder", systemImage: "trash")
+                                    }
+                                    Button {
+                                        model.duplicateRecipe(recipe.id)
+                                    } label: {
+                                        Label("Dupliceer", systemImage: "plus.square.on.square")
+                                    }
+                                    .tint(.orange)
+                                }
                             }
+                            .onDelete { offsets in
+                                let recipes = model.sortedRecipes
+                                recipesPendingDeletion = offsets.map { recipes[$0] }
+                            }
+                        } footer: {
+                            Text("Tik op Wijzig om te verwijderen, houd een recept ingedrukt voor meer acties of veeg naar links.")
                         }
                     }
+                    .scrollDismissesKeyboard(.interactively)
+                    .keyboardDoneToolbar()
                 }
             }
             .navigationTitle("Brouwplanner")
             .toolbar {
+                if !model.sortedRecipes.isEmpty {
+                    ToolbarItem(placement: .topBarLeading) {
+                        EditButton()
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         model.createRecipe()
@@ -57,21 +84,27 @@ struct RecipeListView: View {
                 }
             }
             .confirmationDialog(
-                "Dit brouwsel definitief verwijderen?",
+                recipesPendingDeletion.count == 1 ? "Dit brouwsel definitief verwijderen?" : "\(recipesPendingDeletion.count) brouwsels definitief verwijderen?",
                 isPresented: Binding(
-                    get: { recipePendingDeletion != nil },
-                    set: { if !$0 { recipePendingDeletion = nil } }
+                    get: { !recipesPendingDeletion.isEmpty },
+                    set: { if !$0 { recipesPendingDeletion = [] } }
                 ),
                 titleVisibility: .visible
             ) {
                 Button("Verwijder", role: .destructive) {
-                    if let recipePendingDeletion {
-                        model.deleteRecipe(recipePendingDeletion.id)
+                    for recipe in recipesPendingDeletion {
+                        model.deleteRecipe(recipe.id)
                     }
-                    recipePendingDeletion = nil
+                    recipesPendingDeletion = []
                 }
                 Button("Annuleer", role: .cancel) {
-                    recipePendingDeletion = nil
+                    recipesPendingDeletion = []
+                }
+            } message: {
+                if recipesPendingDeletion.count == 1, let recipe = recipesPendingDeletion.first {
+                    Text("\(recipe.name) kan niet worden hersteld.")
+                } else {
+                    Text("De geselecteerde brouwsels kunnen niet worden hersteld.")
                 }
             }
         }

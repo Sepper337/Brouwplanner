@@ -1,4 +1,3 @@
-import Foundation
 import SwiftUI
 
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
@@ -46,6 +45,8 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
 @MainActor
 final class AppModel: ObservableObject {
     @Published private(set) var recipes: [Recipe] = []
+    @Published private(set) var customIngredients: [CustomIngredient] = []
+    @Published private(set) var catalog: IngredientCatalog
     @Published var selectedRecipeID: Recipe.ID? = nil
     @Published var selectedTab: AppTab = .recipes
     @Published private(set) var saveError: String? = nil
@@ -53,13 +54,28 @@ final class AppModel: ObservableObject {
     @Published var validationMessage: String? = nil
 
     let engine: WorkbookEngine
-    lazy var catalog = IngredientCatalog(engine: engine)
-    lazy var maltOptions = WorkbookOptions.ingredients(engine: engine, column: "H", rows: 3...79)
-    lazy var sugarOptions = WorkbookOptions.ingredients(engine: engine, column: "M", rows: 3...100)
-    lazy var hopOptions = WorkbookOptions.ingredients(engine: engine, column: "R", rows: 3...150)
-    lazy var yeastOptions = WorkbookOptions.ingredients(engine: engine, column: "X", rows: 3...150, includePlaceholder: false)
-    lazy var additiveOptions = WorkbookOptions.ingredients(engine: engine, column: "AE", rows: 3...100)
     private let store: RecipeStore
+    private let ingredientStore: CustomIngredientStore
+
+    var maltOptions: [PickerOption] {
+        ingredientOptions(for: .malt)
+    }
+
+    var sugarOptions: [PickerOption] {
+        ingredientOptions(for: .sugar)
+    }
+
+    var hopOptions: [PickerOption] {
+        ingredientOptions(for: .hop)
+    }
+
+    var yeastOptions: [PickerOption] {
+        ingredientOptions(for: .yeast)
+    }
+
+    var additiveOptions: [PickerOption] {
+        ingredientOptions(for: .additive)
+    }
 
     var selectedRecipe: Recipe? {
         recipes.first { $0.id == selectedRecipeID }
@@ -73,25 +89,46 @@ final class AppModel: ObservableObject {
         selectedRecipe != nil
     }
 
-    init(store: RecipeStore = RecipeStore(), engine: WorkbookEngine? = nil) {
+    init(
+        store: RecipeStore = RecipeStore(),
+        engine: WorkbookEngine? = nil,
+        ingredientStore: CustomIngredientStore = CustomIngredientStore()
+    ) {
         self.store = store
+        self.ingredientStore = ingredientStore
+        var initialLoadError: String?
+        let resolvedEngine: WorkbookEngine
         if let engine {
-            self.engine = engine
+            resolvedEngine = engine
         } else {
             do {
-                self.engine = try WorkbookEngine()
+                resolvedEngine = try WorkbookEngine()
             } catch {
-                self.engine = WorkbookEngine(data: WorkbookData(formatVersion: 1, sheets: [], definedNames: [], comments: [], validations: []))
-                loadError = "De rekengegevens konden niet worden geladen: \(error.localizedDescription)"
+                resolvedEngine = WorkbookEngine(data: WorkbookData(formatVersion: 1, sheets: [], definedNames: [], comments: [], validations: []))
+                initialLoadError = "De rekengegevens konden niet worden geladen: \(error.localizedDescription)"
             }
         }
+        self.engine = resolvedEngine
+        var loadedRecipes: [Recipe] = []
+        var loadedIngredients: [CustomIngredient] = []
         do {
-            recipes = try store.load()
+            loadedRecipes = try store.load()
         } catch {
-            loadError = "De opgeslagen recepten konden niet worden gelezen: \(error.localizedDescription)"
+            let message = "De opgeslagen recepten konden niet worden gelezen: \(error.localizedDescription)"
+            initialLoadError = initialLoadError.map { "\($0)\n\(message)" } ?? message
         }
-        selectedRecipeID = recipes.first?.id
-        self.engine.reset(with: selectedRecipe?.cells ?? [:])
+        do {
+            loadedIngredients = try ingredientStore.load()
+        } catch {
+            let message = "De eigen ingrediënten konden niet worden gelezen: \(error.localizedDescription)"
+            initialLoadError = initialLoadError.map { "\($0)\n\(message)" } ?? message
+        }
+        recipes = loadedRecipes
+        customIngredients = loadedIngredients
+        selectedRecipeID = loadedRecipes.first?.id
+        loadError = initialLoadError
+        catalog = IngredientCatalog(engine: resolvedEngine, customIngredients: loadedIngredients)
+        resolvedEngine.reset(with: loadedRecipes.first?.cells ?? [:])
     }
 
     func createRecipe() {
@@ -133,18 +170,84 @@ final class AppModel: ObservableObject {
         objectWillChange.send()
     }
 
-    func updateCell(_ key: String, _ value: StoredValue?) {
-        guard let id = selectedRecipeID, let index = recipes.firstIndex(where: { $0.id == id }) else {
-            return
+    @DiscardableResult
+    func saveCustomIngredient(_ ingredient: CustomIngredient) -> Bool {
+        var candidate = ingredient
+        candidate.normalize()
+        candidate.updatedAt = Date()
+        if let error = candidate.validationError {
+            validationMessage = error
+            return false
         }
-        recipes[index].set(value, forKey: key)
-        engine.set(value, forKey: key)
+        let duplicate = catalog.groups.flatMap(\.entries).contains { entry in
+            entry.id != candidate.catalogID &&
+            entry.title.trimmingCharacters(in: .whitespacesAndNewlines).caseInsensitiveCompare(candidate.name) == .orderedSame
+        }
+        guard !duplicate else {
+            validationMessage = "Er bestaat al een ingrediënt met deze naam."
+            return false
+        }
+        var updated = customIngredients
+        if let index = updated.firstIndex(where: { $0.id == candidate.id }) {
+            candidate.createdAt = updated[index].createdAt
+            updated[index] = candidate
+        } else {
+            updated.append(candidate)
+        }
+        updated.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        do {
+            try ingredientStore.save(updated)
+        } catch {
+            saveError = "De ingrediënten opslaan is mislukt: \(error.localizedDescription)"
+            return false
+        }
+        customIngredients = updated
+        catalog = IngredientCatalog(engine: engine, customIngredients: updated)
+        validationMessage = nil
+        saveError = nil
         objectWillChange.send()
-        persist()
+        return true
+    }
+
+    @DiscardableResult
+    func deleteCustomIngredient(_ id: CustomIngredient.ID) -> Bool {
+        guard let index = customIngredients.firstIndex(where: { $0.id == id }) else {
+            return false
+        }
+        var updated = customIngredients
+        updated.remove(at: index)
+        do {
+            try ingredientStore.save(updated)
+        } catch {
+            saveError = "De ingrediënten opslaan is mislukt: \(error.localizedDescription)"
+            return false
+        }
+        customIngredients = updated
+        catalog = IngredientCatalog(engine: engine, customIngredients: updated)
+        saveError = nil
+        objectWillChange.send()
+        return true
+    }
+
+    func updateCell(_ key: String, _ value: StoredValue?) {
+        updateCells([(key, value)])
     }
 
     func resetCell(_ key: String) {
+        if isCustomIngredientProperty(key), let nameKey = ingredientNameKey(forPropertyKey: key) {
+            selectIngredient(named: engine.value(forKey: nameKey).textValue, forKey: nameKey)
+            return
+        }
         updateCell(key, nil)
+    }
+
+    func isCustomIngredientProperty(_ key: String) -> Bool {
+        guard let nameKey = ingredientNameKey(forPropertyKey: key),
+              let target = ingredientTarget(forKey: nameKey) else {
+            return false
+        }
+        let name = engine.value(forKey: nameKey).textValue
+        return customIngredient(named: name, category: target.category) != nil
     }
 
     func textBinding(forKey key: String) -> Binding<String> {
@@ -223,7 +326,7 @@ final class AppModel: ObservableObject {
     func pickerBinding(forKey key: String) -> Binding<String> {
         Binding(
             get: { self.engine.value(forKey: key).textValue },
-            set: { self.updateCell(key, .string($0)) }
+            set: { self.selectIngredient(named: $0, forKey: key) }
         )
     }
 
@@ -246,6 +349,200 @@ final class AppModel: ObservableObject {
         loadError = nil
     }
 
+    private func ingredientOptions(for category: CustomIngredientCategory) -> [PickerOption] {
+        let custom = customIngredients
+            .filter { $0.category == category && $0.validationError == nil }
+            .sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+            .map { PickerOption(id: $0.catalogID, value: $0.name, title: "\($0.name) (eigen)") }
+        return standardIngredientOptions(for: category) + custom
+    }
+
+    private func standardIngredientOptions(for category: CustomIngredientCategory) -> [PickerOption] {
+        switch category {
+        case .malt:
+            return WorkbookOptions.ingredients(engine: engine, column: "H", rows: 3...79)
+        case .sugar:
+            return WorkbookOptions.ingredients(engine: engine, column: "M", rows: 3...100)
+        case .hop:
+            return WorkbookOptions.ingredients(engine: engine, column: "R", rows: 3...150)
+        case .yeast:
+            return WorkbookOptions.ingredients(engine: engine, column: "X", rows: 3...150, includePlaceholder: false)
+        case .additive:
+            return WorkbookOptions.ingredients(engine: engine, column: "AE", rows: 3...100)
+        case .beer:
+            return []
+        }
+    }
+
+    private func isStandardIngredient(named name: String, category: CustomIngredientCategory) -> Bool {
+        standardIngredientOptions(for: category).contains {
+            $0.value.caseInsensitiveCompare(name) == .orderedSame
+        }
+    }
+
+    private func selectIngredient(named name: String, forKey key: String) {
+        var updates: [(String, StoredValue?)] = [(key, .string(name))]
+        guard let target = ingredientTarget(forKey: key) else {
+            updateCells(updates)
+            return
+        }
+        let custom = customIngredient(named: name, category: target.category)
+        if custom == nil, !isStandardIngredient(named: name, category: target.category) {
+            updateCells(updates)
+            return
+        }
+        if target.category == .yeast, target.column == "D", target.row == 3 {
+            for cell in ["I5", "O6", "C44", "G3", "L16"] {
+                updates.append((CellKey.planner(cell), nil))
+            }
+            if let custom {
+                appendNumber(CellKey.planner("I5"), .maltAttenuation, from: custom, to: &updates)
+                appendNumber(CellKey.planner("O6"), .sugarAttenuation, from: custom, to: &updates)
+                updates.append((CellKey.planner("C44"), flexibleStoredValue(custom[.temperature])))
+                updates.append((CellKey.planner("G3"), .string(custom[.notes])))
+                updates.append((CellKey.planner("L16"), .string(custom[.form])))
+            }
+        } else if target.category == .yeast, target.column == "K", target.row == 53 {
+            updates.append((CellKey.planner("AA5"), nil))
+            if let custom {
+                updates.append((CellKey.planner("AA5"), .string(custom[.notes])))
+            }
+        } else if target.column == "A", target.category == .malt, (8...18).contains(target.row) {
+            appendFermentableUpdates(for: target.row, category: .malt, custom: custom, to: &updates)
+        } else if target.column == "A", target.category == .sugar, (19...23).contains(target.row) {
+            appendFermentableUpdates(for: target.row, category: .sugar, custom: custom, to: &updates)
+        } else if target.column == "A", target.category == .hop, (36...41).contains(target.row) {
+            updates.append((CellKey.planner("D\(target.row)"), nil))
+            if let helper = Self.hopPropertyCells[target.row] {
+                updates.append((CellKey.planner(helper), nil))
+            }
+            if let custom {
+                appendNumber(CellKey.planner("D\(target.row)"), .alpha, from: custom, to: &updates)
+                updates.append((CellKey.planner("B\(target.row)"), .string(custom[.form])))
+                if let helper = Self.hopPropertyCells[target.row] {
+                    updates.append((CellKey.planner(helper), .string(custom[.properties])))
+                }
+            }
+        } else if target.column == "G", target.category == .additive, (35...43).contains(target.row) {
+            updates.append((CellKey.planner("K\(target.row)"), nil))
+            updates.append((CellKey.planner("AA\(target.row)"), nil))
+            if let custom {
+                updates.append((CellKey.planner("K\(target.row)"), .string(custom[.unit])))
+                updates.append((CellKey.planner("AA\(target.row)"), .string(custom[.advice])))
+            }
+        }
+        updateCells(updates)
+    }
+
+    private func customIngredient(named name: String, category: CustomIngredientCategory) -> CustomIngredient? {
+        customIngredients.first {
+            $0.category == category &&
+            $0.validationError == nil &&
+            $0.name.caseInsensitiveCompare(name) == .orderedSame
+        }
+    }
+
+    private func ingredientNameKey(forPropertyKey key: String) -> String? {
+        if [CellKey.planner("I5"), CellKey.planner("O6"), CellKey.planner("C44"), CellKey.planner("G3"), CellKey.planner("L16")].contains(key) {
+            return CellKey.planner("D3")
+        }
+        if key == CellKey.planner("AA5") {
+            return CellKey.planner("K53")
+        }
+        guard let address = CellAddress(key), address.sheet == "planner" else {
+            return nil
+        }
+        let column = CellAddress.columnLetters(address.column)
+        let row = address.row
+        if ["B", "C", "N"].contains(column), (8...23).contains(row) {
+            return CellKey.planner("A\(row)")
+        }
+        if column == "D", (36...41).contains(row) {
+            return CellKey.planner("A\(row)")
+        }
+        if ["K", "AA"].contains(column), (35...43).contains(row) {
+            return CellKey.planner("G\(row)")
+        }
+        return nil
+    }
+
+    private func ingredientTarget(forKey key: String) -> (category: CustomIngredientCategory, column: String, row: Int)? {
+        guard let address = CellAddress(key), address.sheet == "planner" else {
+            return nil
+        }
+        let column = CellAddress.columnLetters(address.column)
+        let row = address.row
+        if (column == "D" && row == 3) || (column == "K" && row == 53) {
+            return (.yeast, column, row)
+        }
+        if column == "A" {
+            switch row {
+            case 8...18:
+                return (.malt, column, row)
+            case 19...23:
+                return (.sugar, column, row)
+            case 36...41:
+                return (.hop, column, row)
+            default:
+                break
+            }
+        }
+        if column == "G", (35...43).contains(row) {
+            return (.additive, column, row)
+        }
+        return nil
+    }
+
+    private func appendFermentableUpdates(
+        for row: Int,
+        category: CustomIngredientCategory,
+        custom: CustomIngredient?,
+        to updates: inout [(String, StoredValue?)]
+    ) {
+        for column in ["B", "C", "N"] {
+            updates.append((CellKey.planner("\(column)\(row)"), nil))
+        }
+        guard let custom else {
+            return
+        }
+        appendNumber(CellKey.planner("B\(row)"), .yield, from: custom, to: &updates)
+        appendNumber(CellKey.planner("C\(row)"), .color, from: custom, to: &updates)
+        let property: CustomIngredientPropertyKey = category == .malt ? .correction : .fermentability
+        appendNumber(CellKey.planner("N\(row)"), property, from: custom, to: &updates)
+    }
+
+    private func appendNumber(
+        _ key: String,
+        _ property: CustomIngredientPropertyKey,
+        from ingredient: CustomIngredient,
+        to updates: inout [(String, StoredValue?)]
+    ) {
+        guard let number = ingredient.number(for: property) else {
+            return
+        }
+        updates.append((key, .number(number)))
+    }
+
+    private func flexibleStoredValue(_ text: String) -> StoredValue {
+        let normalized = text.replacingOccurrences(of: ",", with: ".")
+        if let number = Double(normalized) {
+            return .number(number)
+        }
+        return .string(text)
+    }
+
+    private func updateCells(_ updates: [(String, StoredValue?)]) {
+        guard let id = selectedRecipeID, let index = recipes.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+        for (key, value) in updates {
+            recipes[index].set(value, forKey: key)
+        }
+        engine.reset(with: recipes[index].cells)
+        objectWillChange.send()
+        persist()
+    }
+
     private func persist() {
         do {
             try store.save(recipes)
@@ -254,6 +551,15 @@ final class AppModel: ObservableObject {
             saveError = "Opslaan is mislukt: \(error.localizedDescription)"
         }
     }
+
+    private static let hopPropertyCells = [
+        36: "AA11",
+        37: "AA15",
+        38: "AA19",
+        39: "AA23",
+        40: "AA27",
+        41: "AA31",
+    ]
 
     private static let excelEpoch = Date(timeIntervalSince1970: -2_209_161_600)
 

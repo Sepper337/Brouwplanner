@@ -20,6 +20,8 @@ struct RecipeEditorView: View {
                         BottlingSection(model: model)
                         NotesSection(model: model)
                     }
+                    .scrollDismissesKeyboard(.interactively)
+                    .keyboardDoneToolbar()
                 } else {
                     ContentUnavailableView(
                         "Geen recept geselecteerd",
@@ -31,11 +33,21 @@ struct RecipeEditorView: View {
             .navigationTitle(model.selectedRecipe?.name ?? "Recept")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        model.selectedTab = .recipes
+                    } label: {
+                        Label("Recepten", systemImage: "chevron.left")
+                    }
+                }
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     Button {
                         model.createRecipe()
                     } label: {
                         Label("Nieuw", systemImage: "plus")
+                    }
+                    Button("Gereed") {
+                        model.selectedTab = .recipes
                     }
                 }
             }

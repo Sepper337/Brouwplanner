@@ -53,7 +53,8 @@ final class RecipeStoreTests: XCTestCase {
 final class AppModelTests: XCTestCase {
     func testCreateEditDuplicateAndDeleteRecipe() throws {
         let store = TestSupport.temporaryStore()
-        let model = AppModel(store: store, engine: try TestSupport.makeEngine())
+        let ingredientStore = TestSupport.temporaryIngredientStore()
+        let model = AppModel(store: store, engine: try TestSupport.makeEngine(), ingredientStore: ingredientStore)
         model.createRecipe()
         XCTAssertEqual(model.recipes.count, 1)
         let originalID = try XCTUnwrap(model.selectedRecipeID)
@@ -67,5 +68,6 @@ final class AppModelTests: XCTestCase {
         model.deleteRecipe(copyID)
         XCTAssertEqual(model.recipes.count, 1)
         try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+        try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
     }
 }

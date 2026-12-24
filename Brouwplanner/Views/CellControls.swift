@@ -184,7 +184,7 @@ struct ResetCellButton: View {
     let model: AppModel
 
     var body: some View {
-        Button("Herstel formule of standaard") {
+        Button(model.isCustomIngredientProperty(key) ? "Herstel ingrediëntenwaarden" : "Herstel formule of standaard") {
             model.resetCell(key)
         }
         .font(.caption)
