@@ -170,7 +170,7 @@ final class AppModel: ObservableObject {
         objectWillChange.send()
     }
 
-    @DiscardableResult
+    @discardableResult
     func saveCustomIngredient(_ ingredient: CustomIngredient) -> Bool {
         var candidate = ingredient
         candidate.normalize()
@@ -209,7 +209,7 @@ final class AppModel: ObservableObject {
         return true
     }
 
-    @DiscardableResult
+    @discardableResult
     func deleteCustomIngredient(_ id: CustomIngredient.ID) -> Bool {
         guard let index = customIngredients.firstIndex(where: { $0.id == id }) else {
             return false
