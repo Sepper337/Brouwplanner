@@ -48,7 +48,7 @@ enum WorkbookOptions {
     ]
 
     static func ingredients(engine: WorkbookEngine, column: String, rows: ClosedRange<Int>, includePlaceholder: Bool = true) -> [PickerOption] {
-        let options = rows.compactMap { row in
+        let options: [PickerOption] = rows.compactMap { row in
             let value = engine.displayString(forKey: CellKey.info("\(column)\(row)"))
             let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else {
