@@ -144,6 +144,7 @@ final class AppModel: ObservableObject {
             return
         }
         let recipe = Recipe(cells: [CellKey.planner("A1"): .string("Nieuw brouwsel")])
+        print("DEBUG createRecipe id=\(recipe.id) cells=\(recipe.cells)")
         recipes.insert(recipe, at: 0)
         selectRecipe(recipe.id)
         persist()
@@ -151,7 +152,9 @@ final class AppModel: ObservableObject {
 
     func selectRecipe(_ id: Recipe.ID, showEditor: Bool = true) {
         let recipe = recipes.first { $0.id == id }
+        print("DEBUG selectRecipe id=\(id) found=\(recipe != nil) storedA8=\(recipe?.cells[CellKey.planner("A8")]?.text ?? "<default>")")
         engine.reset(with: recipe?.cells ?? [:])
+        print("DEBUG selectRecipe engineA8=\(engine.value(forKey: CellKey.planner("A8")).textValue)")
         selectedRecipeID = id
         validationMessage = nil
         if showEditor {
@@ -405,6 +408,7 @@ final class AppModel: ObservableObject {
     }
 
     private func selectIngredient(named name: String, forKey key: String) {
+        print("DEBUG selectIngredient key=\(key) name=\(name)")
         var updates: [(String, StoredValue?)] = [(key, .string(name))]
         guard let target = ingredientTarget(forKey: key) else {
             updateCells(updates)
@@ -586,6 +590,7 @@ final class AppModel: ObservableObject {
             updatedRecipes[index].set(value, forKey: key)
         }
         engine.reset(with: updatedRecipes[index].cells)
+        print("DEBUG updateCells id=\(id) engineA8=\(engine.value(forKey: CellKey.planner("A8")).textValue) storedA8=\(updatedRecipes[index].cells[CellKey.planner("A8")]?.text ?? "<default>")")
         recipes = updatedRecipes
         objectWillChange.send()
         persist()

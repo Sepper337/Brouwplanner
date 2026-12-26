@@ -66,6 +66,7 @@ struct CellPicker: View {
         Menu {
             ForEach(displayedOptions) { option in
                 Button {
+                    print("DEBUG menu tap key=\(key) optionID=\(option.id) value=\(option.value)")
                     model.pickerBinding(forKey: key).wrappedValue = option.value
                 } label: {
                     HStack {
