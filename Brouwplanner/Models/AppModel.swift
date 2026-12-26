@@ -150,8 +150,9 @@ final class AppModel: ObservableObject {
     }
 
     func selectRecipe(_ id: Recipe.ID, showEditor: Bool = true) {
+        let recipe = recipes.first { $0.id == id }
+        engine.reset(with: recipe?.cells ?? [:])
         selectedRecipeID = id
-        engine.reset(with: selectedRecipe?.cells ?? [:])
         validationMessage = nil
         if showEditor {
             selectedTab = .recipe
@@ -574,13 +575,18 @@ final class AppModel: ObservableObject {
         guard requireRecipeMutation() else {
             return
         }
-        guard let id = selectedRecipeID, let index = recipes.firstIndex(where: { $0.id == id }) else {
+        guard let id = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == id }) else {
             return
         }
         for (key, value) in updates {
-            recipes[index].set(value, forKey: key)
+            updatedRecipes[index].set(value, forKey: key)
         }
-        engine.reset(with: recipes[index].cells)
+        engine.reset(with: updatedRecipes[index].cells)
+        recipes = updatedRecipes
         objectWillChange.send()
         persist()
     }

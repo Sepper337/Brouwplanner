@@ -48,7 +48,7 @@ enum WorkbookOptions {
     ]
 
     static func ingredients(engine: WorkbookEngine, column: String, rows: ClosedRange<Int>, includePlaceholder: Bool = true) -> [PickerOption] {
-        rows.compactMap { row in
+        let options = rows.compactMap { row in
             let value = engine.displayString(forKey: CellKey.info("\(column)\(row)"))
             let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else {
@@ -64,6 +64,14 @@ enum WorkbookOptions {
                 return nil
             }
             return PickerOption(id: "\(column)\(row)", value: value, title: trimmed)
+        }
+        var seenValues: [String] = []
+        return options.filter { option in
+            guard !seenValues.contains(where: { $0.caseInsensitiveCompare(option.value) == .orderedSame }) else {
+                return false
+            }
+            seenValues.append(option.value)
+            return true
         }
     }
 }

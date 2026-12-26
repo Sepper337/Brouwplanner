@@ -49,6 +49,7 @@ struct CustomIngredientEditorView: View {
                             Text(category.title).tag(category)
                         }
                     }
+                    .pickerStyle(.menu)
                 }
 
                 Section {
@@ -147,6 +148,7 @@ struct CustomIngredientEditorView: View {
                     Text(option.title).tag(option.value)
                 }
             }
+            .pickerStyle(.menu)
         } else if key.isMultiline {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label(for: key))
