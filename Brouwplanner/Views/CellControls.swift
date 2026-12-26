@@ -68,6 +68,7 @@ struct CellPicker: View {
                 Text(option.title).tag(option.value)
             }
         }
+        .pickerStyle(.menu)
     }
 
     private var displayedOptions: [PickerOption] {
