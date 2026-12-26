@@ -118,6 +118,26 @@ def main():
         for forbidden in ["URLSession", "NWConnection", "NSExpression", "WKWebView", "JavaScriptCore"]:
             if forbidden in source:
                 errors.append(f"Onveilige of buiten scope vallende API {forbidden} in {path.relative_to(ROOT)}")
+    editor = (ROOT / "Brouwplanner/Views/RecipeEditorView.swift").read_text()
+    for section in [
+        "GeneralSection",
+        "PredictionSection",
+        "FermentablesSection",
+        "HopsSection",
+        "AdditivesSection",
+        "MashSection",
+        "MeasurementSection",
+        "FermentationLogSection",
+        "BottlingSection",
+        "NotesSection",
+    ]:
+        count = editor.count(f"{section}(model: model)")
+        if count != 1:
+            errors.append(f"Receptsectie {section} komt {count} keer voor in de fase-editor; verwachte 1 keer")
+    if not (ROOT / "Design/APP-STORE-ONDERZOEK.md").is_file():
+        errors.append("Design/APP-STORE-ONDERZOEK.md ontbreekt")
+    if "](APP-STORE-ONDERZOEK.md)" not in (ROOT / "Design/DESIGN.md").read_text():
+        errors.append("DESIGN.md linkt niet naar het App Store-onderzoek")
 
     if errors:
         print("Projectcontrole mislukt:")

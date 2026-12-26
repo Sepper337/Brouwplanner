@@ -4,11 +4,12 @@ Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F verv
 
 Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
 
-Bekijk de [designmock-ups en ontwerpkeuzes](Design/DESIGN.md) voor de vijf hoofdschermen en het [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md) voor de nieuwste bedieningsverbeteringen. Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
+Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [App Store-designonderzoek](Design/APP-STORE-ONDERZOEK.md) en het eerdere [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md). Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
 
 ## Functionaliteit
 
 - Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
+- Een koperen en marineblauwe interface met lichte/donkere modus, hero-metrics en vier receptfasen om lange formulieren op te delen.
 - Consistente Terug/Gereed-navigatie en een Gereed-toetsenbordbalk.
 - Eigen ingrediënten met categorie-specifieke eigenschappen, lokale opslag, zoeken, filteren, bewerken en verwijderen.
 - Alle invoervelden van de Planner en de printbare Brouwtabel.
