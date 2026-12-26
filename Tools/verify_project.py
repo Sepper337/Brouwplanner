@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+import json
+import re
+import struct
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / "Brouwplanner.xcodeproj/project.pbxproj"
+
+
+def main():
+    errors = []
+    text = PROJECT.read_text()
+    for line_number, line in enumerate(text.splitlines(), 1):
+        match = re.match(r"^\s*[A-Za-z_][A-Za-z0-9_]* = ([^\"{(].*);$", line)
+        if match and "," in match.group(1):
+            errors.append(f"Niet-geciteerde komma in projectinstelling op regel {line_number}: {line.strip()}")
+    definitions = re.findall(r"^\s*([0-9A-F]{24}) = \{", text, re.MULTILINE)
+    duplicates = sorted({identifier for identifier in definitions if definitions.count(identifier) > 1})
+    if duplicates:
+        errors.append(f"Dubbele object-IDs: {duplicates}")
+    defined = set(definitions)
+    referenced = set(re.findall(r"\b[0-9A-F]{24}\b", text))
+    missing = sorted(referenced - defined)
+    if missing:
+        errors.append(f"Ongedefinieerde object-referenties: {missing}")
+
+    expected_files = list((ROOT / "Brouwplanner").rglob("*.swift"))
+    expected_files += list((ROOT / "BrouwplannerTests").rglob("*.swift"))
+    expected_files += list((ROOT / "Tools").glob("*.py"))
+    expected_files += [ROOT / "Brouwplanner/Resources/workbook.json", ROOT / "Brouwplanner/Assets.xcassets", ROOT / "README.md"]
+    for path in expected_files:
+        if f'path = "{path.name}"' not in text:
+            errors.append(f"Bestand ontbreekt in Xcode-project: {path.relative_to(ROOT)}")
+
+    for required in [
+        "com.apple.product-type.application",
+        "com.apple.product-type.bundle.unit-test",
+        "nl.sepper337.brouwplanner",
+        "nl.sepper337.brouwplannerTests",
+        "IPHONEOS_DEPLOYMENT_TARGET = 17.0",
+        "GENERATE_INFOPLIST_FILE = YES",
+    ]:
+        if required not in text:
+            errors.append(f"Ontbrekende projectinstelling: {required}")
+
+    scheme_path = ROOT / "Brouwplanner.xcodeproj/xcshareddata/xcschemes/Brouwplanner.xcscheme"
+    scheme = ET.parse(scheme_path)
+    for reference in scheme.findall(".//BuildableReference"):
+        identifier = reference.attrib.get("BlueprintIdentifier", "")
+        if identifier not in defined:
+            errors.append(f"Scheme verwijst naar onbekend target: {identifier}")
+
+    workbook = json.loads((ROOT / "Brouwplanner/Resources/workbook.json").read_text())
+    formula_count = sum(1 for sheet in workbook["sheets"] for cell in sheet["cells"] if "formula" in cell)
+    if formula_count != 563:
+        errors.append(f"Verwacht 563 formules, gevonden: {formula_count}")
+    if len(workbook["definedNames"]) != 79:
+        errors.append("Het aantal named ranges is gewijzigd")
+
+    for manifest in (ROOT / "Brouwplanner/Assets.xcassets").rglob("Contents.json"):
+        try:
+            json.loads(manifest.read_text())
+        except Exception as error:
+            errors.append(f"Ongeldig assetmanifest {manifest}: {error}")
+    icon = ROOT / "Brouwplanner/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+    data = icon.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        errors.append("AppIcon.png is geen geldige PNG")
+    else:
+        width, height = struct.unpack(">II", data[16:24])
+        if (width, height) != (1024, 1024):
+            errors.append(f"App-icoon heeft verkeerd formaat: {width}x{height}")
+
+    design_files = {
+        "01-recepten.png": (780, 1688),
+        "02-recept.png": (780, 1688),
+        "03-brouwstaat.png": (780, 1688),
+        "04-catalogus.png": (780, 1688),
+        "05-hulp.png": (780, 1688),
+        "overzicht.png": (2040, 944),
+        "overzicht-full.png": (4080, 1888),
+    }
+    design_document = (ROOT / "Design/DESIGN.md").read_text()
+    for name, expected_size in design_files.items():
+        path = ROOT / "Design" / name
+        if not path.is_file():
+            errors.append(f"Designbestand ontbreekt: {name}")
+            continue
+        data = path.read_bytes()
+        if data[:8] != b"\x89PNG\r\n\x1a\n":
+            errors.append(f"Designbestand is geen geldige PNG: {name}")
+            continue
+        size = struct.unpack(">II", data[16:24])
+        if size != expected_size:
+            errors.append(f"Verkeerd formaat voor {name}: {size}, verwacht {expected_size}")
+        if f"]({name})" not in design_document:
+            errors.append(f"Designbestand wordt niet in DESIGN.md getoond: {name}")
+
+    guide_pdf = ROOT / "GEBRUIKERSHANDLEIDING.pdf"
+    if not guide_pdf.is_file():
+        errors.append("De PDF van de gebruikershandleiding ontbreekt")
+    else:
+        data = guide_pdf.read_bytes()
+        if not data.startswith(b"%PDF-") or not data.rstrip().endswith(b"%%EOF"):
+            errors.append("GEBRUIKERSHANDLEIDING.pdf heeft een ongeldige PDF-structuur")
+        if len(re.findall(rb"/Type /Page(?!s)\b", data)) < 2:
+            errors.append("GEBRUIKERSHANDLEIDING.pdf bevat te weinig pagina's")
+    if "](GEBRUIKERSHANDLEIDING.pdf)" not in (ROOT / "README.md").read_text():
+        errors.append("De README linkt niet naar de PDF van de gebruikershandleiding")
+    if not (ROOT / "SECURITY.md").is_file():
+        errors.append("SECURITY.md ontbreekt")
+    if "](SECURITY.md)" not in (ROOT / "README.md").read_text():
+        errors.append("De README linkt niet naar de securityreview")
+    for path in (ROOT / "Brouwplanner").rglob("*.swift"):
+        source = path.read_text()
+        for forbidden in ["URLSession", "NWConnection", "NSExpression", "WKWebView", "JavaScriptCore"]:
+            if forbidden in source:
+                errors.append(f"Onveilige of buiten scope vallende API {forbidden} in {path.relative_to(ROOT)}")
+
+    if errors:
+        print("Projectcontrole mislukt:")
+        for error in errors:
+            print(f"- {error}")
+        raise SystemExit(1)
+    print(json.dumps({
+        "status": "geslaagd",
+        "objectIDs": len(defined),
+        "appSources": len(list((ROOT / "Brouwplanner").rglob("*.swift"))),
+        "testSources": len(list((ROOT / "BrouwplannerTests").rglob("*.swift"))),
+        "formulas": formula_count,
+        "designImages": len(design_files),
+        "scheme": scheme_path.name,
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

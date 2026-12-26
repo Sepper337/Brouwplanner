@@ -1,0 +1,17 @@
+import SwiftUI
+
+@main
+@MainActor
+struct BrouwplannerApp: App {
+    @StateObject private var model: AppModel
+
+    init() {
+        _model = StateObject(wrappedValue: AppModel())
+    }
+
+    var body: some Scene {
+        WindowGroup {
+            ContentView(model: model)
+        }
+    }
+}

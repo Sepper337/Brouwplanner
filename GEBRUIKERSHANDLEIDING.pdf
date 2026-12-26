@@ -1,0 +1,2710 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R] /Count 11 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 1695 >>
+stream
+0.96 0.95 0.93 rg
+0 0 595.28 841.89 re
+f
+0.78 0.42 0.11 rg
+0 590 595.28 251.89 re
+f
+BT 1 1 1 rg /F2 10 Tf 1 0 0 1 46 774 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+BT 1 1 1 rg /F2 34 Tf 1 0 0 1 46 706 Tm (Brouwplanner) Tj ET
+BT 1 1 1 rg 1 0 0 1 46 668 Tm
+/F1 14 Tf (Van je eerste recept tot een printbare brouwstaat) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.6 w
+46 314 503.28 220 re
+B
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 64 504 Tm (IN DEZE HANDLEIDING) Tj ET
+BT 0.14 0.13 0.11 rg /F2 9 Tf 1 0 0 1 64 474 Tm (Appversie) Tj ET
+BT 0.48 0.45 0.42 rg /F1 9 Tf 1 0 0 1 196 474 Tm (1.1) Tj ET
+0.89 0.87 0.83 RG 0.4 w
+64 464 m 531.28 464 l S
+BT 0.14 0.13 0.11 rg /F2 9 Tf 1 0 0 1 64 444 Tm (Systeemvereiste) Tj ET
+BT 0.48 0.45 0.42 rg /F1 9 Tf 1 0 0 1 196 444 Tm (iOS 17 of nieuwer) Tj ET
+0.89 0.87 0.83 RG 0.4 w
+64 434 m 531.28 434 l S
+BT 0.14 0.13 0.11 rg /F2 9 Tf 1 0 0 1 64 414 Tm (Taal) Tj ET
+BT 0.48 0.45 0.42 rg /F1 9 Tf 1 0 0 1 196 414 Tm (Nederlands) Tj ET
+0.89 0.87 0.83 RG 0.4 w
+64 404 m 531.28 404 l S
+BT 0.14 0.13 0.11 rg /F2 9 Tf 1 0 0 1 64 384 Tm (Gegevensopslag) Tj ET
+BT 0.48 0.45 0.42 rg /F1 9 Tf 1 0 0 1 196 384 Tm (Automatisch en lokaal op je iPhone) Tj ET
+0.89 0.87 0.83 RG 0.4 w
+64 374 m 531.28 374 l S
+BT 0.14 0.13 0.11 rg /F2 9 Tf 1 0 0 1 64 354 Tm (Account nodig) Tj ET
+BT 0.48 0.45 0.42 rg /F1 9 Tf 1 0 0 1 196 354 Tm (Nee) Tj ET
+0.89 0.87 0.83 RG 0.4 w
+64 344 m 531.28 344 l S
+0.95 0.89 0.82 rg
+46 196 503.28 82 re
+f
+0.78 0.42 0.11 rg
+46 196 4 82 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 62 252 Tm
+/F1 10 Tf (De kern werkt zonder internet. Je recepten en eigen ingredi\353nten blijven lokaal op je iPhone.) Tj
+ET
+BT 0.48 0.45 0.42 rg /F1 8 Tf 1 0 0 1 46 82 Tm (Versie 1.1  \225  Nederlands) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 7005 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+0.78 0.42 0.11 rg
+46 716 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 720 Tm (Inhoud) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 709 m 549.28 709 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 686 Tm (1.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 686 Tm (Kort overzicht) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 686 Tm (2) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 680 m 549.28 680 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 661 Tm (2.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 661 Tm (Snel starten) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 661 Tm (3) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 655 m 549.28 655 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 636 Tm (3.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 636 Tm (De vijf tabbladen) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 636 Tm (3) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 630 m 549.28 630 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 611 Tm (4.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 611 Tm (Een brouwsel van begin tot eind) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 611 Tm (3) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 605 m 549.28 605 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 586 Tm (5.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 586 Tm (Recepten beheren) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 586 Tm (5) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 580 m 549.28 580 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 561 Tm (6.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 561 Tm (Waarden, eenheden en formules) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 561 Tm (6) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 555 m 549.28 555 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 536 Tm (7.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 536 Tm (Brouwstaat printen en delen) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 536 Tm (6) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 530 m 549.28 530 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 511 Tm (8.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 511 Tm (Catalogus, eigen ingredi\353nten en hulp) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 511 Tm (7) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 505 m 549.28 505 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 486 Tm (9.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 486 Tm (Gegevens, privacy en back-ups) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 486 Tm (8) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 480 m 549.28 480 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 461 Tm (10.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 461 Tm (De app op je iPhone zetten) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 461 Tm (9) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 455 m 549.28 455 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 436 Tm (11.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 436 Tm (Probleemoplossing) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 544.45 436 Tm (9) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 430 m 549.28 430 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 411 Tm (12.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 411 Tm (Veelgestelde vragen) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 539.62 411 Tm (10) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 405 m 549.28 405 l S
+BT 0.78 0.42 0.11 rg /F2 9.2 Tf 1 0 0 1 48 386 Tm (13.) Tj ET
+BT 0.14 0.13 0.11 rg /F1 9.2 Tf 1 0 0 1 72 386 Tm (Woordenlijst) Tj ET
+BT 0.48 0.45 0.42 rg /F2 9.2 Tf 1 0 0 1 539.62 386 Tm (10) Tj ET
+0.89 0.87 0.83 RG 0.35 w
+72 380 m 549.28 380 l S
+0.89 0.87 0.83 RG 0.7 w
+46 359 m 549.28 359 l S
+0.78 0.42 0.11 rg
+46 320 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 324 Tm (Kort overzicht) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 313 m 549.28 313 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 290.6 Tm
+/F1 9.4 Tf (Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je voert je recept en metingen in; de app) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 277.6 Tm
+/F1 9.4 Tf (berekent onder meer waterbehoefte, stamwort, SG, kleur, bitterheid, alcohol en bottelsuiker. Daarna maak je een) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 264.6 Tm
+/F1 9.4 Tf (overzichtelijke brouwstaat om te printen of te delen.) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 233.6 161.05 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 240.8 Tm
+/F2 8.2 Tf (De app helpt je met) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 233.6 342.23 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 212.05 240.8 Tm
+/F2 8.2 Tf (De app is geen vervanging voor) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 213.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 220.4 Tm
+/F1 8.2 Tf (Recepten samenstellen en bewerken) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 213.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 220.4 Tm
+/F1 8.2 Tf (Een algemene Excel-editor) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 182.4 161.05 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 200 Tm
+/F1 8.2 Tf (Brouwberekeningen en eenheden) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 189.6 Tm
+/F1 8.2 Tf (omrekenen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 182.4 342.23 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 200 Tm
+/F1 8.2 Tf (Een brouwbesturing of sensoren) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 151.6 161.05 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 169.2 Tm
+/F1 8.2 Tf (Ingredi\353nten opzoeken en eigen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 158.8 Tm
+/F1 8.2 Tf (ingredi\353nten beheren) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 151.6 342.23 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 169.2 Tm
+/F1 8.2 Tf (Professioneel brouw- of veiligheidsadvies) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 131.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 138.4 Tm
+/F1 8.2 Tf (Metingen en het brouwlogboek bijhouden) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 131.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 138.4 Tm
+/F1 8.2 Tf (Een cloudback-updienst) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 110.8 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 118 Tm
+/F1 8.2 Tf (Een brouwstaat printen en delen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 110.8 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 118 Tm
+/F1 8.2 Tf (Het handmatig controleren van je recept) Tj
+ET
+0.95 0.89 0.82 rg
+46 61.2 503.28 39.6 re
+f
+0.78 0.42 0.11 rg
+46 61.2 4 39.6 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 84.6 Tm
+/F2 9.2 Tf (Goed om te weten: ) Tj
+/F3 9.2 Tf (de kern van de app werkt zonder internet. Je recept- en ingredi\353ntgegevens verlaten je iPhone niet,) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 71.8 Tm
+/F3 9.2 Tf (tenzij je zelf een brouwstaat deelt of print.) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 2) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 7898 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+0.78 0.42 0.11 rg
+46 716 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 720 Tm (Snel starten) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 709 m 549.28 709 l S
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 686.7 Tm (1.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 686.7 Tm
+/F1 9.3 Tf (Open ) Tj
+/F2 9.3 Tf (Recepten ) Tj
+/F1 9.3 Tf (en tik rechtsboven op ) Tj
+/F2 9.3 Tf (+ ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 670.9 Tm (2.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 670.9 Tm
+/F1 9.3 Tf (Geef je brouwsel een naam in het tabblad ) Tj
+/F2 9.3 Tf (Recept ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 655.1 Tm (3.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 655.1 Tm
+/F1 9.3 Tf (Vul bij ) Tj
+/F2 9.3 Tf (Bier en brouwdata ) Tj
+/F1 9.3 Tf (de belangrijke basisgegevens in, zoals biertype, brouwdatum, gewenste liters en hoofdgist.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 639.3 Tm (4.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 639.3 Tm
+/F1 9.3 Tf (Voeg bij ) Tj
+/F2 9.3 Tf (Mouten en granen ) Tj
+/F1 9.3 Tf (je storting toe.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 623.5 Tm (5.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 623.5 Tm
+/F1 9.3 Tf (Controleer bij ) Tj
+/F2 9.3 Tf (Voorspelling ) Tj
+/F1 9.3 Tf (de berekende waarden en bij ) Tj
+/F2 9.3 Tf (Water, volumes en rendement ) Tj
+/F1 9.3 Tf (de benodigde hoeveelheden.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 607.7 Tm (6.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 607.7 Tm
+/F1 9.3 Tf (Vul de maisch-, hop- en additiefgegevens verder aan.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 591.9 Tm (7.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 591.9 Tm
+/F1 9.3 Tf (Gebruik eventueel ) Tj
+/F2 9.3 Tf (Catalogus -> + ) Tj
+/F1 9.3 Tf (om een eigen ingredi\353nt met eigenschappen toe te voegen en kies het daarna in het) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 579.1 Tm
+/F1 9.3 Tf (recept.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 563.3 Tm (8.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 563.3 Tm
+/F1 9.3 Tf (Open ) Tj
+/F2 9.3 Tf (Brouwstaat ) Tj
+/F1 9.3 Tf (om het resultaat te controleren, te printen of te delen.) Tj
+ET
+0.95 0.89 0.82 rg
+46 513.2 503.28 39.6 re
+f
+0.78 0.42 0.11 rg
+46 513.2 4 39.6 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 536.6 Tm
+/F2 9.2 Tf (Tip: ) Tj
+/F3 9.2 Tf (werk de recepteditor van boven naar beneden af. Zo vul je eerst de gegevens in waarvan latere berekeningen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 523.8 Tm
+/F3 9.2 Tf (afhankelijk zijn.) Tj
+ET
+0.78 0.42 0.11 rg
+46 478.2 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 482.2 Tm (De vijf tabbladen) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 471.2 m 549.28 471.2 l S
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 437.8 76.94 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 445 Tm
+/F2 8.2 Tf (Tabblad) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+122.94 437.8 204.64 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 127.94 445 Tm
+/F2 8.2 Tf (Waarvoor gebruik je het?) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+327.59 437.8 221.69 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 332.59 445 Tm
+/F2 8.2 Tf (Belangrijkste acties) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 417.4 76.94 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 424.6 Tm
+/F2 8.2 Tf (Recepten) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+122.94 417.4 204.64 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 127.94 424.6 Tm
+/F1 8.2 Tf (Je brouwsels overzichtelijk houden) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+327.59 417.4 221.69 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 424.6 Tm
+/F1 8.2 Tf (Nieuw brouwsel maken, openen, dupliceren en verwijderen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 397 76.94 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 404.2 Tm
+/F2 8.2 Tf (Recept) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+122.94 397 204.64 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 127.94 404.2 Tm
+/F1 8.2 Tf (Alles voor \351\351n brouwsel invoeren) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+327.59 397 221.69 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 404.2 Tm
+/F1 8.2 Tf (Ingredi\353nten, maischschema, metingen, bottelen en notities) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 366.2 76.94 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 383.8 Tm
+/F2 8.2 Tf (Brouwstaat) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+122.94 366.2 204.64 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 127.94 383.8 Tm
+/F1 8.2 Tf (Een compact werkdocument maken) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+327.59 366.2 221.69 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 383.8 Tm
+/F1 8.2 Tf (Kerngegevens controleren, via AirPrint printen en als tekst) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 373.4 Tm
+/F1 8.2 Tf (delen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 335.4 76.94 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 353 Tm
+/F2 8.2 Tf (Catalogus) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+122.94 335.4 204.64 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 127.94 353 Tm
+/F1 8.2 Tf (Bieren, standaardingredi\353nten en eigen ingredi\353nten) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 127.94 342.6 Tm
+/F1 8.2 Tf (opzoeken) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+327.59 335.4 221.69 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 353 Tm
+/F1 8.2 Tf (Zoeken, filteren, details bekijken en eigen ingredi\353nten) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 342.6 Tm
+/F1 8.2 Tf (beheren) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 304.6 76.94 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 322.2 Tm
+/F2 8.2 Tf (Hulp) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+122.94 304.6 204.64 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 127.94 322.2 Tm
+/F1 8.2 Tf (Uitleg en gereedschappen vinden) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+327.59 304.6 221.69 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 322.2 Tm
+/F1 8.2 Tf (Eenheden omrekenen, temperaturen en cel-toelichtingen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 332.59 311.8 Tm
+/F1 8.2 Tf (lezen) Tj
+ET
+0.78 0.42 0.11 rg
+46 268.6 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 272.6 Tm (Een brouwsel van begin tot eind) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 261.6 m 549.28 261.6 l S
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 236.6 Tm (1. Basisgegevens invullen) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 214.2 Tm
+/F1 9.4 Tf (Open in ) Tj
+/F2 9.4 Tf (Recept ) Tj
+/F1 9.4 Tf (de sectie ) Tj
+/F2 9.4 Tf (Bier en brouwdata ) Tj
+/F1 9.4 Tf (. Vul hier onder andere in:) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 194.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 194.3 Tm
+/F1 9.3 Tf (naam en type bier;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 178.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 178.5 Tm
+/F1 9.3 Tf (thuisbrouwerij;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 162.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 162.7 Tm
+/F1 9.3 Tf (brouw- en botteldatum;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 146.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 146.9 Tm
+/F1 9.3 Tf (gewenste hoeveelheid bier;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 131.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 131.1 Tm
+/F1 9.3 Tf (hoofdgist;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 115.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 115.3 Tm
+/F1 9.3 Tf (installatieverlies, ketelinvloed en kooktijd;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 99.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 99.5 Tm
+/F1 9.3 Tf (beslagdikte en extracteffici\353ntie;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 83.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 83.7 Tm
+/F1 9.3 Tf (maischprofiel en eventueel een eiwitrust.) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 3) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 7937 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 732.6 Tm
+/F1 9.4 Tf (Datums kies je met een datumkiezer. Bij numerieke velden kun je een komma of een punt als decimaalteken gebruiken.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 710 Tm (2. De voorspelling controleren) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 687.6 Tm
+/F1 9.4 Tf (De sectie ) Tj
+/F2 9.4 Tf (Voorspelling ) Tj
+/F1 9.4 Tf (toont onder andere:) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 667.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 667.7 Tm
+/F1 9.3 Tf (totale storting en stamwort;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 651.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 651.9 Tm
+/F1 9.3 Tf (begin-SG en verwacht eind-SG;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 636.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 636.1 Tm
+/F1 9.3 Tf (kookkleur in EBC en bitterheid in IBU;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 620.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 620.3 Tm
+/F1 9.3 Tf (verwachte alcohol en benodigde wort;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 604.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 604.5 Tm
+/F1 9.3 Tf (een visuele indicatie van de voorspelde bierkleur.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 584.6 Tm
+/F1 9.4 Tf (Open ) Tj
+/F2 9.4 Tf (Water, volumes en rendement ) Tj
+/F1 9.4 Tf (voor de gedetailleerde berekeningen, zoals maischwater, spoelwater, verdamping,) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 571.6 Tm
+/F1 9.4 Tf (verliezen en minimaal ketelvolume.) Tj
+ET
+0.95 0.89 0.82 rg
+46 521.4 503.28 39.6 re
+f
+0.78 0.42 0.11 rg
+46 521.4 4 39.6 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 544.8 Tm
+/F2 9.2 Tf (Controleer eerst, brouw daarna: ) Tj
+/F3 9.2 Tf (een ontbrekende of onlogische invoer kan meerdere voorspellingen tegelijk) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 532 Tm
+/F3 9.2 Tf (be\357nvloeden.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 500.4 Tm (3. Mouten, granen, suikers en extracten toevoegen) Tj ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 467 144.34 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 474.2 Tm
+/F2 8.2 Tf (Sectie) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+190.34 467 78.27 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 195.34 474.2 Tm
+/F2 8.2 Tf (Capaciteit) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+268.61 467 280.67 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 273.61 474.2 Tm
+/F2 8.2 Tf (Wat vul je in?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 436.2 144.34 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 453.8 Tm
+/F2 8.2 Tf (Mouten en granen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+190.34 436.2 78.27 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 195.34 453.8 Tm
+/F1 8.2 Tf (11 regels) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+268.61 436.2 280.67 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 273.61 453.8 Tm
+/F1 8.2 Tf (Ingredi\353nt en hoeveelheid in kg; opbrengst, kleur en aandelen worden) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 273.61 443.4 Tm
+/F1 8.2 Tf (berekend) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 405.4 144.34 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 423 Tm
+/F2 8.2 Tf (Suikers en extracten in de) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 412.6 Tm
+/F2 8.2 Tf (kookketel) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+190.34 405.4 78.27 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 195.34 423 Tm
+/F1 8.2 Tf (5 regels) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+268.61 405.4 280.67 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 273.61 423 Tm
+/F1 8.2 Tf (Ingredi\353nt en hoeveelheid, aangevuld met berekende extractwaarden) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 385 144.34 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 392.2 Tm
+/F2 8.2 Tf (Totalen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+190.34 385 78.27 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 195.34 392.2 Tm
+/F1 8.2 Tf (Samenvatting) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+268.61 385 280.67 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 273.61 392.2 Tm
+/F1 8.2 Tf (Totale storting, extract en kleur v\363\363r het koken) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 365.6 Tm
+/F1 9.4 Tf (Tik op een ingredi\353ntrij om de keuze- en invoervelden te openen. Lege regels kun je ongebruikt laten. Eigen mouten en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 352.6 Tm
+/F1 9.4 Tf (suikers herken je aan ) Tj
+/F2 9.4 Tf (\(eigen\) ) Tj
+/F1 9.4 Tf (achter de naam; hun opbrengst, kleur en vergistingsgegevens worden bij keuze naar het recept) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 339.6 Tm
+/F1 9.4 Tf (gekopieerd.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 317 Tm (4. Het maischschema instellen) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 294.6 Tm
+/F1 9.4 Tf (In ) Tj
+/F2 9.4 Tf (Maischschema ) Tj
+/F1 9.4 Tf (vind je:) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 274.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 274.7 Tm
+/F1 9.3 Tf (maischwater en storttemperatuur;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 258.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 258.9 Tm
+/F1 9.3 Tf (maximaal vier maischstappen met temperatuur en duur;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 243.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 243.1 Tm
+/F1 9.3 Tf (filterspoelen, spoelwatertemperatuur en benodigde hoeveelheid spoelwater;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 227.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 227.3 Tm
+/F1 9.3 Tf (de SG- of \260Plato-waarde waarbij je stopt met spoelen.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 207.4 Tm
+/F2 9.4 Tf (High gravity brewing ) Tj
+/F1 9.4 Tf (bevat een optionele koudwatercorrectie. Open de sectie alleen als je die correctie daadwerkelijk wilt) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 194.4 Tm
+/F1 9.4 Tf (toepassen en lees de toelichting bij de velden.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 171.8 Tm (5. Hop en additieven toevoegen) Tj ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 138.4 163.53 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 145.6 Tm
+/F2 8.2 Tf (Sectie) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+209.53 138.4 80.03 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 214.53 145.6 Tm
+/F2 8.2 Tf (Capaciteit) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+289.56 138.4 259.72 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 294.56 145.6 Tm
+/F2 8.2 Tf (Gebruik) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 118 163.53 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 125.2 Tm
+/F2 8.2 Tf (Hop en bitterheid) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+209.53 118 80.03 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 214.53 125.2 Tm
+/F1 8.2 Tf (6 hopgiften) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+289.56 118 259.72 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 294.56 125.2 Tm
+/F1 8.2 Tf (Hopsoort, vorm, hoeveelheid, alfazuur en toevoegmoment) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 97.6 163.53 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 104.8 Tm
+/F2 8.2 Tf (Ge\357someriseerd hopextract) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+209.53 97.6 80.03 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 214.53 104.8 Tm
+/F1 8.2 Tf (1 regel) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+289.56 97.6 259.72 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 294.56 104.8 Tm
+/F1 8.2 Tf (Hoeveelheid en alfazuur van een extract) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 77.2 163.53 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 84.4 Tm
+/F2 8.2 Tf (Kruiden, brouwzouten en additieven) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+209.53 77.2 80.03 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 214.53 84.4 Tm
+/F1 8.2 Tf (9 regels) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+289.56 77.2 259.72 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 294.56 84.4 Tm
+/F1 8.2 Tf (Additief, hoeveelheid, tijdstip en eenheid) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 4) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 8747 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 732.6 Tm
+/F1 9.4 Tf (Bij hop kun je bij het toevoegmoment een aantal minuten of een tekst zoals ) Tj
+/F2 9.4 Tf (FWH ) Tj
+/F1 9.4 Tf (, ) Tj
+/F2 9.4 Tf (koud ) Tj
+/F1 9.4 Tf (of ) Tj
+/F2 9.4 Tf (gistvat ) Tj
+/F1 9.4 Tf (gebruiken, afhankelijk) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 719.6 Tm
+/F1 9.4 Tf (van het veld en de toelichting. Bij een eigen hopsoort of additief worden alfazuur, vorm, eenheid en advies uit je eigen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 706.6 Tm
+/F1 9.4 Tf (gegevens overgenomen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 684 Tm (6. Metingen en gisting registreren) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 661.6 Tm
+/F1 9.4 Tf (Vul tijdens en na het brouwen de relevante secties aan:) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 641.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 641.7 Tm
+/F2 9.3 Tf (Metingen na koelen: ) Tj
+/F1 9.3 Tf (meeteenheid, gemeten waarde, volumes en beginwaarden.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 625.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 625.9 Tm
+/F2 9.3 Tf (Giststarter: ) Tj
+/F1 9.3 Tf (startervolume, benodigde gist en instructies.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 610.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 610.1 Tm
+/F2 9.3 Tf (Metingen na hoofdgisting: ) Tj
+/F1 9.3 Tf (eindmeting, refractometergegevens, vergistingsgraad en alcohol.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 594.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 594.3 Tm
+/F2 9.3 Tf (Brouwlogboek op de brouwstaat: ) Tj
+/F1 9.3 Tf (data en temperaturen van de gistingsstappen.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 574.4 Tm
+/F1 9.4 Tf (De app berekent afhankelijke waarden opnieuw zodra je een meting wijzigt.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 551.8 Tm (7. Bottelen en flesvoorraad bijhouden) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 529.4 Tm
+/F1 9.4 Tf (In ) Tj
+/F2 9.4 Tf (Bottelen volgens de planner ) Tj
+/F1 9.4 Tf (vul je onder andere hergisting, bottelgist, suikersoort en eventuele eigen bottelsuiker in. De) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 516.4 Tm
+/F1 9.4 Tf (app berekent de adviessuiker en de finale gift.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 496.4 Tm
+/F1 9.4 Tf (Gebruik daarna:) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 476.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 476.5 Tm
+/F2 9.3 Tf (Bottelgegevens op de brouwstaat ) Tj
+/F1 9.3 Tf (voor liters, suiker, gist en botteldatum;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 460.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 460.7 Tm
+/F2 9.3 Tf (Flesvoorraad ) Tj
+/F1 9.3 Tf (voor maximaal vijf flesformaten, aantallen, totale inhoud en overschot;) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 444.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 444.9 Tm
+/F2 9.3 Tf (Notities ) Tj
+/F1 9.3 Tf (voor eigen observaties en extra notitieregels.) Tj
+ET
+0.78 0.42 0.11 rg
+46 408.4 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 412.4 Tm (Recepten beheren) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 401.4 m 549.28 401.4 l S
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 368 119.2 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 375.2 Tm
+/F2 8.2 Tf (Actie) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 368 231.77 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 170.2 375.2 Tm
+/F2 8.2 Tf (Zo doe je het) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 368 152.31 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 401.97 375.2 Tm
+/F2 8.2 Tf (Resultaat) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 337.2 119.2 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 354.8 Tm
+/F2 8.2 Tf (Nieuw brouwsel) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 337.2 231.77 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 354.8 Tm
+/F1 8.2 Tf (Tik in ) Tj
+/F2 8.2 Tf (Recepten ) Tj
+/F1 8.2 Tf (of ) Tj
+/F2 8.2 Tf (Recept ) Tj
+/F1 8.2 Tf (op ) Tj
+/F2 8.2 Tf (+) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 337.2 152.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 354.8 Tm
+/F1 8.2 Tf (Een nieuw recept wordt gemaakt en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 344.4 Tm
+/F1 8.2 Tf (geopend) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 316.8 119.2 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 324 Tm
+/F2 8.2 Tf (Openen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 316.8 231.77 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 324 Tm
+/F1 8.2 Tf (Tik op een recept in de lijst) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 316.8 152.31 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 324 Tm
+/F1 8.2 Tf (De recepteditor opent met dat brouwsel) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 286 119.2 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 303.6 Tm
+/F2 8.2 Tf (Dupliceren) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 286 231.77 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 303.6 Tm
+/F1 8.2 Tf (Houd een recept ingedrukt en kies ) Tj
+/F2 8.2 Tf (Dupliceer ) Tj
+/F1 8.2 Tf (, of veeg naar) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 293.2 Tm
+/F1 8.2 Tf (links) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 286 152.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 303.6 Tm
+/F1 8.2 Tf (Een kopie met \223kopie\224 in de naam) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 293.2 Tm
+/F1 8.2 Tf (wordt gemaakt) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 255.2 119.2 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 272.8 Tm
+/F2 8.2 Tf (Verwijderen via Wijzig) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 255.2 231.77 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 272.8 Tm
+/F1 8.2 Tf (Tik linksboven op ) Tj
+/F2 8.2 Tf (Wijzig ) Tj
+/F1 8.2 Tf (, gebruik het verwijdericoon en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 262.4 Tm
+/F1 8.2 Tf (bevestig) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 255.2 152.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 272.8 Tm
+/F1 8.2 Tf (Het recept wordt definitief verwijderd) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 224.4 119.2 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 242 Tm
+/F2 8.2 Tf (Verwijderen via contextmenu) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 231.6 Tm
+/F2 8.2 Tf (of vegen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 224.4 231.77 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 242 Tm
+/F1 8.2 Tf (Houd het recept ingedrukt of veeg naar links, kies ) Tj
+/F2 8.2 Tf (Verwijder) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 231.6 Tm
+/F1 8.2 Tf (en bevestig) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 224.4 152.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 242 Tm
+/F1 8.2 Tf (Het recept wordt definitief verwijderd) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 193.6 119.2 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 211.2 Tm
+/F2 8.2 Tf (Terug naar de lijst) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+165.2 193.6 231.77 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 211.2 Tm
+/F1 8.2 Tf (Tik in ) Tj
+/F2 8.2 Tf (Recept ) Tj
+/F1 8.2 Tf (linksboven op ) Tj
+/F2 8.2 Tf (Recepten ) Tj
+/F1 8.2 Tf (of rechtsboven op) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 170.2 200.8 Tm
+/F2 8.2 Tf (Gereed) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+396.97 193.6 152.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 401.97 211.2 Tm
+/F1 8.2 Tf (Je keert terug naar ) Tj
+/F2 8.2 Tf (Recepten) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 174.2 Tm
+/F1 9.4 Tf (De lijst is gesorteerd op recent gewijzigde brouwsels. Wijzigingen worden automatisch bewaard; een aparte opslaanknop is) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 161.2 Tm
+/F1 9.4 Tf (niet nodig.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 138.6 Tm (Toetsenbord en bevestigingsknoppen) Tj ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 116.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 116.3 Tm
+/F1 9.3 Tf (Tik op ) Tj
+/F2 9.3 Tf (Gereed ) Tj
+/F1 9.3 Tf (rechtsboven het toetsenbord om het toetsenbord te sluiten. Bij scrollbare invoerschermen kun je het) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 103.5 Tm
+/F1 9.3 Tf (toetsenbord ook weg scrollen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 87.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 87.7 Tm
+/F2 9.3 Tf (Recepten ) Tj
+/F1 9.3 Tf (en ) Tj
+/F2 9.3 Tf (Gereed ) Tj
+/F1 9.3 Tf (brengen je van de recepteditor terug naar het overzicht.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 71.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 71.9 Tm
+/F1 9.3 Tf (Een catalogusdetail heeft linksboven ) Tj
+/F2 9.3 Tf (Catalogus ) Tj
+/F1 9.3 Tf (om terug te gaan.) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 5) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 6019 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 732.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 732.7 Tm
+/F1 9.3 Tf (Een formulier in een sheet heeft ) Tj
+/F2 9.3 Tf (Annuleer ) Tj
+/F1 9.3 Tf (links en ) Tj
+/F2 9.3 Tf (Bewaar ) Tj
+/F1 9.3 Tf (rechts.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 716.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 716.9 Tm
+/F1 9.3 Tf (Een verwijdervraag heeft altijd ) Tj
+/F2 9.3 Tf (Annuleer ) Tj
+/F1 9.3 Tf (en een rode ) Tj
+/F2 9.3 Tf (Verwijder ) Tj
+/F1 9.3 Tf (-knop.) Tj
+ET
+0.95 0.89 0.82 rg
+46 666.8 503.28 39.6 re
+f
+0.78 0.42 0.11 rg
+46 666.8 4 39.6 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 690.2 Tm
+/F2 9.2 Tf (Let op: ) Tj
+/F3 9.2 Tf (verwijderen kun je niet in de app ongedaan maken. Controleer daarom bij de bevestigingsvraag of je het juiste) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 677.4 Tm
+/F3 9.2 Tf (brouwsel hebt geselecteerd.) Tj
+ET
+0.78 0.42 0.11 rg
+46 631.8 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 635.8 Tm (Waarden, eenheden en formules) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 624.8 m 549.28 624.8 l S
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 599.8 Tm (Invoer en decimale tekens) Tj ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 577.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 577.5 Tm
+/F1 9.3 Tf (Gebruik de eenheid die bij het veld of in de toelichting staat.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 561.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 561.7 Tm
+/F1 9.3 Tf (Een komma en een punt worden beide als decimaalteken herkend, bijvoorbeeld ) Tj
+/F4 9.3 Tf (2,5 ) Tj
+/F1 9.3 Tf (en ) Tj
+/F4 9.3 Tf (2.5 ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 545.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 545.9 Tm
+/F1 9.3 Tf (Voer in een numeriek veld geen meeteenheid als tekst in; de eenheid staat al bij het veld of in de toelichting.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 530.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 530.1 Tm
+/F1 9.3 Tf (Bij een ongeldig getal kan de melding ) Tj
+/F2 9.3 Tf (Controleer de invoer ) Tj
+/F1 9.3 Tf (verschijnen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 507.6 Tm (Berekende waarden en handmatige overschrijvingen) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 485.2 Tm
+/F1 9.4 Tf (Volgens de in-app uitleg zijn grijze waarden formules. Wijzig alleen velden die daarvoor bedoeld zijn. Waar de knop ) Tj
+/F2 9.4 Tf (Herstel) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 472.2 Tm
+/F2 9.4 Tf (formule of standaard ) Tj
+/F1 9.4 Tf (staat, kun je een handmatige overschrijving ongedaan maken en terugkeren naar de formule of) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 459.2 Tm
+/F1 9.4 Tf (standaardwaarde.) Tj
+ET
+0.95 0.89 0.82 rg
+46 421.8 503.28 26.8 re
+f
+0.78 0.42 0.11 rg
+46 421.8 4 26.8 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 432.4 Tm
+/F2 9.2 Tf (Tip: ) Tj
+/F3 9.2 Tf (noteer v\363\363r een handmatige overschrijving waarom je die maakt. Zo blijft je brouwlogboek later beter te volgen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 400.8 Tm (Foutwaarden) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 378.4 Tm
+/F1 9.4 Tf (Een rode foutwaarde of een melding zoals ) Tj
+/F4 9.4 Tf (Fout ... ) Tj
+/F1 9.4 Tf (betekent dat een berekening niet geldig is. Controleer de afhankelijke) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 365.4 Tm
+/F1 9.4 Tf (invoervelden en open ) Tj
+/F2 9.4 Tf (Hulp -> Rekenkern -> Diagnostiek ) Tj
+/F1 9.4 Tf (als dat onderdeel zichtbaar is.) Tj
+ET
+0.78 0.42 0.11 rg
+46 328.8 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 332.8 Tm (Brouwstaat printen en delen) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 321.8 m 549.28 321.8 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 299.4 Tm
+/F1 9.4 Tf (Open ) Tj
+/F2 9.4 Tf (Brouwstaat ) Tj
+/F1 9.4 Tf (met een geselecteerd recept. Je ziet eerst de acties en kerngegevens, gevolgd door de volledige tekst.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 276.8 Tm (Print via AirPrint) Tj ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 254.5 Tm (1.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 254.5 Tm
+/F1 9.3 Tf (Zorg dat je iPhone en de AirPrint-printer op hetzelfde netwerk zijn.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 238.7 Tm (2.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 238.7 Tm
+/F1 9.3 Tf (Tik op ) Tj
+/F2 9.3 Tf (Print via AirPrint ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 222.9 Tm (3.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 222.9 Tm
+/F1 9.3 Tf (Kies de printer en controleer het voorbeeld.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 207.1 Tm (4.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 207.1 Tm
+/F1 9.3 Tf (Start de printopdracht.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 187.2 Tm
+/F1 9.4 Tf (De paginering wordt door iOS en de printer afgehandeld.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 164.6 Tm (Deel brouwstaat) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 142.2 Tm
+/F1 9.4 Tf (Tik op ) Tj
+/F2 9.4 Tf (Deel brouwstaat ) Tj
+/F1 9.4 Tf (om de tekst via een beschikbare app of systeemfunctie te delen. Je kiest zelf of en waar je de) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 129.2 Tm
+/F1 9.4 Tf (gegevens naartoe stuurt.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 109.2 Tm
+/F1 9.4 Tf (De brouwstaat bevat onder andere brouwgegevens, mouten, suikers, maischschema, hop, additieven, gisting, bottelen,) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 96.2 Tm
+/F1 9.4 Tf (flesvoorraad en je notities.) Tj
+ET
+0.95 0.89 0.82 rg
+46 58.8 503.28 26.8 re
+f
+0.78 0.42 0.11 rg
+46 58.8 4 26.8 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 69.4 Tm
+/F2 9.2 Tf (Let op: ) Tj
+/F3 9.2 Tf (een gedeelde of geprinte brouwstaat is een verslag, geen volledige back-up van alle receptgegevens.) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 6) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 9094 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+0.78 0.42 0.11 rg
+46 716 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 720 Tm (Catalogus, eigen ingredi\353nten en hulp) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 709 m 549.28 709 l S
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 684 Tm (Catalogus doorzoeken en filteren) Tj ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 661.7 Tm (1.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 661.7 Tm
+/F1 9.3 Tf (Open ) Tj
+/F2 9.3 Tf (Catalogus ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 645.9 Tm (2.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 645.9 Tm
+/F1 9.3 Tf (Tik in het zoekveld en voer een naam of eigenschap in, zoals ) Tj
+/F4 9.3 Tf (hop ) Tj
+/F1 9.3 Tf (, ) Tj
+/F4 9.3 Tf (alfazuur ) Tj
+/F1 9.3 Tf (of ) Tj
+/F4 9.3 Tf (EBC ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 630.1 Tm (3.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 630.1 Tm
+/F1 9.3 Tf (Gebruik linksboven het menu ) Tj
+/F2 9.3 Tf (Categorie ) Tj
+/F1 9.3 Tf (om eventueel \351\351n groep te tonen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 614.3 Tm (4.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 614.3 Tm
+/F1 9.3 Tf (Tik op een resultaat om alle beschikbare detailgegevens te lezen en te selecteren.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 594.4 Tm
+/F1 9.4 Tf (Er wordt gezocht in de naam, subtitel, eigenschapsnamen en detailwaarden, zonder rekening te houden met hoofdletters.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 581.4 Tm
+/F1 9.4 Tf (Met ) Tj
+/F2 9.4 Tf (Alle categorie\353n ) Tj
+/F1 9.4 Tf (en een leeg zoekveld zie je alles.) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 550.4 161.05 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 557.6 Tm
+/F2 8.2 Tf (Standaardgroep) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 550.4 342.23 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 212.05 557.6 Tm
+/F2 8.2 Tf (Aantal) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 530 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 537.2 Tm
+/F1 8.2 Tf (Bieren) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 530 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 537.2 Tm
+/F1 8.2 Tf (54) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 509.6 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 516.8 Tm
+/F1 8.2 Tf (Mouten en granen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 509.6 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 516.8 Tm
+/F1 8.2 Tf (43) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 489.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 496.4 Tm
+/F1 8.2 Tf (Suikers en extracten) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 489.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 496.4 Tm
+/F1 8.2 Tf (28) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 468.8 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 476 Tm
+/F1 8.2 Tf (Hop) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 468.8 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 476 Tm
+/F1 8.2 Tf (45) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 448.4 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 455.6 Tm
+/F1 8.2 Tf (Gisten) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 448.4 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 455.6 Tm
+/F1 8.2 Tf (106) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 428 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 435.2 Tm
+/F1 8.2 Tf (Kruiden en additieven) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 428 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 435.2 Tm
+/F1 8.2 Tf (29) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 407.6 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 414.8 Tm
+/F2 8.2 Tf (Totaal standaard) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 407.6 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 414.8 Tm
+/F2 8.2 Tf (305) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 388.2 Tm
+/F1 9.4 Tf (Zodra je eigen ingredi\353nten bewaart, verschijnt daarnaast de groep ) Tj
+/F2 9.4 Tf (Mijn ingredi\353nten ) Tj
+/F1 9.4 Tf (. Die groep is niet inbegrepen in de) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 375.2 Tm
+/F1 9.4 Tf (305 standaarditems.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 352.6 Tm (Eigen ingredi\353nt toevoegen) Tj ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 330.3 Tm (1.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 330.3 Tm
+/F1 9.3 Tf (Open ) Tj
+/F2 9.3 Tf (Catalogus ) Tj
+/F1 9.3 Tf (en tik rechtsboven op ) Tj
+/F2 9.3 Tf (+ ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 314.5 Tm (2.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 314.5 Tm
+/F1 9.3 Tf (Geef een unieke naam en kies een categorie.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 298.7 Tm (3.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 298.7 Tm
+/F1 9.3 Tf (Vul de eigenschappen in. Velden met ) Tj
+/F4 9.3 Tf (* ) Tj
+/F1 9.3 Tf (zijn verplicht voor een betrouwbare berekening.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 282.9 Tm (4.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 282.9 Tm
+/F1 9.3 Tf (Tik rechtsboven op ) Tj
+/F2 9.3 Tf (Bewaar ) Tj
+/F1 9.3 Tf (. Met ) Tj
+/F2 9.3 Tf (Annuleer ) Tj
+/F1 9.3 Tf (verwerp je de wijzigingen.) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 252 78.31 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 259.2 Tm
+/F2 8.2 Tf (Categorie) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 252 246.63 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 129.31 259.2 Tm
+/F2 8.2 Tf (Verplichte velden) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 252 178.33 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 375.95 259.2 Tm
+/F2 8.2 Tf (Optionele informatie) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 231.6 78.31 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 238.8 Tm
+/F2 8.2 Tf (Mout of graan) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 231.6 246.63 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 238.8 Tm
+/F1 8.2 Tf (Opbrengst, kleur en vergistingscorrectie) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 231.6 178.33 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 238.8 Tm
+/F1 8.2 Tf (Notities) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 211.2 78.31 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 218.4 Tm
+/F2 8.2 Tf (Suiker of extract) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 211.2 246.63 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 218.4 Tm
+/F1 8.2 Tf (Opbrengst, kleur en vergistbaarheid) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 211.2 178.33 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 218.4 Tm
+/F1 8.2 Tf (Notities) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 180.4 78.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 198 Tm
+/F2 8.2 Tf (Hop) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 180.4 246.63 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 198 Tm
+/F1 8.2 Tf (Alfazuur en vorm) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 180.4 178.33 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 198 Tm
+/F1 8.2 Tf (Eigenschappen, vervangers, biertype en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 187.6 Tm
+/F1 8.2 Tf (notities) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 149.6 78.31 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 167.2 Tm
+/F2 8.2 Tf (Gist) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 149.6 246.63 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 167.2 Tm
+/F1 8.2 Tf (SVG op mout, SVG op suiker, adviestemperatuur en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 156.8 Tm
+/F1 8.2 Tf (korrel/vloeibaar) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 149.6 178.33 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 167.2 Tm
+/F1 8.2 Tf (Notities en gistomschrijving) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 129.2 78.31 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 136.4 Tm
+/F2 8.2 Tf (Additief) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 129.2 246.63 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 136.4 Tm
+/F1 8.2 Tf (Eenheid) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 129.2 178.33 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 136.4 Tm
+/F1 8.2 Tf (Advies en notities) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 108.8 78.31 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 116 Tm
+/F2 8.2 Tf (Bier) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+124.31 108.8 246.63 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 129.31 116 Tm
+/F1 8.2 Tf (Geen verplichte velden) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+370.95 108.8 178.33 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 375.95 116 Tm
+/F1 8.2 Tf (\260Plato, SG, alcohol, EBC, IBU en notities) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 89.4 Tm
+/F1 9.4 Tf (Gebruik een komma of punt voor decimalen. Bij gist mag de temperatuur ook een bereik zijn, bijvoorbeeld ) Tj
+/F4 9.4 Tf (18...22 ) Tj
+/F1 9.4 Tf (. De) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 76.4 Tm
+/F1 9.4 Tf (categorie ) Tj
+/F2 9.4 Tf (Bier ) Tj
+/F1 9.4 Tf (is bedoeld voor je eigen catalogus en verschijnt niet als ingredi\353ntkeuze in een recept.) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 7) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 7273 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 730 Tm (Eigen ingredi\353nten gebruiken en beheren) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 707.6 Tm
+/F1 9.4 Tf (Open in ) Tj
+/F2 9.4 Tf (Recept ) Tj
+/F1 9.4 Tf (de bijbehorende ingredi\353ntrij en kies de naam met ) Tj
+/F2 9.4 Tf (\(eigen\) ) Tj
+/F1 9.4 Tf (erachter:) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 687.7 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 687.7 Tm
+/F1 9.3 Tf (Bij mout en suiker worden opbrengst, kleur en vergistingscorrectie of vergistbaarheid naar de berekening gekopieerd.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 671.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 671.9 Tm
+/F1 9.3 Tf (Bij hop worden alfazuur, vorm en eigenschappen overgenomen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 656.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 656.1 Tm
+/F1 9.3 Tf (Bij hoofdgist worden vergistingsgegevens, temperatuur, vorm en omschrijving toegepast; bij bottelgist wordt de) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 643.3 Tm
+/F1 9.3 Tf (omschrijving overgenomen.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 627.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 627.5 Tm
+/F1 9.3 Tf (Bij een additief worden eenheid en advies overgenomen.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 607.6 Tm
+/F1 9.4 Tf (De app herstelt de oorspronkelijke formules wanneer je daarna een standaardingredi\353nt kiest. Bij een eigen ingredi\353nt) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 594.6 Tm
+/F1 9.4 Tf (betekent ) Tj
+/F2 9.4 Tf (Herstel ingredi\353ntenwaarden ) Tj
+/F1 9.4 Tf (dat de eigen eigenschappen opnieuw worden toegepast. Controleer na het kiezen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 581.6 Tm
+/F1 9.4 Tf (van een eigen ingredi\353nt de voorspelling en vul de hoeveelheid in.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 561.6 Tm
+/F1 9.4 Tf (Tik in de catalogus op een eigen ingredi\353nt voor ) Tj
+/F2 9.4 Tf (Wijzig ingredi\353nt ) Tj
+/F1 9.4 Tf (of ) Tj
+/F2 9.4 Tf (Verwijder ingredi\353nt ) Tj
+/F1 9.4 Tf (. Eigenschappen worden bij) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 548.6 Tm
+/F1 9.4 Tf (keuze naar een recept gekopieerd: latere wijzigingen aan het ingredi\353nt veranderen bestaande recepten niet automatisch.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 535.6 Tm
+/F1 9.4 Tf (Wissel zo nodig eerst naar een ander ingredi\353nt en kies het eigen ingredi\353nt opnieuw om nieuwe waarden toe te passen. Bij) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 522.6 Tm
+/F1 9.4 Tf (het verwijderen van een eigen ingredi\353nt behouden bestaande recepten de al gekopieerde waarden.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 500 Tm (Hulp en gegevens) Tj ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 466.6 161.05 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 473.8 Tm
+/F2 8.2 Tf (Onderdeel) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 466.6 342.23 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 212.05 473.8 Tm
+/F2 8.2 Tf (Wat je er vindt) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 446.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 453.4 Tm
+/F2 8.2 Tf (Snel starten) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 446.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 453.4 Tm
+/F1 8.2 Tf (Een korte uitleg over recepteditor, opslag en de brouwstaat) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 425.8 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 433 Tm
+/F2 8.2 Tf (Eenheden omrekenen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 425.8 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 433 Tm
+/F1 8.2 Tf (\260F naar \260C, gallons naar liters, lbs naar kg en oz naar gram) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 405.4 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 412.6 Tm
+/F2 8.2 Tf (Verstijfseltemperaturen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 405.4 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 412.6 Tm
+/F1 8.2 Tf (Richtwaarden voor gerst, tarwe, rogge, haver, ma\357s en rijst) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 385 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 392.2 Tm
+/F2 8.2 Tf (Rekenkern) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 385 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 392.2 Tm
+/F1 8.2 Tf (Aantallen cellen, formules en named ranges; diagnostiek bij problemen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 364.6 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 371.8 Tm
+/F2 8.2 Tf (Oorspronkelijke cel-toelichtingen) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 364.6 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 371.8 Tm
+/F1 8.2 Tf (De toelichting bij afzonderlijke Excel-cellen) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 344.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 351.4 Tm
+/F2 8.2 Tf (Invoervalidaties) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 344.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 351.4 Tm
+/F1 8.2 Tf (Invoervoorschriften en foutmeldingen uit de bronwerkmap) Tj
+ET
+0.78 0.42 0.11 rg
+46 308.2 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 312.2 Tm (Gegevens, privacy en back-ups) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 301.2 m 549.28 301.2 l S
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 276.2 Tm (Wat gebeurt er met je gegevens?) Tj ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 253.9 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 253.9 Tm
+/F1 9.3 Tf (Recepten, metingen en eigen ingredi\353nten worden automatisch in de lokale opslag van de app bewaard.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 238.1 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 238.1 Tm
+/F1 9.3 Tf (Je hebt geen account nodig. De app bevat geen analyse- of advertentiediensten en geen cloudsynchronisatie.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 222.3 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 222.3 Tm
+/F1 9.3 Tf (Het oorspronkelijke Excel-bestand is tijdens normaal gebruik niet nodig.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 206.5 Tm (\225) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 206.5 Tm
+/F1 9.3 Tf (Delen en printen gebeurt alleen wanneer jij daarvoor kiest.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 12 Tf 1 0 0 1 46 184 Tm (Back-ups) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 161.6 Tm
+/F1 9.4 Tf (De app heeft ) Tj
+/F2 9.4 Tf (geen ingebouwde volledige export- of back-upknop ) Tj
+/F1 9.4 Tf (. Gebruik de normale back-upmogelijkheden van iOS en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 148.6 Tm
+/F1 9.4 Tf (controleer of app-gegevens worden meegenomen. Een versleutelde back-up via je Mac is een goede keuze.) Tj
+ET
+0.95 0.89 0.82 rg
+46 98.4 503.28 39.6 re
+f
+0.78 0.42 0.11 rg
+46 98.4 4 39.6 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 121.8 Tm
+/F2 9.2 Tf (Belangrijk: ) Tj
+/F3 9.2 Tf (test af en toe of je back-up ook daadwerkelijk werkt. Een brouwstaat delen is handig voor documentatie,) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 109 Tm
+/F3 9.2 Tf (maar herstelt geen volledige receptdatabase.) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 8) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 11218 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+0.78 0.42 0.11 rg
+46 716 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 720 Tm (De app op je iPhone zetten) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 709 m 549.28 709 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 686.6 Tm
+/F1 9.4 Tf (Deze repository publiceert niet zelf naar TestFlight of de App Store. Voor eigen gebruik kun je de app rechtstreeks vanuit) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 673.6 Tm
+/F1 9.4 Tf (Xcode installeren.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 653.7 Tm (1.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 653.7 Tm
+/F1 9.3 Tf (Zorg voor een Mac met ) Tj
+/F2 9.3 Tf (Xcode 16 of nieuwer ) Tj
+/F1 9.3 Tf (en een iPhone met ) Tj
+/F2 9.3 Tf (iOS 17 of nieuwer ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 637.9 Tm (2.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 637.9 Tm
+/F1 9.3 Tf (Open ) Tj
+/F4 9.3 Tf (Brouwplanner.xcodeproj ) Tj
+/F1 9.3 Tf (in Xcode.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 622.1 Tm (3.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 622.1 Tm
+/F1 9.3 Tf (Voeg je Apple ID toe via ) Tj
+/F2 9.3 Tf (Xcode -> Settings -> Accounts ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 606.3 Tm (4.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 606.3 Tm
+/F1 9.3 Tf (Verbind de iPhone via USB en vertrouw de computer.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 590.5 Tm (5.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 590.5 Tm
+/F1 9.3 Tf (Selecteer bij het target ) Tj
+/F2 9.3 Tf (Brouwplanner -> Signing & Capabilities ) Tj
+/F1 9.3 Tf (je eigen team en schakel automatisch ondertekenen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 577.7 Tm
+/F1 9.3 Tf (in.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 561.9 Tm (6.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 561.9 Tm
+/F1 9.3 Tf (Schakel op de iPhone ) Tj
+/F2 9.3 Tf (Developer Mode ) Tj
+/F1 9.3 Tf (in via ) Tj
+/F2 9.3 Tf (Instellingen -> Privacy en beveiliging ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.78 0.42 0.11 rg /F2 9.3 Tf 1 0 0 1 48 546.1 Tm (7.) Tj ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 68 546.1 Tm
+/F1 9.3 Tf (Kies de fysieke iPhone als bestemming en druk op ) Tj
+/F2 9.3 Tf (Cmd+R ) Tj
+/F1 9.3 Tf (.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 526.2 Tm
+/F1 9.4 Tf (Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na ) Tj
+/F2 9.4 Tf (7 dagen ) Tj
+/F1 9.4 Tf (. Je installeert de app dan opnieuw) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 513.2 Tm
+/F1 9.4 Tf (vanuit Xcode. Voor TestFlight of publicatie in de App Store is een betaald Apple Developer Program-lidmaatschap nodig.) Tj
+ET
+0.78 0.42 0.11 rg
+46 476.6 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 480.6 Tm (Probleemoplossing) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 469.6 m 549.28 469.6 l S
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 436.2 148.51 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 443.4 Tm
+/F2 8.2 Tf (Probleem) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 436.2 162.26 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 199.51 443.4 Tm
+/F2 8.2 Tf (Controleer dit) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 436.2 192.51 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 361.77 443.4 Tm
+/F2 8.2 Tf (Volgende stap) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 415.8 148.51 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 423 Tm
+/F2 8.2 Tf (Geen recept geselecteerd) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 415.8 162.26 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 423 Tm
+/F1 8.2 Tf (Is er al een brouwsel?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 415.8 192.51 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 423 Tm
+/F1 8.2 Tf (Open ) Tj
+/F2 8.2 Tf (Recepten ) Tj
+/F1 8.2 Tf (en kies of maak een recept) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 385 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 402.6 Tm
+/F1 8.2 Tf (Een getal wordt niet geaccepteerd) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 385 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 402.6 Tm
+/F1 8.2 Tf (Staan er letters of eenheden in het veld?) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 385 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 402.6 Tm
+/F1 8.2 Tf (Gebruik alleen het getal; een komma of punt mag) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 392.2 Tm
+/F1 8.2 Tf (als decimaal) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 354.2 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 371.8 Tm
+/F1 8.2 Tf (Een berekende waarde is rood of) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 361.4 Tm
+/F1 8.2 Tf (onlogisch) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 354.2 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 371.8 Tm
+/F1 8.2 Tf (Zijn verplichte velden leeg of) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 361.4 Tm
+/F1 8.2 Tf (onrealistisch?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 354.2 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 371.8 Tm
+/F1 8.2 Tf (Controleer de invoer en gebruik waar beschikbaar) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 361.4 Tm
+/F2 8.2 Tf (Herstel formule of standaard) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 323.4 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 341 Tm
+/F1 8.2 Tf (Diagnostiek verschijnt in ) Tj
+/F2 8.2 Tf (Hulp) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 323.4 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 341 Tm
+/F1 8.2 Tf (Welke cel of formule wordt genoemd?) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 323.4 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 341 Tm
+/F1 8.2 Tf (Noteer de melding en controleer die cel en zijn) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 330.6 Tm
+/F1 8.2 Tf (afhankelijkheden) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 292.6 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 310.2 Tm
+/F1 8.2 Tf (De catalogus toont geen resultaten) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 292.6 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 310.2 Tm
+/F1 8.2 Tf (Is de zoekterm te lang of staat er een) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 299.8 Tm
+/F1 8.2 Tf (categoriefilter aan?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 292.6 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 310.2 Tm
+/F1 8.2 Tf (Wis het zoekveld, kies ) Tj
+/F2 8.2 Tf (Alle categorie\353n ) Tj
+/F1 8.2 Tf (of gebruik) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 299.8 Tm
+/F1 8.2 Tf (een korter deel van de naam) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 261.8 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 279.4 Tm
+/F1 8.2 Tf (Het toetsenbord blijft over de invoer) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 269 Tm
+/F1 8.2 Tf (staan) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 261.8 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 279.4 Tm
+/F1 8.2 Tf (Is de Gereed-balk zichtbaar?) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 261.8 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 279.4 Tm
+/F1 8.2 Tf (Tik op ) Tj
+/F2 8.2 Tf (Gereed ) Tj
+/F1 8.2 Tf (of scroll de invoer interactief) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 231 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 248.6 Tm
+/F1 8.2 Tf (Een eigen ingredi\353nt ontbreekt in het) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 238.2 Tm
+/F1 8.2 Tf (recept) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 231 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 248.6 Tm
+/F1 8.2 Tf (Kloppen categorie en verplichte) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 238.2 Tm
+/F1 8.2 Tf (eigenschappen?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 231 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 248.6 Tm
+/F1 8.2 Tf (Open de catalogusdetail en controleer de gegevens) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 238.2 Tm
+/F1 8.2 Tf (met ) Tj
+/F2 8.2 Tf (Wijzig ingredi\353nt) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 200.2 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 217.8 Tm
+/F1 8.2 Tf (Een eigen ingredi\353nt geeft een) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 207.4 Tm
+/F1 8.2 Tf (onlogische voorspelling) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 200.2 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 217.8 Tm
+/F1 8.2 Tf (Zijn hoeveelheid en eigenschappen) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 207.4 Tm
+/F1 8.2 Tf (realistisch ingevuld?) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 200.2 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 217.8 Tm
+/F1 8.2 Tf (Controleer opbrengst, kleur, vergistingsgegevens,) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 207.4 Tm
+/F1 8.2 Tf (alfazuur en eenheden) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 169.4 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 187 Tm
+/F1 8.2 Tf (AirPrint vindt geen printer) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 169.4 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 187 Tm
+/F1 8.2 Tf (Staan iPhone en printer op hetzelfde) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 176.6 Tm
+/F1 8.2 Tf (wifi-netwerk?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 169.4 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 187 Tm
+/F1 8.2 Tf (Controleer de printer en kies anders ) Tj
+/F2 8.2 Tf (Deel) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 176.6 Tm
+/F2 8.2 Tf (brouwstaat) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 138.6 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 156.2 Tm
+/F1 8.2 Tf (Opslaan mislukt) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 138.6 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 156.2 Tm
+/F1 8.2 Tf (Is er voldoende vrije opslagruimte?) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 138.6 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 156.2 Tm
+/F1 8.2 Tf (Lees de melding onder ) Tj
+/F2 8.2 Tf (Opslag of gegevens ) Tj
+/F1 8.2 Tf (, maak) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 145.8 Tm
+/F1 8.2 Tf (ruimte en probeer opnieuw) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 107.8 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 125.4 Tm
+/F1 8.2 Tf (Een recept is per ongeluk verwijderd) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 107.8 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 125.4 Tm
+/F1 8.2 Tf (Is er een recente apparaatback-up?) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 107.8 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 125.4 Tm
+/F1 8.2 Tf (Herstellen is in de app niet mogelijk; gebruik een) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 115 Tm
+/F1 8.2 Tf (back-up) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 77 148.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 94.6 Tm
+/F1 8.2 Tf (De gratis installatie werkt niet meer) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+194.51 77 162.26 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 199.51 94.6 Tm
+/F1 8.2 Tf (Is het ontwikkelaarsprofiel verlopen?) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+356.77 77 192.51 30.8 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 94.6 Tm
+/F1 8.2 Tf (Verbind de iPhone en installeer opnieuw vanuit) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 361.77 84.2 Tm
+/F1 8.2 Tf (Xcode) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 523.39 28 Tm (Pagina 9) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 6347 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+0.78 0.42 0.11 rg
+46 716 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 720 Tm (Veelgestelde vragen) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 709 m 549.28 709 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 686.6 Tm
+/F2 9.4 Tf (Heb ik internet nodig?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 666.6 Tm
+/F1 9.4 Tf (Nee, voor recepten, berekeningen en de catalogus niet. AirPrint en delen kunnen wel een netwerk of een andere app) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 653.6 Tm
+/F1 9.4 Tf (gebruiken.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 633.6 Tm
+/F2 9.4 Tf (Heb ik het originele Excel-bestand nog nodig?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 613.6 Tm
+/F1 9.4 Tf (Nee. De benodigde cellen, formules, tabellen en toelichtingen zitten in de app.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 593.6 Tm
+/F2 9.4 Tf (Kan ik meerdere recepten bewaren?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 573.6 Tm
+/F1 9.4 Tf (Ja. Maak zoveel brouwsels als je nodig hebt en wissel er via ) Tj
+/F2 9.4 Tf (Recepten ) Tj
+/F1 9.4 Tf (tussen.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 553.6 Tm
+/F2 9.4 Tf (Kan ik eigen ingredi\353nten toevoegen?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 533.6 Tm
+/F1 9.4 Tf (Ja. Gebruik ) Tj
+/F2 9.4 Tf (Catalogus -> + ) Tj
+/F1 9.4 Tf (, kies een categorie en vul de eigenschappen in. Eigen ingredi\353nten worden net als recepten) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 520.6 Tm
+/F1 9.4 Tf (alleen lokaal bewaard.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 500.6 Tm
+/F2 9.4 Tf (Wijzigt een bestaand recept als ik een eigen ingredi\353nt later bewerk?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 480.6 Tm
+/F1 9.4 Tf (Nee. De eigenschappen worden bij keuze naar het recept gekopieerd. Wissel zo nodig naar een ander ingredi\353nt en kies het) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 467.6 Tm
+/F1 9.4 Tf (eigen ingredi\353nt opnieuw als je gewijzigde waarden in een bestaand recept wilt toepassen.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 447.6 Tm
+/F2 9.4 Tf (Kan ik een formule overschrijven?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 427.6 Tm
+/F1 9.4 Tf (Alleen waar de app dat toestaat. Gebruik ) Tj
+/F2 9.4 Tf (Herstel formule of standaard ) Tj
+/F1 9.4 Tf (om een toegestane overschrijving ongedaan te) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 414.6 Tm
+/F1 9.4 Tf (maken.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 394.6 Tm
+/F2 9.4 Tf (Kan de app mijn brouwinstallatie besturen?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 374.6 Tm
+/F1 9.4 Tf (Nee. De app rekent en documenteert; hij leest geen sensoren uit en bestuurt geen apparaten.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 354.6 Tm
+/F2 9.4 Tf (Is dit een algemene Excel-vervanger?) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 334.6 Tm
+/F1 9.4 Tf (Nee. De rekenkern is specifiek voor de meegeleverde brouwplanner V7F.) Tj
+ET
+0.78 0.42 0.11 rg
+46 298 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 302 Tm (Woordenlijst) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 291 m 549.28 291 l S
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 257.6 161.05 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 264.8 Tm
+/F2 8.2 Tf (Term) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 257.6 342.23 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 212.05 264.8 Tm
+/F2 8.2 Tf (Betekenis) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 237.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 244.4 Tm
+/F2 8.2 Tf (SG) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 237.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 244.4 Tm
+/F1 8.2 Tf (Soortelijk gewicht van de wort of het bier) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 216.8 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 224 Tm
+/F2 8.2 Tf (\260Plato) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 216.8 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 224 Tm
+/F1 8.2 Tf (Eenheid voor het extractgehalte van wort) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 196.4 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 203.6 Tm
+/F2 8.2 Tf (Brix) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 196.4 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 203.6 Tm
+/F1 8.2 Tf (Suikergehalte gemeten met een refractometer) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 176 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 183.2 Tm
+/F2 8.2 Tf (EBC) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 176 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 183.2 Tm
+/F1 8.2 Tf (Kleurmaat voor mout en bier) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 155.6 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 162.8 Tm
+/F2 8.2 Tf (IBU) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 155.6 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 162.8 Tm
+/F1 8.2 Tf (Maat voor de bitterheid van bier) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 135.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 142.4 Tm
+/F2 8.2 Tf (SVG) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 135.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 142.4 Tm
+/F1 8.2 Tf (Schijnbare vergistingsgraad) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 114.8 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 122 Tm
+/F2 8.2 Tf (FWH) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 114.8 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 122 Tm
+/F1 8.2 Tf (First wort hopping: hop al tijdens het filteren van de eerste wort) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 94.4 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 101.6 Tm
+/F2 8.2 Tf (High gravity) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 94.4 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 101.6 Tm
+/F1 8.2 Tf (Brouwen met een hoger extractgehalte, eventueel gecorrigeerd met koud water) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+46 74 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 81.2 Tm
+/F2 8.2 Tf (Refractometer) Tj
+ET
+1 1 1 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 74 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 81.2 Tm
+/F1 8.2 Tf (Instrument om het extract- of suikergehalte uit de brekingsindex te bepalen) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 519.89 28 Tm (Pagina 10) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 2447 >>
+stream
+0.78 0.42 0.11 rg
+46 786 8 8 re
+f
+BT 0.78 0.42 0.11 rg /F2 8 Tf 1 0 0 1 62 784 Tm (BROUWPLANNER) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 462.76 784 Tm (GEBRUIKERSHANDLEIDING) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 774 m 549.28 774 l S
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+46 721.6 161.05 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 51 728.8 Tm
+/F2 8.2 Tf (Term) Tj
+ET
+0.78 0.42 0.11 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 721.6 342.23 20.4 re
+B
+BT 1 1 1 rg 1 0 0 1 212.05 728.8 Tm
+/F2 8.2 Tf (Betekenis) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+46 701.2 161.05 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 51 708.4 Tm
+/F2 8.2 Tf (Named range) Tj
+ET
+0.98 0.97 0.96 rg
+0.89 0.87 0.83 RG 0.45 w
+207.05 701.2 342.23 20.4 re
+B
+BT 0.14 0.13 0.11 rg 1 0 0 1 212.05 708.4 Tm
+/F1 8.2 Tf (Een benoemde cel of celbereik dat in formules wordt gebruikt) Tj
+ET
+0.89 0.87 0.83 RG 0.7 w
+46 684.2 m 549.28 684.2 l S
+0.78 0.42 0.11 rg
+46 645.2 4 20 re
+f
+BT 0.14 0.13 0.11 rg /F2 17 Tf 1 0 0 1 58 649.2 Tm (Technische gegevens en bronvermelding) Tj ET
+0.89 0.87 0.83 RG 0.7 w
+46 638.2 m 549.28 638.2 l S
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 615.8 Tm
+/F1 9.4 Tf (De app bevat 2.650 cellen, 563 formules, 79 named ranges, 37 oorspronkelijke cel-toelichtingen en 27 invoervalidaties. De) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 602.8 Tm
+/F1 9.4 Tf (rekenkern is specifiek voor deze werkmap.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 582.8 Tm
+/F1 9.4 Tf (De bronwerkmap vermeldt ) Tj
+/F2 9.4 Tf (R. Baert ) Tj
+/F1 9.4 Tf (, ) Tj
+/F2 9.4 Tf (Reynaert Wijn & Biergilde ) Tj
+/F1 9.4 Tf (en ) Tj
+/F2 9.4 Tf (Herman H. ) Tj
+/F1 9.4 Tf (voor het tekstbestand/tabel VHF. Deze) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 569.8 Tm
+/F1 9.4 Tf (vermeldingen zijn in de appgegevens bewaard.) Tj
+ET
+0.95 0.89 0.82 rg
+46 519.6 503.28 39.6 re
+f
+0.78 0.42 0.11 rg
+46 519.6 4 39.6 re
+f
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 543 Tm
+/F2 9.2 Tf (Veilig brouwen: ) Tj
+/F3 9.2 Tf (de app is een reken- en documentatiehulp. Blijf de instructies van ingredi\353ntenfabrikanten volgen en) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 60 530.2 Tm
+/F3 9.2 Tf (werk voorzichtig met hete vloeistoffen, druk, elektriciteit en alcohol.) Tj
+ET
+BT 0.14 0.13 0.11 rg 1 0 0 1 46 501.2 Tm
+/F1 9.4 Tf (Terug naar de project-README \(README.md\)) Tj
+ET
+0.89 0.87 0.83 RG 0.6 w
+46 43 m 549.28 43 l S
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 46 28 Tm (Brouwplanner  \225  iOS 17+) Tj ET
+BT 0.48 0.45 0.42 rg /F1 7 Tf 1 0 0 1 519.89 28 Tm (Pagina 11) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Title (Brouwplanner - Gebruikershandleiding) /Author (Brouwplanner) /Subject (Nederlandstalige gebruikershandleiding) >>
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000191 00000 n 
+0000000288 00000 n 
+0000000390 00000 n 
+0000000495 00000 n 
+0000000590 00000 n 
+0000000752 00000 n 
+0000002498 00000 n 
+0000002661 00000 n 
+0000009718 00000 n 
+0000009882 00000 n 
+0000017832 00000 n 
+0000017996 00000 n 
+0000025985 00000 n 
+0000026149 00000 n 
+0000034948 00000 n 
+0000035112 00000 n 
+0000041183 00000 n 
+0000041347 00000 n 
+0000050493 00000 n 
+0000050657 00000 n 
+0000057982 00000 n 
+0000058146 00000 n 
+0000069417 00000 n 
+0000069581 00000 n 
+0000075980 00000 n 
+0000076144 00000 n 
+0000078643 00000 n 
+trailer
+<< /Size 30 /Root 1 0 R /Info 29 0 R >>
+startxref
+78784
+%%EOF
