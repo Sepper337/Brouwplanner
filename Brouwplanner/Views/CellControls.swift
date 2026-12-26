@@ -63,20 +63,55 @@ struct CellPicker: View {
     }
 
     var body: some View {
-        Picker(title, selection: model.pickerBinding(forKey: key)) {
+        Menu {
             ForEach(displayedOptions) { option in
-                Text(option.title).tag(option.value)
+                Button {
+                    model.pickerBinding(forKey: key).wrappedValue = option.value
+                } label: {
+                    HStack {
+                        Text(option.title)
+                        if option.value == currentValue {
+                            Spacer()
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
             }
+        } label: {
+            HStack {
+                Text(title)
+                    .foregroundStyle(BrewTheme.text)
+                Spacer()
+                Text(displayedTitle)
+                    .foregroundStyle(BrewTheme.accent)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption)
+                    .foregroundStyle(BrewTheme.accent)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
         }
-        .pickerStyle(.menu)
+        .accessibilityLabel(title)
+        .accessibilityValue(displayedTitle)
+        .accessibilityHint("Open de opties")
+    }
+
+    private var currentValue: String {
+        model.engine.value(forKey: key).textValue
+    }
+
+    private var displayedTitle: String {
+        guard !currentValue.isEmpty else {
+            return "— Kies —"
+        }
+        return displayedOptions.first { $0.value == currentValue }?.title ?? currentValue
     }
 
     private var displayedOptions: [PickerOption] {
-        let current = model.engine.value(forKey: key).textValue
-        guard !current.isEmpty, !options.contains(where: { $0.value == current }) else {
+        guard !currentValue.isEmpty, !options.contains(where: { $0.value == currentValue }) else {
             return options
         }
-        return options + [PickerOption(id: "current-\(key)", value: current, title: current)]
+        return options + [PickerOption(id: "current-\(key)", value: currentValue, title: currentValue)]
     }
 }
 
