@@ -1,121 +1,146 @@
-# Brouwplanner — design
+# Brouwplanner — nieuw designsysteem
 
-Dit is de visuele ontwerprichting voor de vijf hoofdschermen van de app. De afbeeldingen zijn **mock-ups, geen screenshots van een gecompileerde app**. De brouwgegevens zijn fictieve voorbeelden. De bestaande SwiftUI-code vormt de functionele basis; deze bijlage beschrijft hoe de interface verder visueel kan worden afgewerkt.
+Dit is de visuele en functionele ontwerprichting voor de vernieuwde Brouwplanner-app. De afbeeldingen zijn **mock-ups, geen screenshots van een gecompileerde app**. De brouwgegevens zijn fictief. De officiële App Store-analyse staat in [APP-STORE-ONDERZOEK.md](APP-STORE-ONDERZOEK.md); er zijn geen concurrerende assets overgenomen.
 
 ## Overzicht
 
-![Overzicht van de vijf Brouwplanner-schermen](overzicht.png)
+![Overzicht van het nieuwe Brouwplanner-design](overzicht.png)
 
 [Open de versie op volledige grootte](overzicht-full.png)
 
-## Ontwerpprincipes
+## Designidee: van formulier naar brouwworkflow
 
-- **Rustig en leesbaar:** veel witruimte, duidelijke kaarten en maximaal één primaire actie per scherm.
-- **Warm brouwerijgevoel:** amber als accent, een warme achtergrond en groen voor een geslaagde status.
-- **Native iOS-interactie:** de uiteindelijke controls blijven SwiftUI-componenten met systeemgebaren, Dynamic Type en VoiceOver.
-- **Data eerst:** brouwwaarden en volgende acties staan boven algemene uitleg.
-- **Lokaal en transparant:** opslagstatus en rekenkernstatus zijn zichtbaar, zonder account of cloudbelofte.
+De vorige interface bestond voornamelijk uit standaardlijsten en één lange recepteditor. Het nieuwe design maakt van de app een geleide brouwworkflow:
 
-Het compacte pixellettertype in de afbeeldingen is alleen voor de mock-ups gebruikt. Gebruik in Xcode het native **San Francisco (system font)**, niet dit pixellettertype.
+1. **Zie direct waar je staat** via een marineblauwe hero en compacte metric-kaarten.
+2. **Kies een duidelijke fase** via horizontale chips in plaats van eindeloos scrollen.
+3. **Voer één hoofdtaak uit** met één contrastrijke primaire actie per scherm.
+4. **Open details pas wanneer nodig** via disclosure groups en detailkaarten.
 
 ## Kleurpalette
 
-| Rol | Kleur | Hex |
-|---|---|---|
-| Accent / primaire actie | Amber | `#C66A1B` |
-| Accentachtergrond | Licht amber | `#F3E2D0` |
-| Schermachtergrond | Warm wit | `#F5F2EC` |
-| Kaarten | Wit | `#FFFFFF` |
-| Primaire tekst | Bijna zwart | `#24211D` |
-| Secundaire tekst | Warm grijs | `#7A746C` |
-| Scheidingslijnen | Licht grijs | `#E4DED4` |
-| Geslaagde status | Groen | `#2E7D5B` |
-| Achtergrond geslaagde status | Licht groen | `#E3F0E8` |
+Alle kleuren hebben een lichte en donkere variant. De app volgt de systeeminstelling en forceert geen modus.
+
+| Rol | Licht | Donker | Gebruik |
+|---|---|---|---|
+| Schermachtergrond | `#F4F1EA` | `#101820` | Warme basis zonder vlak wit |
+| Kaartoppervlak | `#FFFFFF` | `#1C2632` | Kaarten en invoergroepen |
+| Hero | `#17324D` | `#244A64` | Marineblauwe samenvattingskaarten |
+| Koper / primaire actie | `#A94F1D` | `#E58A4C` | Knoppen, actieve chips en sectielabels |
+| Koper zacht | `#F7E4D2` | `#4A3328` | Actieve achtergronden en badges |
+| Primaire tekst | `#17232D` | `#F4F0E8` | Titels en hoofdwaarden |
+| Secundaire tekst | `#5B6670` | `#AAB4BE` | Metadata en toelichting |
+| Hopgroen | `#2E7D5B` | `#65B891` | Gist, succes en voltooiing |
+| Moutgoud | `#D9A83E` | `#E7BD5A` | Mout, kleur en warme metrics |
+| Waterblauw | `#3E6B89` | `#7FA8C4` | Water, SG en informatie |
+| Bessenpaars | `#75558C` | `#B49AC7` | Additieven en speciale ingrediënten |
+| Destructief | `#B84A4A` | `#E07A7A` | Verwijderen en fouten |
+
+De lichte koperkleur heeft een contrast van circa 4,9:1 op de schermachtergrond en 5,5:1 op wit. Secundaire lichte tekst heeft circa 5,2:1 op de schermachtergrond. Donkere varianten worden apart op contrast gecontroleerd.
+
+## Componenten
+
+### BrewTheme
+
+Centrale kleuren, spacing, radii en gradients in `BrewTheme.swift`. Geen losse hex-waarden in individuele schermen.
+
+### BrewCard
+
+Afgeronde kaart met subtiele rand en schaduw, een optionele icoonbadge en consistente padding. Kaarten zijn alleen visueel; bestaande List- en Form-interacties blijven behouden.
+
+### BrewMetricCard
+
+Compacte kaart met categorie-icoon, klein label en grote tabulaire waarde. Gebruikt voor SG, stamwort, IBU, EBC, water en volumes.
+
+### BrewPhasePicker
+
+Horizontaal scrollbare chips met icoon en label. De actieve fase heeft een koperen vulling én een contrasterend label; kleur is niet de enige statusindicator.
+
+### BrewButtonStyle
+
+Een primaire koperen knop, secundaire omlijnde knop en stille tekstknop. Minimale hoogte 48 points, duidelijke pressed state en VoiceOver-label.
+
+### BrewEmptyState
+
+Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie in plaats van een kleurloze standaardmelding.
 
 ## Schermen
 
 ### 1. Recepten
 
-![Receptenoverzicht](01-recepten.png)
+![Nieuw receptenoverzicht](01-recepten.png)
 
-- Recente brouwsels als grote, scanbare kaarten.
-- Volume, datum en stamwort in één oogopslag.
-- Eén duidelijke knop voor een nieuw brouwsel.
-- Lokale opslag en flesvoorraad als secundaire informatie.
+- Hero met aantal recepten en lokale opslagstatus.
+- Receptkaarten met biernaam, datum, volume en een categorie-icoon.
+- Behoud van EditButton, contextmenu, swipe-acties en bevestigde verwijdering.
+- Aantrekkelijke lege staat met directe knop voor een nieuw brouwsel.
 
 ### 2. Recept
 
-![Recepteditor](02-recept.png)
+![Nieuwe recepteditor met fasen](02-recept.png)
 
-- Vier kernwaarden bovenaan: stamwort, begin-SG, kookkleur en bitterheid.
-- Daarna volgen de gedetailleerde invoersecties voor grondstoffen en maischschema.
-- Uitklaprijen houden lange formulieren overzichtelijk.
-- Water en volumes blijven als praktische samenvatting zichtbaar.
+- Hero met receptnaam, type en bijwerktijd.
+- Vier metrics: stamwort, begin-SG, kookkleur en bitterheid.
+- Vier fasen: **Overzicht**, **Ingrediënten**, **Brouwproces** en **Afwerking**.
+- Vorige/Volgende navigatie onderaan; alle bestaande velden blijven beschikbaar.
+- Overzicht: algemene gegevens en voorspelling.
+- Ingrediënten: mouten, suikers, hop en additieven.
+- Brouwproces: maischschema en water/volumes.
+- Afwerking: vergistingslog, bottelen en notities.
 
 ### 3. Brouwstaat
 
-![Printbare brouwstaat](03-brouwstaat.png)
+![Nieuwe brouwstaat](03-brouwstaat.png)
 
-- Printen en delen zijn de twee primaire acties.
-- Een compacte samenvatting voor tijdens het brouwen.
-- Daaronder de volledige brouwstaat in een monospaced lettertype voor AirPrint en delen.
+- Print en Deel als twee duidelijke acties.
+- Direct zichtbare water-, IBU- en EBC-metrics.
+- Volledige monospaced brouwstaat in een uitklapbare kaart om de initiële scrolllengte te beperken.
 
 ### 4. Catalogus
 
-![Ingrediëntcatalogus](04-catalogus.png)
+![Nieuwe ingredientcatalogus](04-catalogus.png)
 
-- Zoeken staat direct onder de titel.
-- Filters voor alle ingrediënten, mout, hop en gist.
-- Elke rij toont de belangrijkste eigenschap zonder een detailscherm te openen.
-- De catalogus bevat 305 bieren en ingrediënten.
+- Hero met catalogustelling en aantal eigen ingrediënten.
+- Horizontale categoriechips in plaats van een verzonken dropdown.
+- Ingrediëntkaarten met categorie-icoon, naam, eigenschap en chevron.
+- Bestaande zoekopdracht, details, eigen ingrediënten en beheer blijven behouden.
 
 ### 5. Hulp
 
-![Hulp en gegevens](05-hulp.png)
+![Nieuwe help en gegevens](05-hulp.png)
 
-- Drie startstappen voor nieuwe gebruikers.
-- Zichtbare status van de rekenkern.
-- Eenheden omrekenen en oorspronkelijke Excel-toelichtingen.
-- Benadrukking dat alle gegevens lokaal blijven.
+- Drie categorieën: **Start**, **Tools** en **Gegevens**.
+- Start bevat de snelstart en lokale privacystatus.
+- Tools bevat omrekeners en verstijfseltemperaturen.
+- Gegevens bevat rekenkern, diagnostiek, cel-toelichtingen en invoervalidaties.
 
-## Navigatie
+## Navigatie en interactie
 
-De onderste tabbalk bevat altijd vijf bestemmingen:
-
-1. **Recepten** — overzicht en receptbeheer.
-2. **Recept** — de volledige editor van het geselecteerde brouwsel.
-3. **Brouwstaat** — samenvatting, printen en delen.
-4. **Catalogus** — zoeken en detailgegevens bekijken.
-5. **Hulp** — startuitleg, omrekentools, documentatie en diagnostiek.
-
-De actieve tab gebruikt amber en een gevuld icoon; inactieve tabs gebruiken grijs. Kleur is niet het enige verschil: ook icoonvorm en label blijven zichtbaar.
+De vijf bestaande bestemmingen blijven behouden: Recepten, Recept, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en bevestigingsdialogen blijven functioneel.
 
 ## Typografie en afstanden
 
-- Schermtitels: groot en vet.
-- Sectietitels: klein, amber en eventueel in hoofdletters.
-- Waarden: grote, goed leesbare cijfers met bij voorkeur tabulaire cijfers.
-- Secundaire gegevens: kleiner en grijs, maar met voldoende contrast.
-- Kaartradius: circa 18–22 points.
-- Standaardmarge: circa 18–20 points; ruimte tussen kaarten circa 12–16 points.
-- Raakvlakken: minimaal 44 × 44 points.
+- Schermtitels: San Francisco Rounded, vet.
+- Body en formulieren: native San Francisco.
+- Metrics: grote waarden met `.monospacedDigit()`.
+- Kaartradius: 20 points; chips: capsule.
+- Standaardmarge: 16–20 points; kaarttussenruimte: 12–16 points.
+- Acties: minimaal 44×44 points, primaire knoppen minimaal 48 points hoog.
 
-## Toegankelijkheid voor de verdere implementatie
+## Toegankelijkheid
 
-- Ondersteun Dynamic Type en test de langste Nederlandse labels op de grootste tekstgrootte.
-- Geef knoppen met alleen een icoon een VoiceOver-label.
-- Gebruik voldoende contrast voor amber op wit en grijs op de warme achtergrond.
-- Koppel elk invoerveld aan een duidelijk label en een passend toetsenbordtype.
-- Maak foutmeldingen niet alleen zichtbaar via rode tekst; gebruik ook een korte uitleg.
-- Test de VoiceOver-volgorde van titel, waarden, invoervelden en tabbalk.
+- Dynamic Type en grote Nederlandse labels testen.
+- Icon-only knoppen krijgen een VoiceOver-label.
+- Kleur wordt altijd gecombineerd met tekst, icoonvorm of statuslabel.
+- Focusvolgorde: hero, metrics, fasekeuze, inhoud, vorige/volgende, tabbalk.
+- Licht en donker controleren op contrast en leesbaarheid.
+- Bestaande toetsenbord- en VoiceOver-interacties niet vervangen door custom gebaren.
 
-## Opnieuw renderen
-
-De mock-ups hebben geen externe dependencies:
+## Mock-ups opnieuw genereren
 
 ```bash
 python3 Tools/generate_design.py
 python3 Tools/verify_project.py
 ```
 
-De afzonderlijke schermen zijn 780 × 1688 pixels. `overzicht.png` is 2040 × 944 pixels; `overzicht-full.png` is de versie op volledige grootte.
+De generator gebruikt alleen de Python-standardbibliotheek. De vijf schermen zijn 780 × 1688 pixels; `overzicht.png` is 2040 × 944 pixels en `overzicht-full.png` is de volledige versie.
