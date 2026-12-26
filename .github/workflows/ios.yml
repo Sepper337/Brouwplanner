@@ -1,0 +1,90 @@
+name: iOS CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Python en projectcontroles
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check repository uit
+        uses: actions/checkout@v6
+      - name: Genereer en verifieer
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m py_compile Tools/*.py
+          python3 Tools/generate_project.py
+          python3 Tools/generate_design.py
+          python3 Tools/generate_user_guide_pdf.py
+          python3 Tools/verify_project.py
+          python3 Tools/verify_workbook.py Brouwplanner/Resources/workbook.json
+          rm -rf Tools/__pycache__
+          git diff --check
+          git diff --exit-code -- Brouwplanner.xcodeproj/project.pbxproj Brouwplanner.xcodeproj/xcshareddata/xcschemes/Brouwplanner.xcscheme
+
+  ios-build-test:
+    name: iOS build en XCTest
+    runs-on: xcode-27
+    timeout-minutes: 35
+    steps:
+      - name: Check repository uit
+        uses: actions/checkout@v6
+      - name: Controleer Xcode en project
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          python3 Tools/generate_project.py
+          python3 Tools/verify_project.py
+      - name: Kies een beschikbare iOS-simulator
+        id: simulator
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import subprocess
+
+          def simctl(*args):
+              return subprocess.check_output(["xcrun", "simctl", *args], text=True)
+
+          def version_key(runtime):
+              parts = []
+              for part in runtime["version"].split("."):
+                  digits = "".join(character for character in part if character.isdigit())
+                  parts.append(int(digits or 0))
+              return tuple(parts)
+
+          runtimes = json.loads(simctl("list", "runtimes", "--json"))["runtimes"]
+          available = [
+              runtime for runtime in runtimes
+              if runtime.get("isAvailable", False) and runtime.get("name", "").startswith("iOS")
+          ]
+          if not available:
+              raise SystemExit("Geen beschikbare iOS-runtime gevonden")
+          runtime = max(available, key=version_key)
+          devices = json.loads(simctl("list", "devicetypes", "--json"))["devicetypes"]
+          device = next((item for item in devices if item["name"] == "iPhone 16"), None)
+          if device is None:
+              device = next(item for item in devices if item["name"].startswith("iPhone"))
+          udid = simctl("create", "Brouwplanner CI", device["identifier"], runtime["identifier"]).strip()
+          print(f"destination=platform=iOS Simulator,id={udid}")
+          PY
+      - name: Bouw en test op iOS
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Brouwplanner.xcodeproj \
+            -scheme Brouwplanner \
+            -destination '${{ steps.simulator.outputs.destination }}' \
+            build test

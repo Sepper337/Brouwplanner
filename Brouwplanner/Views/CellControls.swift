@@ -63,19 +63,56 @@ struct CellPicker: View {
     }
 
     var body: some View {
-        Picker(title, selection: model.pickerBinding(forKey: key)) {
+        Menu {
             ForEach(displayedOptions) { option in
-                Text(option.title).tag(option.value)
+                Button {
+                    print("DEBUG menu tap key=\(key) optionID=\(option.id) value=\(option.value)")
+                    model.pickerBinding(forKey: key).wrappedValue = option.value
+                } label: {
+                    HStack {
+                        Text(option.title)
+                        if option.value == currentValue {
+                            Spacer()
+                            Image(systemName: "checkmark")
+                        }
+                    }
+                }
             }
+        } label: {
+            HStack {
+                Text(title)
+                    .foregroundStyle(BrewTheme.text)
+                Spacer()
+                Text(displayedTitle)
+                    .foregroundStyle(BrewTheme.accent)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption)
+                    .foregroundStyle(BrewTheme.accent)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
         }
+        .accessibilityLabel(title)
+        .accessibilityValue(displayedTitle)
+        .accessibilityHint("Open de opties")
+    }
+
+    private var currentValue: String {
+        model.engine.value(forKey: key).textValue
+    }
+
+    private var displayedTitle: String {
+        guard !currentValue.isEmpty else {
+            return "— Kies —"
+        }
+        return displayedOptions.first { $0.value == currentValue }?.title ?? currentValue
     }
 
     private var displayedOptions: [PickerOption] {
-        let current = model.engine.value(forKey: key).textValue
-        guard !current.isEmpty, !options.contains(where: { $0.value == current }) else {
+        guard !currentValue.isEmpty, !options.contains(where: { $0.value == currentValue }) else {
             return options
         }
-        return options + [PickerOption(id: "current-\(key)", value: current, title: current)]
+        return options + [PickerOption(id: "current-\(key)", value: currentValue, title: currentValue)]
     }
 }
 
@@ -117,7 +154,7 @@ struct CellValue: View {
     var body: some View {
         LabeledContent(title) {
             Text(displayValue)
-                .foregroundStyle(model.engine.value(forKey: key).isError ? Color.red : Color.primary)
+                .foregroundStyle(model.engine.value(forKey: key).isError ? BrewTheme.red : BrewTheme.text)
                 .multilineTextAlignment(.trailing)
         }
     }
@@ -149,7 +186,7 @@ struct CellTextBlock: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BrewTheme.secondaryText)
             Text(model.engine.displayString(forKey: key))
                 .font(.subheadline)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -188,6 +225,7 @@ struct ResetCellButton: View {
             model.resetCell(key)
         }
         .font(.caption)
+        .foregroundStyle(BrewTheme.accent)
         .buttonStyle(.borderless)
     }
 }
@@ -211,18 +249,11 @@ struct MetricCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(value)
-                .font(.headline)
-                .foregroundStyle(color)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+        BrewMetricCard(
+            title: title,
+            value: value,
+            systemImage: "chart.bar.fill",
+            color: color
+        )
     }
 }

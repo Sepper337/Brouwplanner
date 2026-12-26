@@ -7,16 +7,22 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "Design"
 W, H = 780, 1688
 S = 2
-BG = "F5F2EC"
+BG = "F4F1EA"
 WHITE = "FFFFFF"
-TEXT = "24211D"
-MUTED = "7A746C"
-ACCENT = "C66A1B"
-ACCENT_LIGHT = "F3E2D0"
-BORDER = "E4DED4"
+TEXT = "17232D"
+MUTED = "5B6670"
+ACCENT = "A94F1D"
+ACCENT_LIGHT = "F7E4D2"
+BORDER = "DDE2E5"
 GREEN = "2E7D5B"
 GREEN_LIGHT = "E3F0E8"
-DARK = "1C1C1E"
+DARK = "101820"
+NAVY = "17324D"
+NAVY_LIGHT = "244A64"
+GOLD = "D9A83E"
+BLUE = "3E6B89"
+RED = "B84A4A"
+PURPLE = "75558C"
 
 FONT = {
     "A": ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -241,8 +247,10 @@ def status(canvas, title, subtitle, active):
     canvas.rect((676, 38, 724, 54), TEXT, 4)
     canvas.rect((728, 43, 734, 49), TEXT, 2)
     canvas.rect((682, 42, 716, 50), BG, 2)
-    canvas.text(36, 104, title, 5, TEXT, max_width=620)
-    canvas.text(38, 154, subtitle, 2, MUTED, max_width=680)
+    canvas.rect((10, 88, W - 10, 190), NAVY, 28)
+    canvas.rect((10, 88, 22, 190), ACCENT, 8)
+    canvas.text(44, 108, title, 5, WHITE, max_width=650)
+    canvas.text(46, 154, subtitle, 2, "D7E3EA", max_width=660)
     tab_bar(canvas, active)
 
 
@@ -254,6 +262,8 @@ def tab_bar(canvas, active):
     for index, label in enumerate(labels):
         cx = 10 + (index + 0.5) * (W - 20) / 5
         color = ACCENT if index == active else MUTED
+        if index == active:
+            canvas.rect((cx - 66, y + 8, cx + 66, y + 90), ACCENT_LIGHT, 20)
         icon_y = y + 28
         if index == 0:
             for offset in [-10, 0, 10]:
@@ -277,176 +287,170 @@ def tab_bar(canvas, active):
 
 
 def section(canvas, y, title):
-    canvas.text(38, y, title, 3, ACCENT)
+    canvas.rect((38, y, 44, y + 28), ACCENT, 3)
+    canvas.text(56, y, title, 3, ACCENT, max_width=W - 94)
     canvas.line([(38, y + 34), (W - 38, y + 34)], BORDER, 1)
 
 
-def metric(canvas, box, title, value, unit="", color=TEXT):
+def metric(canvas, box, title, value, unit="", color=ACCENT):
     canvas.card(box)
     x0, y0, x1, _ = box
-    canvas.text(x0 + 20, y0 + 18, title, 2, MUTED, max_width=x1 - x0 - 40)
+    canvas.rect((x0 + 20, y0, x1 - 20, y0 + 6), color, 3)
+    canvas.circle(x1 - 32, y0 + 30, 8, color)
+    canvas.text(x0 + 20, y0 + 18, title, 2, MUTED, max_width=x1 - x0 - 70)
     canvas.text(x0 + 20, y0 + 58, value, 4, color, max_width=x1 - x0 - 40)
     if unit:
         canvas.text(x0 + 20, y0 + 105, unit, 2, MUTED)
 
 
-def list_row(canvas, y, title, subtitle, value=None, height=112, fill=WHITE):
+def list_row(canvas, y, title, subtitle, value=None, height=112, fill=WHITE, accent=ACCENT):
     canvas.card((36, y, W - 36, y + height), fill=fill, radius=18)
-    canvas.text(58, y + 20, title, 3, TEXT, max_width=500)
-    canvas.text(58, y + 62, subtitle, 2, MUTED, max_width=540)
+    canvas.circle(76, y + height / 2, 22, ACCENT_LIGHT)
+    canvas.circle(76, y + height / 2, 9, accent)
+    canvas.text(112, y + 20, title, 3, TEXT, max_width=440)
+    canvas.text(112, y + 62, subtitle, 2, MUTED, max_width=480)
     if value:
-        canvas.text(W - 62, y + 38, value, 3, ACCENT, max_width=180, align="right")
+        canvas.text(W - 62, y + 38, value, 3, accent, max_width=180, align="right")
     else:
         canvas.text(W - 60, y + 38, ">", 4, MUTED)
 
 
 def screen_recipes():
     canvas = Canvas(W, H)
-    status(canvas, "BROUWPLANNER", "MIJN BROUWSELS", 0)
-    canvas.circle(700, 122, 34, ACCENT)
-    canvas.text(700, 103, "+", 5, WHITE, align="center")
-    canvas.card((36, 210, W - 36, 296), fill=ACCENT_LIGHT, outline=ACCENT_LIGHT)
-    canvas.text(58, 232, "3 RECEPTEN", 3, ACCENT)
-    canvas.text(58, 266, "LOKAAL OPGESLAGEN OP DEZE IPHONE", 2, MUTED)
-    section(canvas, 334, "RECENT BEWERKT")
-    list_row(canvas, 390, "HUIS TRIPEL", "30 L • 12 MAART 2026", "18,5 °P", 132)
-    list_row(canvas, 542, "WITBIER", "25 L • 8 MAART 2026", "12,0 °P", 132)
-    list_row(canvas, 694, "PALE ALE", "20 L • 28 FEBRUARI 2026", "11,5 °P", 132)
-    canvas.rect((36, 866, W - 36, 944), ACCENT, 20)
-    canvas.text(W / 2, 888, "NIEUW BROUWSEL", 3, WHITE, align="center")
-    section(canvas, 994, "BROUWVERWACHINGEN")
-    metric(canvas, ((36, 1050, 380, 1210)), "VOLGENDE BOTTELING", "12", "DAGEN")
-    metric(canvas, ((400, 1050, W - 36, 1210)), "FLESVOORRAAD", "67", "FLESSEN")
-    canvas.card((36, 1240, W - 36, 1430), fill=ACCENT_LIGHT, outline=ACCENT_LIGHT)
-    canvas.text(58, 1264, "TIP", 3, ACCENT)
-    wrapped(canvas, 58, 1310, "Open een recept om ingrediënten, maischschema en metingen te bewerken.", 48, 2, TEXT, 32)
+    status(canvas, "BROUWPLANNER", "JOUW BROUWCOLLECTIE", 0)
+    canvas.circle(700, 138, 32, ACCENT)
+    canvas.text(700, 119, "+", 5, WHITE, align="center")
+    canvas.card((36, 220, W - 36, 374), fill=NAVY, outline=NAVY)
+    canvas.text(58, 244, "3 RECEPTEN", 5, WHITE)
+    canvas.text(58, 306, "30 + 25 + 20 LITER", 3, "D7E3EA")
+    canvas.rect((58, 340, 300, 360), ACCENT, 10)
+    canvas.text(179, 341, "LOKAAL", 2, WHITE, align="center")
+    section(canvas, 414, "RECENT BEWERKT")
+    list_row(canvas, 470, "HUIS TRIPEL", "30 L • 12 MAART 2026", "18,5 °P", 126, accent=GOLD)
+    list_row(canvas, 612, "WITBIER", "25 L • 8 MAART 2026", "12,0 °P", 126, accent=GREEN)
+    list_row(canvas, 754, "PALE ALE", "20 L • 28 FEBRUARI 2026", "11,5 °P", 126, accent=BLUE)
+    canvas.rect((36, 916, W - 36, 992), ACCENT, 20)
+    canvas.text(W / 2, 938, "+  NIEUW BROUWSEL", 3, WHITE, align="center")
+    section(canvas, 1032, "SNEL OVERZICHT")
+    metric(canvas, (36, 1088, 380, 1244), "BROUWSELS", "3", "IN JOUW BIBLIOTHEEK", ACCENT)
+    metric(canvas, (400, 1088, W - 36, 1244), "EIGEN ITEMS", "2", "INGREDIËNTEN", GREEN)
+    canvas.card((36, 1280, W - 36, 1480), fill=ACCENT_LIGHT, outline=ACCENT_LIGHT)
+    canvas.text(58, 1304, "VAN RECEPT NAAR BROUWDAG", 3, ACCENT, max_width=660)
+    wrapped(canvas, 58, 1352, "Vier duidelijke fasen brengen je van ingrediënten naar bottelen zonder één lang formulier.", 48, 2, TEXT, 32)
     return canvas.finish()
 
 
 def screen_recipe():
     canvas = Canvas(W, H)
-    status(canvas, "TRIPEL", "RECEPTEDITOR", 1)
-    metric(canvas, (36, 210, 380, 366), "STAMWORT", "18,5", "°PLATO", ACCENT)
-    metric(canvas, (400, 210, W - 36, 366), "BEGIN-SG", "1.075", "", ACCENT)
-    metric(canvas, (36, 386, 380, 542), "KOOKKLEUR", "12", "EBC")
-    metric(canvas, (400, 386, W - 36, 542), "BITTERHEID", "32", "IBU")
-    section(canvas, 590, "GRONDSTOFFEN")
-    list_row(canvas, 644, "PILSMOUT 3", "OPBRENGST 80% • 3 EBC", "4,50 KG", 100)
-    list_row(canvas, 760, "MUNICH MOUT 15", "OPBRENGST 80% • 15 EBC", "1,00 KG", 100)
-    list_row(canvas, 876, "KANDIJSUIKER", "100% VERGISTBAAR", "0,50 KG", 100)
-    section(canvas, 1024, "MAISCHSCHEMA")
-    list_row(canvas, 1078, "BÈTA-AMYLASE", "63 °C • 45 MINUTEN", ">", 100)
-    list_row(canvas, 1194, "ALFA-AMYLASE", "72 °C • 20 MINUTEN", ">", 100)
-    canvas.card((36, 1340, W - 36, 1480), fill=ACCENT_LIGHT, outline=ACCENT_LIGHT)
-    canvas.text(58, 1364, "WATER EN VOLUMES", 3, ACCENT)
-    canvas.text(58, 1410, "MAISCHWATER 52,5 L", 2, TEXT)
-    canvas.text(420, 1410, "SPOELWATER 18,2 L", 2, TEXT)
+    status(canvas, "HUIS TRIPEL", "RECEPTEDITOR • 30 LITER", 1)
+    phases = [("OVERZICHT", 36, 168), ("INGREDIËNTEN", 214, 168), ("BROUWEN", 392, 168), ("AFWERKEN", 570, 174)]
+    for index, (title, x, width) in enumerate(phases):
+        active = index == 1
+        canvas.rect((x, 216, x + width, 268), ACCENT if active else WHITE, 22, BORDER, 1)
+        canvas.text(x + width / 2, 231, title, 2, WHITE if active else MUTED, max_width=width - 12, align="center")
+    metric(canvas, (36, 296, 380, 452), "STAMWORT", "18,5", "°PLATO", ACCENT)
+    metric(canvas, (400, 296, W - 36, 452), "BEGIN-SG", "1.075", "", BLUE)
+    metric(canvas, (36, 472, 380, 628), "KOOKKLEUR", "12", "EBC", GOLD)
+    metric(canvas, (400, 472, W - 36, 628), "BITTERHEID", "32", "IBU", GREEN)
+    section(canvas, 668, "INGREDIËNTEN • 3 REGELS")
+    list_row(canvas, 724, "PILSMOUT 3", "OPBRENGST 80% • 3 EBC", "4,50 KG", 104, accent=GOLD)
+    list_row(canvas, 844, "MUNICH MOUT 15", "OPBRENGST 80% • 15 EBC", "1,00 KG", 104, accent=ACCENT)
+    list_row(canvas, 964, "KANDIJSUIKER", "100% VERGISTBAAR", "0,50 KG", 104, accent=PURPLE)
+    canvas.card((36, 1110, W - 36, 1276), fill=NAVY, outline=NAVY)
+    canvas.text(58, 1134, "VOLGENDE FASE", 2, "D7E3EA")
+    canvas.text(58, 1176, "BROUWPROCES", 4, WHITE)
+    canvas.text(58, 1230, "MAISCH • HOP • WATER", 2, "D7E3EA")
+    canvas.rect((36, 1310, W - 36, 1386), ACCENT, 20)
+    canvas.text(W / 2, 1332, "VOLGENDE: BROUWPROCES  >", 3, WHITE, align="center")
+    canvas.text(W / 2, 1430, "MINDER SCROLLEN • ALLE VELDEN BEHOUDEN", 2, MUTED, align="center")
     return canvas.finish()
 
 
 def screen_brew_sheet():
     canvas = Canvas(W, H)
-    status(canvas, "BROUWSTAAT", "TRIPEL • 30 LITER", 2)
-    canvas.rect((36, 210, W - 36, 282), ACCENT, 18)
-    canvas.text(W / 2, 232, "PRINT VIA AIRPRINT", 3, WHITE, align="center")
-    canvas.rect((36, 302, W - 36, 374), WHITE, 18, ACCENT, 2)
-    canvas.text(W / 2, 324, "DEEL BROUWSTAAT", 3, ACCENT, align="center")
-    canvas.card((36, 410, W - 36, 620))
-    canvas.text(58, 434, "HUIS TRIPEL", 4, TEXT)
-    canvas.text(58, 486, "MAISCHWATER", 2, MUTED)
-    canvas.text(58, 520, "52,5 L", 4, ACCENT)
-    canvas.text(400, 486, "SPOELWATER", 2, MUTED)
-    canvas.text(400, 520, "18,2 L", 4, ACCENT)
-    canvas.text(58, 574, "70 MIN KOKEN  •  32 IBU  •  12 EBC", 2, MUTED)
-    canvas.card((36, 656, W - 36, 1500))
-    canvas.text(58, 680, "VOLLEDIGE BROUWSTAAT", 3, ACCENT)
-    lines = [
-        "BROUWGEGEVENS",
-        "GEWENSTE LITERS: 30 L",
-        "BEGIN-SG: 1.075",
-        "STAMWORT: 18,5 °P",
-        "GIST: SAFALE US-05",
-        "",
-        "MOUTEN EN GRANEN",
-        "PILSMOUT: 4,50 KG",
-        "MUNICH: 1,00 KG",
-        "KANDIJSUIKER: 0,50 KG",
-        "",
-        "MAISCHSCHEMA",
-        "BÈTA: 63 °C, 45 MIN",
-        "ALFA: 72 °C, 20 MIN",
-        "",
-        "HOP",
-        "MAGNUM: 20 G • 60 MIN",
-        "CITRA: 30 G • 10 MIN",
-        "",
-        "BOTTELEN",
-        "SUIKER: 8,5 G/L",
-    ]
-    for index, line in enumerate(lines):
-        canvas.text(58, 738 + index * 36, line, 2, TEXT if line else MUTED, max_width=660)
+    status(canvas, "BROUWSTAAT", "HUIS TRIPEL • 30 LITER", 2)
+    canvas.rect((36, 216, W - 36, 288), ACCENT, 18)
+    canvas.text(W / 2, 238, "PRINT VIA AIRPRINT", 3, WHITE, align="center")
+    canvas.rect((36, 308, W - 36, 380), WHITE, 18, ACCENT, 2)
+    canvas.text(W / 2, 330, "DEEL BROUWSTAAT", 3, ACCENT, align="center")
+    metric(canvas, (36, 410, 380, 566), "MAISCHWATER", "52,5", "LITER", BLUE)
+    metric(canvas, (400, 410, W - 36, 566), "SPOELWATER", "18,2", "LITER", GREEN)
+    metric(canvas, (36, 586, 380, 742), "BITTERHEID", "32", "IBU", ACCENT)
+    metric(canvas, (400, 586, W - 36, 742), "KOOKKLEUR", "12", "EBC", GOLD)
+    canvas.card((36, 778, W - 36, 942), fill=NAVY, outline=NAVY)
+    canvas.circle(82, 860, 28, GREEN)
+    canvas.line([(68, 860), (79, 871), (98, 848)], WHITE, 4)
+    canvas.text(130, 812, "KLAAR VOOR DE BROUWDAG", 3, WHITE, max_width=560)
+    canvas.text(130, 862, "70 MIN KOKEN • US-05", 2, "D7E3EA")
+    section(canvas, 982, "VOLLEDIGE BROUWSTAAT")
+    canvas.card((36, 1038, W - 36, 1450))
+    canvas.text(58, 1062, "ALLE DETAILS", 3, ACCENT)
+    canvas.text(W - 58, 1062, ">", 3, MUTED, align="right")
+    canvas.line([(58, 1110), (W - 58, 1110)], BORDER, 1)
+    for index, line in enumerate(["BROUWGEGEVENS", "BEGIN-SG 1.075 • 18,5 °P", "PILSMOUT 4,50 KG", "MAISCH 63 °C • 45 MIN", "HOP MAGNUM 20 G"]):
+        canvas.text(58, 1150 + index * 48, line, 2, TEXT if index == 0 else MUTED, max_width=660)
+    canvas.rect((58, 1390, W - 58, 1422), ACCENT_LIGHT, 12)
+    canvas.text(W / 2, 1395, "TIK OM ALLES TE OPENEN", 2, ACCENT, align="center")
     return canvas.finish()
 
 
 def screen_catalog():
     canvas = Canvas(W, H)
     status(canvas, "CATALOGUS", "BIEREN EN INGREDIËNTEN", 3)
-    canvas.rect((36, 210, W - 36, 276), WHITE, 30, BORDER, 1)
-    canvas.circle(72, 241, 14, MUTED, 10)
-    canvas.line([(82, 252), (94, 264)], MUTED, 3)
-    canvas.text(112, 228, "ZOEK BIER OF INGREDIËNT", 2, MUTED, max_width=580)
+    canvas.rect((36, 216, W - 36, 282), WHITE, 28, BORDER, 1)
+    canvas.circle(72, 247, 14, MUTED, 10)
+    canvas.line([(82, 258), (94, 270)], MUTED, 3)
+    canvas.text(112, 234, "ZOEK NAAM OF EIGENSCHAP", 2, MUTED, max_width=580)
     chips = [("ALLES", 36, 190), ("MOUT", 236, 150), ("HOP", 396, 130), ("GIST", 536, 208)]
     for index, (title, x, width) in enumerate(chips):
         fill = ACCENT if index == 0 else WHITE
         color = WHITE if index == 0 else MUTED
-        canvas.rect((x, 302, x + width, 354), fill, 24, BORDER, 1)
-        canvas.text(x + width / 2, 318, title, 2, color, align="center")
-    section(canvas, 396, "POPULAIR IN JOUW BROUWSELS")
-    list_row(canvas, 452, "CITRA", "ALFAZUUR 13% • IPA", ">", 116)
-    list_row(canvas, 588, "PILSMOUT 3", "OPBRENGST 80% • 3 EBC", ">", 116)
-    list_row(canvas, 724, "SAFALE US-05", "20 °C • UNIVERSEEL", ">", 116)
-    list_row(canvas, 860, "KORIANDER", "GRAM • MAX 15 G/HL", ">", 116)
-    list_row(canvas, 996, "KANDIJSUIKER WIT", "100% VERGISTBAAR", ">", 116)
-    list_row(canvas, 1132, "WESTMALLE TRIPEL", "19,6 °P • 9,6% ALCOHOL", ">", 116)
-    canvas.text(W / 2, 1310, "305 INGREDIËNTEN EN BIEREN", 2, MUTED, align="center")
+        canvas.rect((x, 308, x + width, 360), fill, 24, BORDER, 1)
+        canvas.text(x + width / 2, 324, title, 2, color, align="center")
+    canvas.card((36, 392, W - 36, 520), fill=NAVY, outline=NAVY)
+    canvas.text(58, 416, "305 ITEMS", 4, WHITE)
+    canvas.text(58, 470, "305 STANDAARD • 2 EIGEN", 2, "D7E3EA")
+    canvas.rect((500, 430, W - 58, 482), ACCENT, 16)
+    canvas.text((500 + W - 58) / 2, 444, "+ EIGEN", 2, WHITE, align="center")
+    section(canvas, 560, "SNEL GEVONDEN")
+    list_row(canvas, 616, "CITRA", "ALFAZUUR 13% • IPA", ">", 112, accent=GREEN)
+    list_row(canvas, 744, "PILSMOUT 3", "OPBRENGST 80% • 3 EBC", ">", 112, accent=GOLD)
+    list_row(canvas, 872, "SAFALE US-05", "20 °C • UNIVERSEEL", ">", 112, accent=BLUE)
+    list_row(canvas, 1000, "KORIANDER", "GRAM • MAX 15 G/HL", ">", 112, accent=PURPLE)
+    list_row(canvas, 1128, "KANDIJSUIKER WIT", "100% VERGISTBAAR", ">", 112, accent=ACCENT)
+    canvas.card((36, 1280, W - 36, 1430), fill=ACCENT_LIGHT, outline=ACCENT_LIGHT)
+    canvas.text(58, 1304, "JOUW EIGEN CATALOGUS", 3, ACCENT)
+    wrapped(canvas, 58, 1350, "Voeg eigenschappen toe en kies je ingrediënt direct in een receptfase.", 48, 2, TEXT, 32)
     return canvas.finish()
 
 
 def screen_help():
     canvas = Canvas(W, H)
-    status(canvas, "HULP", "EN GEGEVENS", 4)
-    canvas.card((36, 210, W - 36, 500))
-    canvas.text(58, 234, "SNEL STARTEN", 3, ACCENT)
-    steps = [
-        "1  MAAK EEN NIEUW BROUWSEL",
-        "2  VUL HET RECEPT IN",
-        "3  PRINT DE BROUWSTAAT",
-    ]
-    for index, step in enumerate(steps):
-        canvas.circle(76, 306 + index * 58, 16, ACCENT_LIGHT)
-        canvas.text(76, 292 + index * 58, str(index + 1), 2, ACCENT, align="center")
-        canvas.text(110, 292 + index * 58, step[2:], 2, TEXT, max_width=580)
-    canvas.card((36, 530, W - 36, 646), fill=GREEN_LIGHT, outline=GREEN_LIGHT)
-    canvas.circle(76, 588, 22, GREEN)
-    canvas.line([(64, 588), (73, 597), (90, 576)], WHITE, 4)
-    canvas.text(116, 558, "REKENKERN ACTIEF", 3, GREEN)
-    canvas.text(116, 600, "563 FORMULES GELADEN", 2, GREEN)
-    canvas.card((36, 678, W - 36, 1000))
-    canvas.text(58, 702, "EENHEDEN OMREKENEN", 3, ACCENT)
-    conversions = [("32 °F", "0 °C"), ("1 GALLON", "3,785 L"), ("1 LBS", "0,454 KG"), ("1 OZ", "28,35 G")]
-    for index, (left, right) in enumerate(conversions):
-        y = 762 + index * 56
-        canvas.text(58, y, left, 2, TEXT)
-        canvas.text(W - 58, y, right, 2, MUTED, align="right")
-        if index < 3:
-            canvas.line([(58, y + 36), (W - 58, y + 36)], BORDER, 1)
-    canvas.card((36, 1032, W - 36, 1376))
-    canvas.text(58, 1056, "OORSPRONKELIJKE TOELICHTINGEN", 3, ACCENT, max_width=660)
-    for index, title in enumerate(["RENDEMENT", "MAISCHPROFIEL", "HOPGIFT", "REFRACTOMETER"]):
-        y = 1120 + index * 60
-        canvas.text(58, y, title, 2, TEXT)
-        canvas.text(W - 58, y, ">", 3, MUTED, align="right")
-    canvas.text(W / 2, 1430, "ALLE GEGEVENS BLIJVEN LOKAAL", 2, MUTED, align="center")
+    status(canvas, "HULP", "START • TOOLS • GEGEVENS", 4)
+    chips = [("START", 36, 220), ("TOOLS", 266, 220), ("GEGEVENS", 496, 248)]
+    for index, (title, x, width) in enumerate(chips):
+        active = index == 0
+        canvas.rect((x, 216, x + width, 268), ACCENT if active else WHITE, 22, BORDER, 1)
+        canvas.text(x + width / 2, 231, title, 2, WHITE if active else MUTED, align="center")
+    canvas.card((36, 300, W - 36, 526), fill=NAVY, outline=NAVY)
+    canvas.text(58, 324, "SNEL STARTEN", 3, WHITE)
+    for index, step in enumerate(["MAAK EEN BROUWSEL", "KIES EEN RECEPTFASE", "PRINT DE BROUWSTAAT"]):
+        y = 382 + index * 46
+        canvas.circle(76, y, 14, ACCENT)
+        canvas.text(76, y - 10, str(index + 1), 2, WHITE, align="center")
+        canvas.text(108, y - 10, step, 2, "D7E3EA", max_width=580)
+    canvas.card((36, 556, W - 36, 682), fill=GREEN_LIGHT, outline=GREEN_LIGHT)
+    canvas.circle(78, 619, 24, GREEN)
+    canvas.line([(65, 619), (75, 629), (92, 607)], WHITE, 4)
+    canvas.text(120, 584, "REKENKERN ACTIEF", 3, GREEN)
+    canvas.text(120, 630, "563 FORMULES • LOKAAL", 2, GREEN)
+    section(canvas, 722, "VEELGEBRUIKTE TOOLS")
+    list_row(canvas, 778, "TEMPERATUUR", "32 °F  =  0 °C", ">", 104, accent=BLUE)
+    list_row(canvas, 898, "VOLUME", "1 GALLON  =  3,785 L", ">", 104, accent=GREEN)
+    list_row(canvas, 1018, "GEWICHT", "1 LBS  =  0,454 KG", ">", 104, accent=GOLD)
+    canvas.card((36, 1162, W - 36, 1450), fill=ACCENT_LIGHT, outline=ACCENT_LIGHT)
+    canvas.text(58, 1186, "JOUW DATA, JOUW IPHONE", 3, ACCENT, max_width=660)
+    wrapped(canvas, 58, 1234, "Recepten, metingen en eigen ingrediënten blijven lokaal. Diagnostiek en cel-toelichtingen staan onder Gegevens.", 48, 2, TEXT, 32)
     return canvas.finish()
 
 
@@ -482,11 +486,11 @@ def main():
     header_height = 170
     overview_width = len(screens) * W + (len(screens) + 1) * gap
     overview_height = H + header_height + gap
-    header = Canvas(overview_width, header_height, "EAE3D8")
-    header.text(gap, 34, "BROUWPLANNER — DESIGN OVERZICHT", 6, TEXT)
-    header.text(gap, 100, "VIJF HOOFDSCHERMEN • WARM AMBER • DUIDELIJKE KAARTEN • LOKALE DATA", 3, MUTED)
+    header = Canvas(overview_width, header_height, NAVY)
+    header.text(gap, 34, "BROUWPLANNER — NIEUW DESIGN", 6, WHITE)
+    header.text(gap, 100, "KOPER & MARINE • RECEPTFASEN • METRIC-KAARTEN • LICHT/DONKER", 3, "D7E3EA")
     header_pixels = header.finish()
-    overview = bytearray(bytes(rgb("EAE3D8")) * (overview_width * overview_height))
+    overview = bytearray(bytes(rgb(NAVY)) * (overview_width * overview_height))
     for y in range(header_height):
         source_start = y * overview_width * 3
         target_start = y * overview_width * 3

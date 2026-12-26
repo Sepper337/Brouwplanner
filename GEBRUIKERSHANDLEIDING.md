@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Appversie** | 1.1 |
+| **Appversie** | 1.2 |
 | **Systeemvereiste** | iOS 17 of nieuwer |
 | **Taal** | Nederlands |
 | **Gegevensopslag** | Automatisch en lokaal op je iPhone |
@@ -49,31 +49,41 @@ Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je
 ## Snel starten
 
 1. Open **Recepten** en tik rechtsboven op **+**.
-2. Geef je brouwsel een naam in het tabblad **Recept**.
-3. Vul bij **Bier en brouwdata** de belangrijke basisgegevens in, zoals biertype, brouwdatum, gewenste liters en hoofdgist.
-4. Voeg bij **Mouten en granen** je storting toe.
-5. Controleer bij **Voorspelling** de berekende waarden en bij **Water, volumes en rendement** de benodigde hoeveelheden.
-6. Vul de maisch-, hop- en additiefgegevens verder aan.
-7. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt met eigenschappen toe te voegen en kies het daarna in het recept.
-8. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
+2. Geef je brouwsel een naam in de fase **Overzicht** van het tabblad **Recept** en vul de basisgegevens in.
+3. Kies de fase **Ingrediënten** voor mouten, suikers, hop en additieven.
+4. Controleer in **Brouwproces** het maischschema, water en de volumes.
+5. Registreer in **Afwerking** de gisting, bottelgegevens en notities.
+6. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt toe te voegen en kies het daarna in de fase **Ingrediënten**.
+7. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
 
-> **Tip:** werk de recepteditor van boven naar beneden af. Zo vul je eerst de gegevens in waarvan latere berekeningen afhankelijk zijn.
+> **Tip:** gebruik de fasechips of de knoppen **Vorige** en **Volgende** onderaan de editor. De belangrijkste metrics blijven bovenaan zichtbaar.
 
 ## De vijf tabbladen
 
 | Tabblad | Waarvoor gebruik je het? | Belangrijkste acties |
 |---|---|---|
 | **Recepten** | Je brouwsels overzichtelijk houden | Nieuw brouwsel maken, openen, dupliceren en verwijderen |
-| **Recept** | Alles voor één brouwsel invoeren | Ingrediënten, maischschema, metingen, bottelen en notities |
-| **Brouwstaat** | Een compact werkdocument maken | Kerngegevens controleren, via AirPrint printen en als tekst delen |
-| **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, filteren, details bekijken en eigen ingrediënten beheren |
-| **Hulp** | Uitleg en gereedschappen vinden | Eenheden omrekenen, temperaturen en cel-toelichtingen lezen |
+| **Recept** | Alles voor één brouwsel invoeren in vier fasen | Overzicht, ingrediënten, brouwproces en afwerking |
+| **Brouwstaat** | Een compact werkdocument maken | Metrics controleren, details openen, via AirPrint printen en als tekst delen |
+| **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, categoriechips gebruiken, details bekijken en eigen ingrediënten beheren |
+| **Hulp** | Uitleg en gereedschappen vinden in drie onderdelen | Start, Tools en Gegevens |
 
 ## Een brouwsel van begin tot eind
 
+### De vier receptfasen gebruiken
+
+| Fase | Inhoud |
+|---|---|
+| **Overzicht** | Bier- en brouwdata, installatie, maischprofiel en voorspelling |
+| **Ingrediënten** | Mouten, granen, suikers, extracten, hop en additieven |
+| **Brouwproces** | Maischschema, metingen na koelen, water en volumes |
+| **Afwerking** | Gistingslog, bottelen, flesvoorraad en notities |
+
+Tik op een fasechip of gebruik **Vorige** en **Volgende** onderaan. De hero en de vier metric-kaarten blijven bovenaan staan. Alle invoervelden uit de eerdere versie zijn behouden; ze worden alleen in kleinere groepen getoond.
+
 ### 1. Basisgegevens invullen
 
-Open in **Recept** de sectie **Bier en brouwdata**. Vul hier onder andere in:
+Open in **Recept** de fase **Overzicht** en daarna de sectie **Bier en brouwdata**. Vul hier onder andere in:
 
 - naam en type bier;
 - thuisbrouwerij;
@@ -88,7 +98,7 @@ Datums kies je met een datumkiezer. Bij numerieke velden kun je een komma of een
 
 ### 2. De voorspelling controleren
 
-De sectie **Voorspelling** toont onder andere:
+In de fase **Overzicht** toont de sectie **Voorspelling** onder andere:
 
 - totale storting en stamwort;
 - begin-SG en verwacht eind-SG;
@@ -102,6 +112,8 @@ Open **Water, volumes en rendement** voor de gedetailleerde berekeningen, zoals 
 
 ### 3. Mouten, granen, suikers en extracten toevoegen
 
+Open hiervoor de fase **Ingrediënten**.
+
 | Sectie | Capaciteit | Wat vul je in? |
 |---|---:|---|
 | **Mouten en granen** | 11 regels | Ingrediënt en hoeveelheid in kg; opbrengst, kleur en aandelen worden berekend |
@@ -112,7 +124,7 @@ Tik op een ingrediëntrij om de keuze- en invoervelden te openen. Lege regels ku
 
 ### 4. Het maischschema instellen
 
-In **Maischschema** vind je:
+Open de fase **Brouwproces**. In **Maischschema** vind je:
 
 - maischwater en storttemperatuur;
 - maximaal vier maischstappen met temperatuur en duur;
@@ -122,6 +134,8 @@ In **Maischschema** vind je:
 **High gravity brewing** bevat een optionele koudwatercorrectie. Open de sectie alleen als je die correctie daadwerkelijk wilt toepassen en lees de toelichting bij de velden.
 
 ### 5. Hop en additieven toevoegen
+
+Open hiervoor de fase **Ingrediënten**.
 
 | Sectie | Capaciteit | Gebruik |
 |---|---:|---|
@@ -133,7 +147,7 @@ Bij hop kun je bij het toevoegmoment een aantal minuten of een tekst zoals **FWH
 
 ### 6. Metingen en gisting registreren
 
-Vul tijdens en na het brouwen de relevante secties aan:
+Open **Brouwproces** voor metingen na koelen en **Afwerking** voor gisting en bottelen. Vul tijdens en na het brouwen de relevante secties aan:
 
 - **Metingen na koelen:** meeteenheid, gemeten waarde, volumes en beginwaarden.
 - **Giststarter:** startervolume, benodigde gist en instructies.
@@ -143,6 +157,8 @@ Vul tijdens en na het brouwen de relevante secties aan:
 De app berekent afhankelijke waarden opnieuw zodra je een meting wijzigt.
 
 ### 7. Bottelen en flesvoorraad bijhouden
+
+Open hiervoor de fase **Afwerking**.
 
 In **Bottelen volgens de planner** vul je onder andere hergisting, bottelgist, suikersoort en eventuele eigen bottelsuiker in. De app berekent de adviessuiker en de finale gift.
 
@@ -192,11 +208,11 @@ Volgens de in-app uitleg zijn grijze waarden formules. Wijzig alleen velden die 
 
 ### Foutwaarden
 
-Een rode foutwaarde of een melding zoals `Fout ...` betekent dat een berekening niet geldig is. Controleer de afhankelijke invoervelden en open **Hulp → Rekenkern → Diagnostiek** als dat onderdeel zichtbaar is.
+Een rode foutwaarde of een melding zoals `Fout ...` betekent dat een berekening niet geldig is. Controleer de afhankelijke invoervelden en open **Hulp → Gegevens → Rekenkern → Diagnostiek** als dat onderdeel zichtbaar is.
 
 ## Brouwstaat printen en delen
 
-Open **Brouwstaat** met een geselecteerd recept. Je ziet eerst de acties en kerngegevens, gevolgd door de volledige tekst.
+Open **Brouwstaat** met een geselecteerd recept. Je ziet eerst de acties en metric-kaarten. Open daarna **Details → Volledige brouwstaat** alleen wanneer je de volledige tekst nodig hebt.
 
 ### Print via AirPrint
 
@@ -221,7 +237,7 @@ De brouwstaat bevat onder andere brouwgegevens, mouten, suikers, maischschema, h
 
 1. Open **Catalogus**.
 2. Tik in het zoekveld en voer een naam of eigenschap in, zoals `hop`, `alfazuur` of `EBC`.
-3. Gebruik linksboven het menu **Categorie** om eventueel één groep te tonen.
+3. Gebruik de horizontale categoriechips om eventueel één groep te tonen. Kies **Alles** om het filter te wissen.
 4. Tik op een resultaat om alle beschikbare detailgegevens te lezen en te selecteren.
 
 Er wordt gezocht in de naam, subtitel, eigenschapsnamen en detailwaarden, zonder rekening te houden met hoofdletters. Met **Alle categorieën** en een leeg zoekveld zie je alles.
@@ -273,12 +289,13 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 | Onderdeel | Wat je er vindt |
 |---|---|
-| **Snel starten** | Een korte uitleg over recepteditor, opslag en de brouwstaat |
-| **Eenheden omrekenen** | °F naar °C, gallons naar liters, lbs naar kg en oz naar gram |
-| **Verstijfseltemperaturen** | Richtwaarden voor gerst, tarwe, rogge, haver, maïs en rijst |
-| **Rekenkern** | Aantallen cellen, formules en named ranges; diagnostiek bij problemen |
-| **Oorspronkelijke cel-toelichtingen** | De toelichting bij afzonderlijke Excel-cellen |
-| **Invoervalidaties** | Invoervoorschriften en foutmeldingen uit de bronwerkmap |
+| **Start → Snel starten** | De vier receptfasen en de weg naar de brouwstaat |
+| **Start → Privacy en opslag** | Uitleg over lokale opslag en zelf gekozen delen of printen |
+| **Tools → Eenheden omrekenen** | °F naar °C, gallons naar liters, lbs naar kg en oz naar gram |
+| **Tools → Verstijfseltemperaturen** | Richtwaarden voor gerst, tarwe, rogge, haver, maïs en rijst |
+| **Gegevens → Rekenkern** | Aantallen cellen, formules en named ranges; diagnostiek bij problemen |
+| **Gegevens → Oorspronkelijke cel-toelichtingen** | De toelichting bij afzonderlijke Excel-cellen |
+| **Gegevens → Invoervalidaties** | Invoervoorschriften en foutmeldingen uit de bronwerkmap |
 
 ## Gegevens, privacy en back-ups
 
@@ -316,8 +333,8 @@ Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7
 | **Geen recept geselecteerd** | Is er al een brouwsel? | Open **Recepten** en kies of maak een recept |
 | Een getal wordt niet geaccepteerd | Staan er letters of eenheden in het veld? | Gebruik alleen het getal; een komma of punt mag als decimaal |
 | Een berekende waarde is rood of onlogisch | Zijn verplichte velden leeg of onrealistisch? | Controleer de invoer en gebruik waar beschikbaar **Herstel formule of standaard** |
-| Diagnostiek verschijnt in **Hulp** | Welke cel of formule wordt genoemd? | Noteer de melding en controleer die cel en zijn afhankelijkheden |
-| De catalogus toont geen resultaten | Is de zoekterm te lang of staat er een categoriefilter aan? | Wis het zoekveld, kies **Alle categorieën** of gebruik een korter deel van de naam |
+| Diagnostiek verschijnt in **Hulp → Gegevens** | Welke cel of formule wordt genoemd? | Noteer de melding en controleer die cel en zijn afhankelijkheden |
+| De catalogus toont geen resultaten | Is de zoekterm te lang of staat er een categoriefilter aan? | Wis het zoekveld, kies **Alles** of gebruik een korter deel van de naam |
 | Het toetsenbord blijft over de invoer staan | Is de Gereed-balk zichtbaar? | Tik op **Gereed** of scroll de invoer interactief |
 | Een eigen ingrediënt ontbreekt in het recept | Kloppen categorie en verplichte eigenschappen? | Open de catalogusdetail en controleer de gegevens met **Wijzig ingrediënt** |
 | Een eigen ingrediënt geeft een onlogische voorspelling | Zijn hoeveelheid en eigenschappen realistisch ingevuld? | Controleer opbrengst, kleur, vergistingsgegevens, alfazuur en eenheden |

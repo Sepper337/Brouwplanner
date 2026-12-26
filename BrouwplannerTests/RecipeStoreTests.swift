@@ -70,4 +70,26 @@ final class AppModelTests: XCTestCase {
         try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
         try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
     }
+
+    func testStandardMaltPickerSelectionPersists() throws {
+        let store = TestSupport.temporaryStore()
+        let ingredientStore = TestSupport.temporaryIngredientStore()
+        defer {
+            try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+            try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
+        }
+        let model = AppModel(store: store, engine: try TestSupport.makeEngine(), ingredientStore: ingredientStore)
+        model.createRecipe()
+        let key = CellKey.planner("A8")
+        let option = try XCTUnwrap(model.maltOptions.first { !$0.value.contains("Kies ") })
+        let binding = model.pickerBinding(forKey: key)
+
+        binding.wrappedValue = option.value
+
+        XCTAssertEqual(binding.wrappedValue, option.value)
+        XCTAssertEqual(model.engine.value(forKey: key).textValue, option.value)
+        XCTAssertEqual(model.selectedRecipe?.cells[key], .string(option.value))
+        XCTAssertEqual(try store.load().first?.cells[key], .string(option.value))
+        XCTAssertFalse(model.engine.value(forKey: CellKey.planner("B8")).isError)
+    }
 }

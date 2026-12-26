@@ -144,14 +144,18 @@ final class AppModel: ObservableObject {
             return
         }
         let recipe = Recipe(cells: [CellKey.planner("A1"): .string("Nieuw brouwsel")])
+        print("DEBUG createRecipe id=\(recipe.id) cells=\(recipe.cells)")
         recipes.insert(recipe, at: 0)
         selectRecipe(recipe.id)
         persist()
     }
 
     func selectRecipe(_ id: Recipe.ID, showEditor: Bool = true) {
+        let recipe = recipes.first { $0.id == id }
+        print("DEBUG selectRecipe id=\(id) found=\(recipe != nil) storedA8=\(recipe?.cells[CellKey.planner("A8")]?.text ?? "<default>")")
+        engine.reset(with: recipe?.cells ?? [:])
+        print("DEBUG selectRecipe engineA8=\(engine.value(forKey: CellKey.planner("A8")).textValue)")
         selectedRecipeID = id
-        engine.reset(with: selectedRecipe?.cells ?? [:])
         validationMessage = nil
         if showEditor {
             selectedTab = .recipe
@@ -404,6 +408,7 @@ final class AppModel: ObservableObject {
     }
 
     private func selectIngredient(named name: String, forKey key: String) {
+        print("DEBUG selectIngredient key=\(key) name=\(name)")
         var updates: [(String, StoredValue?)] = [(key, .string(name))]
         guard let target = ingredientTarget(forKey: key) else {
             updateCells(updates)
@@ -574,13 +579,19 @@ final class AppModel: ObservableObject {
         guard requireRecipeMutation() else {
             return
         }
-        guard let id = selectedRecipeID, let index = recipes.firstIndex(where: { $0.id == id }) else {
+        guard let id = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == id }) else {
             return
         }
         for (key, value) in updates {
-            recipes[index].set(value, forKey: key)
+            updatedRecipes[index].set(value, forKey: key)
         }
-        engine.reset(with: recipes[index].cells)
+        engine.reset(with: updatedRecipes[index].cells)
+        print("DEBUG updateCells id=\(id) engineA8=\(engine.value(forKey: CellKey.planner("A8")).textValue) storedA8=\(updatedRecipes[index].cells[CellKey.planner("A8")]?.text ?? "<default>")")
+        recipes = updatedRecipes
         objectWillChange.send()
         persist()
     }
