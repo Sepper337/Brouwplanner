@@ -114,8 +114,12 @@ final class StorageSecurityTests: XCTestCase {
     func testDateBitPatternsRoundTripExactly() throws {
         let directory = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let createdAt = Date(timeIntervalSince1970: Double(bitPattern: 0x3FF0000000000001))
-        let updatedAt = Date(timeIntervalSince1970: 1_700_000_000.1234567)
+        let createdAt = Date(
+            timeIntervalSinceReferenceDate: Double(bitPattern: 4_740_161_591_399_357_934)
+        )
+        let updatedAt = Date(
+            timeIntervalSinceReferenceDate: Double(bitPattern: 4_740_161_591_399_357_935)
+        )
         let ingredient = CustomIngredient(
             createdAt: createdAt,
             updatedAt: updatedAt,
@@ -136,6 +140,22 @@ final class StorageSecurityTests: XCTestCase {
         try recipeStore.save([recipe])
         XCTAssertEqual(try ingredientStore.load(), [ingredient])
         XCTAssertEqual(try recipeStore.load(), [recipe])
+    }
+
+    func testPreviousTaggedDateFormatRemainsReadable() throws {
+        let data = Data(
+            "{\"date\":{\"secondsBitPattern\":\"4745329317312433912\"}}".utf8
+        )
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .custom { decoder in
+            try StorageDateCoder.decode(from: decoder)
+        }
+
+        let box = try decoder.decode(DateBox.self, from: data)
+        XCTAssertEqual(
+            box.date.timeIntervalSinceReferenceDate.bitPattern,
+            4_740_161_591_399_357_936
+        )
     }
 
     func testExtremeColorComponentsAreClamped() throws {
@@ -170,4 +190,8 @@ final class StorageSecurityTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory
     }
+}
+
+private struct DateBox: Decodable {
+    let date: Date
 }

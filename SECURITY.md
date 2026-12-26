@@ -15,7 +15,7 @@ Een gejailbreakte iPhone, een gecompromitteerde Mac of een aanvaller met volledi
 | Gevoelige lokale gegevens | Recepten en ingrediëntnotities kunnen langer toegankelijk blijven dan nodig | Bij succesvolle reads en writes worden bestanden naar `Complete File Protection` gemigreerd; de toegewijde opslagmap krijgt hetzelfde protectieniveau bij aanmaak |
 | Corrupte of onleesbare opslag | Een lege in-memory staat kon bij een volgende save het oorspronkelijke bestand overschrijven | Mutaties worden per store fail-closed geblokkeerd nadat laden is mislukt; de bestaande bytes blijven ongemoeid |
 | Gedeeltelijke writes | Een onderbroken write kan JSON beschadigen | Bestaande atomic writes blijven behouden en worden gecombineerd met complete file protection |
-| Datumprecisie | Decimale seconde-conversies kunnen fracties bij willekeurige `Date`-waarden verliezen | `StorageDateCoder` bewaart de IEEE-754-bitpattern als getagde string; legacy numeric en ISO-8601 datums blijven leesbaar |
+| Datumprecisie | Epoch-conversies kunnen één ULP verschillen bij willekeurige `Date`-waarden | `StorageDateCoder` bewaart de native `timeIntervalSinceReferenceDate`-bitpattern als getagde string; het vorige tagged formaat, legacy numeric en ISO-8601 datums blijven leesbaar |
 | Numerieke invoer | `NaN`, oneindig en overflow kunnen berekeningen vergiftigen of JSON-encoding laten mislukken | Eindige-getalcontroles in invoervelden, ingrediënten, formulelexers, `StoredValue` en `ExcelValue`; niet-eindige encoding wordt geweigerd |
 | RGB- en kleurconversies | Extreme getallen kunnen een runtime-trap veroorzaken bij conversie naar `Int` | Waarden worden als `Double` begrensd vóór de conversie; niet-eindige kleurwaarden vallen terug op een veilige standaard |
 | Formule-evaluatie | Kwaadaardige formules zouden code of onbeperkte bereiken kunnen uitvoeren | Geen `eval`, `NSExpression` of dynamische code; alleen een vaste parser en functiewhitelist; cyclustdetectie en maximaal 100.000 cellen per bereik blijven actief; VLOOKUP-kolomconversies zijn begrensd |
@@ -32,7 +32,7 @@ Een gejailbreakte iPhone, een gecompromitteerde Mac of een aanvaller met volledi
 
 ## Regressiedekking
 
-`StorageSecurityTests.swift` controleert te grote reads en writes, symlink-weigering, beveiligde round trips, fail-closed gedrag bij corrupte stores, exact round-trippen van datum-bitpatterns, weigering van niet-eindige getallen en het begrenzen van extreme RGB- en kleurwaarden. Bestaande tests controleren dat normale recept- en formulegegevens ongewijzigd blijven werken.
+`StorageSecurityTests.swift` controleert te grote reads en writes, symlink-weigering, beveiligde round trips, fail-closed gedrag bij corrupte stores, exact round-trippen van native datum-bitpatterns en leesbaarheid van het vorige tagged formaat, weigering van niet-eindige getallen en het begrenzen van extreme RGB- en kleurwaarden. Bestaande tests controleren dat normale recept- en formulegegevens ongewijzigd blijven werken.
 
 ## Validatie en resterende risico’s
 

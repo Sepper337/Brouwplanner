@@ -58,28 +58,20 @@ enum SecureJSONFile {
 enum StorageDateCoder {
     static func encode(_ date: Date, to encoder: Encoder) throws {
         var container = encoder.singleValueContainer()
-        let value = BitPatternDate(
-            secondsBitPattern: String(date.timeIntervalSince1970.bitPattern)
+        let value = ReferenceDateBitPattern(
+            referenceDateBitPattern: String(date.timeIntervalSinceReferenceDate.bitPattern)
         )
         try container.encode(value)
     }
 
     static func decode(from decoder: Decoder) throws -> Date {
         let container = try decoder.singleValueContainer()
-        if let value = try? container.decode(BitPatternDate.self) {
-            guard let bitPattern = UInt64(value.secondsBitPattern) else {
-                throw DecodingError.dataCorruptedError(
-                    in: container,
-                    debugDescription: "Ongeldige datum-bitpattern"
-                )
-            }
-            let interval = Double(bitPattern: bitPattern)
-            guard interval.isFinite else {
-                throw DecodingError.dataCorruptedError(
-                    in: container,
-                    debugDescription: "Niet-eindige datum"
-                )
-            }
+        if let value = try? container.decode(ReferenceDateBitPattern.self) {
+            let interval = try decodeInterval(from: value.referenceDateBitPattern, container: container)
+            return Date(timeIntervalSinceReferenceDate: interval)
+        }
+        if let value = try? container.decode(LegacyBitPatternDate.self) {
+            let interval = try decodeInterval(from: value.secondsBitPattern, container: container)
             return Date(timeIntervalSince1970: interval)
         }
         if let interval = try? container.decode(Double.self), interval.isFinite {
@@ -100,8 +92,32 @@ enum StorageDateCoder {
             debugDescription: "Ongeldige datum: \(text)"
         )
     }
+
+    private static func decodeInterval(
+        from text: String,
+        container: SingleValueDecodingContainer
+    ) throws -> Double {
+        guard let bitPattern = UInt64(text) else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Ongeldige datum-bitpattern"
+            )
+        }
+        let interval = Double(bitPattern: bitPattern)
+        guard interval.isFinite else {
+            throw DecodingError.dataCorruptedError(
+                in: container,
+                debugDescription: "Niet-eindige datum"
+            )
+        }
+        return interval
+    }
 }
 
-private struct BitPatternDate: Codable {
+private struct ReferenceDateBitPattern: Codable {
+    let referenceDateBitPattern: String
+}
+
+private struct LegacyBitPatternDate: Codable {
     let secondsBitPattern: String
 }
