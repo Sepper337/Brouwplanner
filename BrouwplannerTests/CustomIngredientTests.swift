@@ -48,7 +48,23 @@ final class CustomIngredientTests: XCTestCase {
         XCTAssertTrue(model.saveCustomIngredient(ingredient))
         XCTAssertEqual(model.customIngredients.count, 1)
         XCTAssertEqual(model.customIngredients.first?.name, "Eigen mout")
-        XCTAssertEqual(try ingredients.load(), model.customIngredients)
+        let loadedIngredients = try ingredients.load()
+        let persisted = try XCTUnwrap(loadedIngredients.first)
+        let current = try XCTUnwrap(model.customIngredients.first)
+        XCTAssertEqual(loadedIngredients.count, 1)
+        XCTAssertEqual(persisted.id, current.id)
+        XCTAssertEqual(
+            persisted.createdAt.timeIntervalSinceReferenceDate.bitPattern,
+            current.createdAt.timeIntervalSinceReferenceDate.bitPattern
+        )
+        XCTAssertEqual(
+            persisted.updatedAt.timeIntervalSinceReferenceDate.bitPattern,
+            current.updatedAt.timeIntervalSinceReferenceDate.bitPattern
+        )
+        XCTAssertEqual(persisted.name, current.name)
+        XCTAssertEqual(persisted.category, current.category)
+        XCTAssertEqual(persisted.values, current.values)
+        XCTAssertEqual(loadedIngredients, model.customIngredients)
 
         let duplicate = CustomIngredient(
             name: "eigen mout",
