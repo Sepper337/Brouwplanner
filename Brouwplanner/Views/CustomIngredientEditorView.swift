@@ -28,6 +28,19 @@ struct CustomIngredientEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    BrewCard {
+                        BrewSectionHeader(
+                            isEditing ? "Wijzig je ingrediënt" : "Nieuw eigen ingrediënt",
+                            subtitle: "Eigenschappen worden lokaal bewaard",
+                            systemImage: "leaf.fill",
+                            color: BrewTheme.green
+                        )
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                }
+
                 Section("Ingrediënt") {
                     TextField("Naam", text: $name)
                         .textInputAutocapitalization(.words)
@@ -61,6 +74,7 @@ struct CustomIngredientEditorView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .brewScrollBackground()
             .scrollDismissesKeyboard(.interactively)
             .keyboardDoneToolbar()
             .navigationTitle(isEditing ? "Wijzig ingrediënt" : "Nieuw ingrediënt")

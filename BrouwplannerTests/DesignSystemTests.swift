@@ -1,0 +1,41 @@
+import XCTest
+@testable import Brouwplanner
+
+final class DesignSystemTests: XCTestCase {
+    func testRecipePhasesHaveCompleteNavigation() {
+        let phases = RecipeEditorPhase.allCases
+        XCTAssertEqual(phases.map(\.id), ["overview", "ingredients", "process", "finish"])
+        XCTAssertEqual(phases.map(\.title), ["Overzicht", "Ingrediënten", "Brouwproces", "Afwerking"])
+        XCTAssertNil(phases.first?.previous)
+        XCTAssertNil(phases.last?.next)
+
+        for (index, phase) in phases.enumerated() {
+            XCTAssertFalse(phase.subtitle.isEmpty)
+            XCTAssertFalse(phase.systemImage.isEmpty)
+            XCTAssertEqual(phase.previous?.id, index > 0 ? phases[index - 1].id : nil)
+            XCTAssertEqual(phase.next?.id, index + 1 < phases.count ? phases[index + 1].id : nil)
+        }
+        XCTAssertEqual(Set(RecipeEditorPhase.items.map(\.id)).count, phases.count)
+    }
+
+    func testHelpPhasesAreUniqueAndAccessible() {
+        let phases = HelpPhase.allCases
+        XCTAssertEqual(phases.map(\.id), ["start", "tools", "data"])
+        XCTAssertEqual(phases.map(\.title), ["Start", "Tools", "Gegevens"])
+        XCTAssertEqual(Set(HelpPhase.items.map(\.id)).count, phases.count)
+        for phase in phases {
+            XCTAssertFalse(phase.systemImage.isEmpty)
+            XCTAssertFalse(phase.item.title.isEmpty)
+        }
+    }
+
+    func testCatalogCategoryIconsHaveStableMapping() {
+        XCTAssertEqual(BrewTheme.icon(for: "Hop"), "leaf.fill")
+        XCTAssertEqual(BrewTheme.icon(for: "Gisten"), "drop.fill")
+        XCTAssertEqual(BrewTheme.icon(for: "Mouten en granen"), "cube.fill")
+        XCTAssertEqual(BrewTheme.icon(for: "Suikers en extracten"), "cube.fill")
+        XCTAssertEqual(BrewTheme.icon(for: "Kruiden en additieven"), "sparkles")
+        XCTAssertEqual(BrewTheme.icon(for: "Bieren"), "mug.fill")
+        XCTAssertEqual(BrewTheme.icon(for: "Mijn ingrediënten"), "circle.fill")
+    }
+}

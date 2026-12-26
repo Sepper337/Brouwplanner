@@ -5,31 +5,61 @@ struct RecipeListView: View {
     @ObservedObject var model: AppModel
     @State private var recipesPendingDeletion: [Recipe] = []
 
+    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
+
     var body: some View {
         NavigationStack {
             Group {
                 if model.sortedRecipes.isEmpty {
-                    ContentUnavailableView(
-                        "Nog geen brouwsels",
-                        systemImage: "books.vertical",
-                        description: Text("Maak een recept om de Excel-planner te vervangen. Alles wordt lokaal op deze iPhone bewaard.")
-                    )
+                    ScrollView {
+                        BrewEmptyState(
+                            systemImage: "books.vertical.fill",
+                            title: "Jouw eerste brouwsel begint hier",
+                            message: "Maak een recept en volg vier overzichtelijke fasen. Alles wordt lokaal op deze iPhone bewaard.",
+                            actionTitle: "Maak een nieuw brouwsel",
+                            action: { model.createRecipe() }
+                        )
+                        .padding()
+                    }
+                    .brewScrollBackground()
                 } else {
                     List {
+                        Section {
+                            BrewHeroCard {
+                                VStack(alignment: .leading, spacing: 14) {
+                                    HStack {
+                                        Text("Jouw brouwcollectie")
+                                            .font(.title2.weight(.bold))
+                                            .foregroundStyle(BrewTheme.onHero)
+                                        Spacer()
+                                        BrewIconBadge("books.vertical.fill", color: .white)
+                                    }
+                                    Text("\(model.sortedRecipes.count) recepten • \(model.customIngredients.count) eigen ingrediënten")
+                                        .font(.subheadline)
+                                        .foregroundStyle(BrewTheme.heroSecondary)
+                                    BrewInfoBadge("Alleen op deze iPhone", color: BrewTheme.heroSecondary)
+                                    Button {
+                                        model.createRecipe()
+                                    } label: {
+                                        Label("Nieuw brouwsel", systemImage: "plus")
+                                    }
+                                    .buttonStyle(BrewButtonStyle(kind: .primary))
+                                }
+                            }
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                        }
+
                         Section {
                             ForEach(model.sortedRecipes) { recipe in
                                 Button {
                                     model.selectRecipe(recipe.id)
                                 } label: {
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(recipe.name)
-                                            .font(.headline)
-                                            .foregroundStyle(.primary)
-                                        Text(recipe.updatedAt.formatted(date: .abbreviated, time: .shortened))
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
+                                    BrewRecipeCard(recipe: recipe)
                                 }
+                                .buttonStyle(.plain)
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                                 .contextMenu {
                                     Button {
                                         model.duplicateRecipe(recipe.id)
@@ -53,17 +83,45 @@ struct RecipeListView: View {
                                     } label: {
                                         Label("Dupliceer", systemImage: "plus.square.on.square")
                                     }
-                                    .tint(.orange)
+                                    .tint(BrewTheme.blue)
                                 }
                             }
                             .onDelete { offsets in
                                 let recipes = model.sortedRecipes
                                 recipesPendingDeletion = offsets.map { recipes[$0] }
                             }
+                        } header: {
+                            BrewSectionHeader("Recent bewerkt", subtitle: "Tik om een recept te openen", systemImage: "clock.fill")
                         } footer: {
-                            Text("Tik op Wijzig om te verwijderen, houd een recept ingedrukt voor meer acties of veeg naar links.")
+                            Text("Gebruik Wijzig, het contextmenu of veeg naar links om recepten te beheren.")
+                                .font(.caption)
+                                .foregroundStyle(BrewTheme.secondaryText)
+                        }
+
+                        Section {
+                            LazyVGrid(columns: columns, spacing: 12) {
+                                BrewMetricCard(
+                                    title: "Recepten",
+                                    value: "\(model.sortedRecipes.count)",
+                                    systemImage: "books.vertical.fill",
+                                    color: BrewTheme.accent
+                                )
+                                BrewMetricCard(
+                                    title: "Eigen ingrediënten",
+                                    value: "\(model.customIngredients.count)",
+                                    systemImage: "leaf.fill",
+                                    color: BrewTheme.green
+                                )
+                            }
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                        } header: {
+                            BrewSectionHeader("Snel overzicht", systemImage: "chart.bar.fill", color: BrewTheme.blue)
                         }
                     }
+                    .listStyle(.plain)
+                    .listRowSeparator(.hidden)
+                    .brewScrollBackground()
                     .scrollDismissesKeyboard(.interactively)
                     .keyboardDoneToolbar()
                 }
@@ -108,5 +166,53 @@ struct RecipeListView: View {
                 }
             }
         }
+    }
+}
+
+@MainActor
+private struct BrewRecipeCard: View {
+    let recipe: Recipe
+
+    var body: some View {
+        BrewCard {
+            HStack(spacing: 14) {
+                BrewIconBadge("mug.fill", color: BrewTheme.gold, size: 50)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(recipe.name)
+                        .font(.headline)
+                        .foregroundStyle(BrewTheme.text)
+                        .lineLimit(2)
+                    Text(style)
+                        .font(.subheadline)
+                        .foregroundStyle(BrewTheme.accent)
+                        .lineLimit(1)
+                    HStack(spacing: 12) {
+                        Label(volume, systemImage: "drop.fill")
+                        Label(date, systemImage: "calendar")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(BrewTheme.secondaryText)
+                    .lineLimit(1)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(BrewTheme.secondaryText)
+            }
+        }
+    }
+
+    private var style: String {
+        let value = recipe.cells[CellKey.planner("A2")]?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return value.isEmpty ? "Eigen recept" : value
+    }
+
+    private var volume: String {
+        let value = recipe.cells[CellKey.planner("B3")]?.text.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return value.isEmpty ? "Volume niet ingesteld" : "\(value) L"
+    }
+
+    private var date: String {
+        recipe.updatedAt.formatted(date: .abbreviated, time: .omitted)
     }
 }

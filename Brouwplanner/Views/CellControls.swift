@@ -117,7 +117,7 @@ struct CellValue: View {
     var body: some View {
         LabeledContent(title) {
             Text(displayValue)
-                .foregroundStyle(model.engine.value(forKey: key).isError ? Color.red : Color.primary)
+                .foregroundStyle(model.engine.value(forKey: key).isError ? BrewTheme.red : BrewTheme.text)
                 .multilineTextAlignment(.trailing)
         }
     }
@@ -149,7 +149,7 @@ struct CellTextBlock: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(BrewTheme.secondaryText)
             Text(model.engine.displayString(forKey: key))
                 .font(.subheadline)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -188,6 +188,7 @@ struct ResetCellButton: View {
             model.resetCell(key)
         }
         .font(.caption)
+        .foregroundStyle(BrewTheme.accent)
         .buttonStyle(.borderless)
     }
 }
@@ -211,18 +212,11 @@ struct MetricCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(title)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(value)
-                .font(.headline)
-                .foregroundStyle(color)
-                .lineLimit(2)
-                .minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
-        .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+        BrewMetricCard(
+            title: title,
+            value: value,
+            systemImage: "chart.bar.fill",
+            color: color
+        )
     }
 }
