@@ -2,6 +2,8 @@
 
 Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F vervangt. De app werkt volledig lokaal, zonder account, netwerkdienst of externe Swift-packages.
 
+[![iOS CI](https://github.com/Sepper337/Brouwplanner/actions/workflows/ios.yml/badge.svg)](https://github.com/Sepper337/Brouwplanner/actions/workflows/ios.yml)
+
 Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
 
 Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [App Store-designonderzoek](Design/APP-STORE-ONDERZOEK.md) en het eerdere [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md). Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
@@ -64,7 +66,12 @@ python3 Tools/verify_project.py
 
 De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
 
-Deze Linux-omgeving heeft geen Swift-toolchain of Xcode. Daarom is `xcodebuild` hier niet uitgevoerd; de Xcode-build en XCTest-suite moeten op een Mac worden gedraaid.
+Een lokale Linux-omgeving heeft geen Swift-toolchain of Xcode. De GitHub Actions-workflow [.github/workflows/ios.yml](.github/workflows/ios.yml) voert daarom bij elke pull request en push naar `main` twee controles uit:
+
+- **Ubuntu:** Python-compilatie, projectgeneratie, design- en PDF-generatie, projectvalidatie, werkmapvalidatie en diffcontroles.
+- **macOS:** Xcode-projectvalidatie gevolgd door een volledige `build test` op een dynamisch gekozen iPhone-simulator met de nieuwste beschikbare iOS-runtime.
+
+De actuele status verschijnt bij **Checks** in de pull request en op de [Actions-pagina](https://github.com/Sepper337/Brouwplanner/actions).
 
 ## Gegevens opnieuw genereren
 
