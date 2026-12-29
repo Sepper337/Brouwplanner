@@ -18,6 +18,11 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(Set(RecipeEditorPhase.items.map(\.id)).count, phases.count)
     }
 
+    func testOnlyOverviewPhaseShowsSummary() {
+        let phases = RecipeEditorPhase.allCases.filter(\.showsOverviewSummary)
+        XCTAssertEqual(phases.map(\.id), ["overview"])
+    }
+
     func testHelpPhasesAreUniqueAndAccessible() {
         let phases = HelpPhase.allCases
         XCTAssertEqual(phases.map(\.id), ["start", "tools", "data"])

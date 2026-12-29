@@ -36,6 +36,10 @@ enum RecipeEditorPhase: String, CaseIterable, Identifiable, Hashable {
         }
     }
 
+    var showsOverviewSummary: Bool {
+        self == .overview
+    }
+
     var systemImage: String {
         switch self {
         case .overview:

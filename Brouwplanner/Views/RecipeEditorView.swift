@@ -16,30 +16,32 @@ struct RecipeEditorView: View {
             Group {
                 if model.hasSelectedRecipe {
                     Form {
-                        Section {
-                            BrewHeroCard {
-                                VStack(alignment: .leading, spacing: 12) {
-                                    HStack(alignment: .top, spacing: 12) {
-                                        VStack(alignment: .leading, spacing: 6) {
-                                            Text(model.selectedRecipe?.name ?? "Recept")
-                                                .font(.title2.weight(.bold))
-                                                .foregroundStyle(BrewTheme.onHero)
-                                                .lineLimit(2)
-                                            Text(recipeStyle)
-                                                .font(.subheadline)
-                                                .foregroundStyle(BrewTheme.heroSecondary)
-                                            Text("Bijgewerkt \(updatedAt)")
-                                                .font(.caption)
-                                                .foregroundStyle(BrewTheme.heroSecondary)
+                        if selectedPhase.showsOverviewSummary {
+                            Section {
+                                BrewHeroCard {
+                                    VStack(alignment: .leading, spacing: 12) {
+                                        HStack(alignment: .top, spacing: 12) {
+                                            VStack(alignment: .leading, spacing: 6) {
+                                                Text(model.selectedRecipe?.name ?? "Recept")
+                                                    .font(.title2.weight(.bold))
+                                                    .foregroundStyle(BrewTheme.onHero)
+                                                    .lineLimit(2)
+                                                Text(recipeStyle)
+                                                    .font(.subheadline)
+                                                    .foregroundStyle(BrewTheme.heroSecondary)
+                                                Text("Bijgewerkt \(updatedAt)")
+                                                    .font(.caption)
+                                                    .foregroundStyle(BrewTheme.heroSecondary)
+                                            }
+                                            Spacer()
+                                            BrewIconBadge("mug.fill", color: .white, size: 52)
                                         }
-                                        Spacer()
-                                        BrewIconBadge("mug.fill", color: .white, size: 52)
+                                        BrewInfoBadge("Lokaal bewaard", color: BrewTheme.heroSecondary)
                                     }
-                                    BrewInfoBadge("Lokaal bewaard", color: BrewTheme.heroSecondary)
                                 }
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                             }
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                         }
 
                         Section {
@@ -48,42 +50,55 @@ struct RecipeEditorView: View {
                                 .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                         }
 
-                        Section {
-                            LazyVGrid(columns: columns, spacing: 12) {
-                                BrewMetricCard(
-                                    title: "Stamwort",
-                                    value: metric(CellKey.planner("E25"), unit: "°P"),
-                                    systemImage: "chart.bar.fill",
+                        if selectedPhase.showsOverviewSummary {
+                            Section {
+                                LazyVGrid(columns: columns, spacing: 12) {
+                                    BrewMetricCard(
+                                        title: "Stamwort",
+                                        value: metric(CellKey.planner("E25"), unit: "°P"),
+                                        systemImage: "chart.bar.fill",
+                                        color: BrewTheme.accent
+                                    )
+                                    BrewMetricCard(
+                                        title: "Begin-SG",
+                                        value: metric(CellKey.planner("K12"), multiplier: 0.001, fractionDigits: 3),
+                                        systemImage: "drop.fill",
+                                        color: BrewTheme.blue
+                                    )
+                                    BrewMetricCard(
+                                        title: "Kookkleur",
+                                        value: metric(CellKey.planner("F26"), unit: "EBC"),
+                                        systemImage: "circle.fill",
+                                        color: BrewTheme.gold
+                                    )
+                                    BrewMetricCard(
+                                        title: "Bitterheid",
+                                        value: metric(CellKey.planner("F43"), unit: "IBU"),
+                                        systemImage: "leaf.fill",
+                                        color: BrewTheme.green
+                                    )
+                                }
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                            } header: {
+                                BrewSectionHeader(
+                                    selectedPhase.title,
+                                    subtitle: selectedPhase.subtitle,
+                                    systemImage: selectedPhase.systemImage,
                                     color: BrewTheme.accent
                                 )
-                                BrewMetricCard(
-                                    title: "Begin-SG",
-                                    value: metric(CellKey.planner("K12"), multiplier: 0.001, fractionDigits: 3),
-                                    systemImage: "drop.fill",
-                                    color: BrewTheme.blue
-                                )
-                                BrewMetricCard(
-                                    title: "Kookkleur",
-                                    value: metric(CellKey.planner("F26"), unit: "EBC"),
-                                    systemImage: "circle.fill",
-                                    color: BrewTheme.gold
-                                )
-                                BrewMetricCard(
-                                    title: "Bitterheid",
-                                    value: metric(CellKey.planner("F43"), unit: "IBU"),
-                                    systemImage: "leaf.fill",
-                                    color: BrewTheme.green
-                                )
                             }
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
-                        } header: {
-                            BrewSectionHeader(
-                                selectedPhase.title,
-                                subtitle: selectedPhase.subtitle,
-                                systemImage: selectedPhase.systemImage,
-                                color: BrewTheme.accent
-                            )
+                        } else {
+                            Section {
+                                BrewSectionHeader(
+                                    selectedPhase.title,
+                                    subtitle: selectedPhase.subtitle,
+                                    systemImage: selectedPhase.systemImage,
+                                    color: BrewTheme.accent
+                                )
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
+                            }
                         }
 
                         phaseSections
@@ -119,6 +134,7 @@ struct RecipeEditorView: View {
                     .brewScrollBackground()
                     .scrollDismissesKeyboard(.interactively)
                     .keyboardDoneToolbar()
+                    .id(selectedPhaseID)
                 } else {
                     ScrollView {
                         BrewEmptyState(
