@@ -53,12 +53,13 @@ struct RecipeListView: View {
 
                         Section {
                             ForEach(model.sortedRecipes) { recipe in
-                                Button {
-                                    model.selectRecipe(recipe.id)
-                                } label: {
-                                    BrewRecipeCard(recipe: recipe)
-                                }
-                                .buttonStyle(.plain)
+                                BrewRecipeCard(recipe: recipe)
+                                    .onTapGesture {
+                                        model.selectRecipe(recipe.id)
+                                    }
+                                    .contentShape(Rectangle())
+                                    .accessibilityRole(.button)
+                                    .accessibilityLabel("Open \(recipe.name)")
                                 .listRowBackground(Color.clear)
                                 .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
                                 .contextMenu {
