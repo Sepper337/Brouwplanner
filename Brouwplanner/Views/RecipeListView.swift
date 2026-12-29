@@ -159,7 +159,7 @@ private struct RecipeRowView: View {
                 model.selectRecipe(recipe.id)
             }
             .contentShape(Rectangle())
-            .accessibilityRole(.button)
+            .accessibilityAddTraits(.isButton)
             .accessibilityLabel("Open \(recipe.name)")
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
