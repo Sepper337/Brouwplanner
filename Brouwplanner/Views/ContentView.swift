@@ -24,26 +24,27 @@ struct ContentView: View {
         }
         .tint(BrewTheme.accent)
         .background(BrewTheme.background)
-        .alert("Opslag of gegevens", isPresented: Binding(
-            get: { model.saveError != nil || model.loadError != nil },
-            set: { if !$0 { model.clearMessages() } }
+        .alert(alertTitle, isPresented: Binding(
+            get: { model.saveError != nil || model.loadError != nil || model.validationMessage != nil },
+            set: { if !$0 { clearAlerts() } }
         )) {
-            Button("OK", role: .cancel) {
-                model.clearMessages()
-            }
+            Button("OK", role: .cancel, action: clearAlerts)
         } message: {
-            Text(model.saveError ?? model.loadError ?? "")
+            Text(alertMessage)
         }
-        .alert("Controleer de invoer", isPresented: Binding(
-            get: { model.validationMessage != nil },
-            set: { if !$0 { model.validationMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) {
-                model.validationMessage = nil
-            }
-        } message: {
-            Text(model.validationMessage ?? "")
-        }
+    }
+
+    private var alertTitle: String {
+        model.saveError != nil || model.loadError != nil ? "Opslag of gegevens" : "Controleer de invoer"
+    }
+
+    private var alertMessage: String {
+        model.saveError ?? model.loadError ?? model.validationMessage ?? ""
+    }
+
+    private func clearAlerts() {
+        model.clearMessages()
+        model.validationMessage = nil
     }
 
     private func icon(for tab: AppTab) -> String {

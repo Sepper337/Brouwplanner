@@ -62,6 +62,8 @@ struct RecipeListView: View {
                             .onDelete { offsets in
                                 let recipes = model.sortedRecipes
                                 let selected = offsets.map { recipes[$0] }
+                                model.clearMessages()
+                                model.validationMessage = nil
                                 if selected.count == 1, let recipe = selected.first {
                                     recipePendingDeletion = recipe
                                 } else {
@@ -198,6 +200,8 @@ private struct RecipeRowView: View {
 
     private var deleteButton: some View {
         Button(role: .destructive) {
+            model.clearMessages()
+            model.validationMessage = nil
             recipePendingDeletion = recipe
         } label: {
             Label("Verwijder", systemImage: "trash")
