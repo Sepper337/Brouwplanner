@@ -8,6 +8,17 @@ struct RecipeListView: View {
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
+    private var bulkDeleteTitle: String {
+        recipesPendingDeletion.count == 1 ? "Dit brouwsel definitief verwijderen?" : "\(recipesPendingDeletion.count) brouwsels definitief verwijderen?"
+    }
+
+    private var bulkDeleteMessage: String {
+        guard recipesPendingDeletion.count == 1, let recipe = recipesPendingDeletion.first else {
+            return "De geselecteerde brouwsels kunnen niet worden hersteld."
+        }
+        return "\(recipe.name) kan niet worden hersteld."
+    }
+
     var body: some View {
         NavigationStack {
             Group {
@@ -49,6 +60,24 @@ struct RecipeListView: View {
                             }
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                        }
+
+                        if !recipesPendingDeletion.isEmpty {
+                            Section {
+                                RecipeDeleteConfirmationView(
+                                    title: bulkDeleteTitle,
+                                    message: bulkDeleteMessage,
+                                    onCancel: { recipesPendingDeletion = [] },
+                                    onConfirm: {
+                                        for recipe in recipesPendingDeletion {
+                                            model.deleteRecipe(recipe.id)
+                                        }
+                                        recipesPendingDeletion = []
+                                    }
+                                )
+                                .listRowBackground(Color.clear)
+                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                            }
                         }
 
                         Section {
@@ -121,30 +150,6 @@ struct RecipeListView: View {
                     }
                 }
             }
-            .confirmationDialog(
-                recipesPendingDeletion.count == 1 ? "Dit brouwsel definitief verwijderen?" : "\(recipesPendingDeletion.count) brouwsels definitief verwijderen?",
-                isPresented: Binding(
-                    get: { !recipesPendingDeletion.isEmpty },
-                    set: { if !$0 { recipesPendingDeletion = [] } }
-                ),
-                titleVisibility: .visible
-            ) {
-                Button("Verwijder", role: .destructive) {
-                    for recipe in recipesPendingDeletion {
-                        model.deleteRecipe(recipe.id)
-                    }
-                    recipesPendingDeletion = []
-                }
-                Button("Annuleer", role: .cancel) {
-                    recipesPendingDeletion = []
-                }
-            } message: {
-                if recipesPendingDeletion.count == 1, let recipe = recipesPendingDeletion.first {
-                    Text("\(recipe.name) kan niet worden hersteld.")
-                } else {
-                    Text("De geselecteerde brouwsels kunnen niet worden hersteld.")
-                }
-            }
         }
     }
 }
@@ -156,38 +161,37 @@ private struct RecipeRowView: View {
     @Binding var recipePendingDeletion: Recipe?
 
     var body: some View {
-        BrewRecipeCard(recipe: recipe)
-            .onTapGesture {
-                model.selectRecipe(recipe.id)
-            }
-            .contentShape(Rectangle())
-            .accessibilityAddTraits(.isButton)
-            .accessibilityLabel("Open \(recipe.name)")
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-            .contextMenu {
-                duplicateButton
-                deleteButton
-            }
-            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                deleteButton
-                duplicateButton.tint(BrewTheme.blue)
-            }
-            .confirmationDialog(
-                "Dit brouwsel definitief verwijderen?",
-                isPresented: isDeletePresented,
-                titleVisibility: .visible
-            ) {
-                Button("Verwijder", role: .destructive) {
-                    model.deleteRecipe(recipe.id)
-                    recipePendingDeletion = nil
+        VStack(spacing: 8) {
+            BrewRecipeCard(recipe: recipe)
+                .onTapGesture {
+                    model.selectRecipe(recipe.id)
                 }
-                Button("Annuleer", role: .cancel) {
-                    recipePendingDeletion = nil
+                .contentShape(Rectangle())
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel("Open \(recipe.name)")
+                .contextMenu {
+                    duplicateButton
+                    deleteButton
                 }
-            } message: {
-                Text("\(recipe.name) kan niet worden hersteld.")
+
+            if showsDeleteConfirmation {
+                RecipeDeleteConfirmationView(
+                    title: "Dit brouwsel definitief verwijderen?",
+                    message: "\(recipe.name) kan niet worden hersteld.",
+                    onCancel: { recipePendingDeletion = nil },
+                    onConfirm: {
+                        model.deleteRecipe(recipe.id)
+                        recipePendingDeletion = nil
+                    }
+                )
             }
+        }
+        .listRowBackground(Color.clear)
+        .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            deleteButton
+            duplicateButton.tint(BrewTheme.blue)
+        }
     }
 
     private var duplicateButton: some View {
@@ -208,11 +212,41 @@ private struct RecipeRowView: View {
         }
     }
 
-    private var isDeletePresented: Binding<Bool> {
-        Binding(
-            get: { recipePendingDeletion?.id == recipe.id },
-            set: { if !$0 { recipePendingDeletion = nil } }
-        )
+    private var showsDeleteConfirmation: Bool {
+        recipePendingDeletion?.id == recipe.id
+    }
+}
+
+@MainActor
+private struct RecipeDeleteConfirmationView: View {
+    let title: String
+    let message: String
+    let onCancel: () -> Void
+    let onConfirm: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(BrewTheme.text)
+            Text(message)
+                .font(.subheadline)
+                .foregroundStyle(BrewTheme.secondaryText)
+            HStack(spacing: 12) {
+                Button("Annuleer", action: onCancel)
+                    .buttonStyle(BrewButtonStyle(kind: .secondary))
+                Button("Verwijder", role: .destructive, action: onConfirm)
+                    .buttonStyle(BrewButtonStyle(kind: .destructive))
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(BrewTheme.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(BrewTheme.border, lineWidth: 1)
+        }
+        .accessibilityElement(children: .contain)
     }
 }
 
