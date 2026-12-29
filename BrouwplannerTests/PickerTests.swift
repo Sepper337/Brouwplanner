@@ -43,6 +43,18 @@ final class PickerTests: XCTestCase {
         XCTAssertEqual(categories.count, Set(categories.map(\.id)).count)
     }
 
+    func testNewRecipeStartsWithMaltPlaceholder() throws {
+        let (model, recipes, ingredients) = try makeModel()
+        defer { cleanup(recipes, ingredients) }
+        model.createRecipe()
+        let key = CellKey.planner("A8")
+        let placeholder = try XCTUnwrap(model.maltOptions.first { $0.value.contains("Kies ") })
+
+        XCTAssertEqual(model.selectedRecipe?.cells.count, 1)
+        XCTAssertNil(model.selectedRecipe?.cells[key])
+        XCTAssertEqual(model.engine.value(forKey: key).textValue, placeholder.value)
+    }
+
     func testPickerUpdateNeverPublishesStaleSelection() throws {
         let (model, recipes, ingredients) = try makeModel()
         defer { cleanup(recipes, ingredients) }

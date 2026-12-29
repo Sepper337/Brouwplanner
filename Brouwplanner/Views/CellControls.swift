@@ -4,7 +4,7 @@ import SwiftUI
 struct CellTextField: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
     let axis: Axis
 
     init(_ title: String, key: String, model: AppModel, axis: Axis = .horizontal) {
@@ -28,7 +28,7 @@ struct CellTextField: View {
 struct CellNumberField: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
 
     init(_ title: String, key: String, model: AppModel) {
         self.title = title
@@ -52,7 +52,7 @@ struct CellNumberField: View {
 struct CellPicker: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
     let options: [PickerOption]
 
     init(_ title: String, key: String, model: AppModel, options: [PickerOption]) {
@@ -66,7 +66,6 @@ struct CellPicker: View {
         Menu {
             ForEach(displayedOptions) { option in
                 Button {
-                    print("DEBUG menu tap key=\(key) optionID=\(option.id) value=\(option.value)")
                     model.pickerBinding(forKey: key).wrappedValue = option.value
                 } label: {
                     HStack {
@@ -120,7 +119,7 @@ struct CellPicker: View {
 struct CellDatePicker: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
 
     init(_ title: String, key: String, model: AppModel) {
         self.title = title
@@ -137,7 +136,7 @@ struct CellDatePicker: View {
 struct CellValue: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
     let unit: String?
     let multiplier: Double
     let fractionDigits: Int
@@ -174,7 +173,7 @@ struct CellValue: View {
 struct CellTextBlock: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
 
     init(_ title: String, key: String, model: AppModel) {
         self.title = title
@@ -199,7 +198,7 @@ struct CellTextBlock: View {
 struct CellDateValue: View {
     let title: String
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
 
     var body: some View {
         LabeledContent(title) {
@@ -218,7 +217,7 @@ struct CellDateValue: View {
 @MainActor
 struct ResetCellButton: View {
     let key: String
-    let model: AppModel
+    @ObservedObject var model: AppModel
 
     var body: some View {
         Button(model.isCustomIngredientProperty(key) ? "Herstel ingrediëntenwaarden" : "Herstel formule of standaard") {
