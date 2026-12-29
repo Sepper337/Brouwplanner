@@ -34,7 +34,7 @@ struct RecipeEditorView: View {
                                                     .foregroundStyle(BrewTheme.heroSecondary)
                                             }
                                             Spacer()
-                                            BrewIconBadge("mug.fill", color: .white, size: 52)
+                                            BrewIconBadge("trappist.glass", color: .white, size: 52)
                                         }
                                         BrewInfoBadge("Lokaal bewaard", color: BrewTheme.heroSecondary)
                                     }

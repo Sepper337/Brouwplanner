@@ -19,7 +19,7 @@ struct CellTextField: View {
             TextField(title, text: model.textBinding(forKey: key), axis: axis)
                 .multilineTextAlignment(axis == .vertical ? .leading : .trailing)
                 .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
+                .textInputAutocapitalization(.sentences)
         }
     }
 }
@@ -120,6 +120,7 @@ struct CellDatePicker: View {
     let title: String
     let key: String
     @ObservedObject var model: AppModel
+    @State private var showsDatePicker = false
 
     init(_ title: String, key: String, model: AppModel) {
         self.title = title
@@ -128,7 +129,42 @@ struct CellDatePicker: View {
     }
 
     var body: some View {
-        DatePicker(title, selection: model.dateBinding(forKey: key), displayedComponents: .date)
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text(title)
+                Spacer()
+                Button(displayedDate) {
+                    showsDatePicker.toggle()
+                }
+                .foregroundStyle(BrewTheme.accent)
+                .accessibilityHint("Open de kalender")
+            }
+
+            if showsDatePicker {
+                DatePicker(title, selection: dateSelection, displayedComponents: .date)
+                    .datePickerStyle(.graphical)
+                    .labelsHidden()
+                Button("Gereed") {
+                    showsDatePicker = false
+                }
+                .foregroundStyle(BrewTheme.accent)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
+    }
+
+    private var dateSelection: Binding<Date> {
+        Binding(
+            get: { model.date(forKey: key) ?? Date() },
+            set: { newValue in
+                model.dateBinding(forKey: key).wrappedValue = newValue
+                showsDatePicker = false
+            }
+        )
+    }
+
+    private var displayedDate: String {
+        (model.date(forKey: key) ?? Date()).formatted(date: .abbreviated, time: .omitted)
     }
 }
 

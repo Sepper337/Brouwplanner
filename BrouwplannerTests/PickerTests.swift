@@ -50,9 +50,27 @@ final class PickerTests: XCTestCase {
         let key = CellKey.planner("A8")
         let placeholder = try XCTUnwrap(model.maltOptions.first { $0.value.contains("Kies ") })
 
-        XCTAssertEqual(model.selectedRecipe?.cells.count, 1)
+        XCTAssertEqual(model.selectedRecipe?.cells.count, 2)
         XCTAssertNil(model.selectedRecipe?.cells[key])
         XCTAssertEqual(model.engine.value(forKey: key).textValue, placeholder.value)
+    }
+
+    func testNewRecipeUsesTodayAndPurpleHopsDefaults() throws {
+        let (model, recipes, ingredients) = try makeModel()
+        defer { cleanup(recipes, ingredients) }
+        model.createRecipe()
+        let brewHouseKey = CellKey.brewTable("B2")
+        let brewDateKey = CellKey.planner("K1")
+
+        XCTAssertEqual(model.selectedRecipe?.cells[brewHouseKey], .string("Purple Hops"))
+        XCTAssertNil(model.date(forKey: brewDateKey))
+        let defaultDate = model.dateBinding(forKey: brewDateKey).wrappedValue
+        XCTAssertTrue(Calendar.current.isDate(defaultDate, inSameDayAs: Date()))
+
+        let tomorrow = try XCTUnwrap(Calendar.current.date(byAdding: .day, value: 1, to: Date()))
+        model.dateBinding(forKey: brewDateKey).wrappedValue = tomorrow
+        let storedDate = try XCTUnwrap(model.date(forKey: brewDateKey))
+        XCTAssertTrue(Calendar.current.isDate(storedDate, inSameDayAs: tomorrow))
     }
 
     func testPickerUpdateNeverPublishesStaleSelection() throws {

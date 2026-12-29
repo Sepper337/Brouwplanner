@@ -69,7 +69,7 @@ enum BrewTheme {
             return "sparkles"
         }
         if value.contains("bier") {
-            return "mug.fill"
+            return "trappist.glass"
         }
         return "circle.fill"
     }

@@ -264,6 +264,7 @@ struct UnitConvertersView: View {
             TextField(title, text: text)
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
+                .textInputAutocapitalization(.never)
                 .frame(width: 80)
                 .tint(BrewTheme.accent)
             Text("= \(result) \(unit)")

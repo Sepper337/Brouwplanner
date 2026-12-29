@@ -257,7 +257,7 @@ private struct BrewRecipeCard: View {
     var body: some View {
         BrewCard {
             HStack(spacing: 14) {
-                BrewIconBadge("mug.fill", color: BrewTheme.gold, size: 50)
+                BrewIconBadge("trappist.glass", color: BrewTheme.gold, size: 50)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(recipe.name)
                         .font(.headline)

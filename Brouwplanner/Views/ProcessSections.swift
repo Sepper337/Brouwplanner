@@ -17,7 +17,7 @@ struct HopsSection: View {
                         TextField("minuten, FWH, koud of gistvat", text: model.flexibleBinding(forKey: CellKey.planner("E\(row)")))
                             .multilineTextAlignment(.trailing)
                             .autocorrectionDisabled()
-                            .textInputAutocapitalization(.never)
+                            .textInputAutocapitalization(.sentences)
                     }
                     CellValue("Bitterheid", key: CellKey.planner("F\(row)"), model: model, unit: "IBU")
                     CellValue("Gecorrigeerd tijdstip", key: CellKey.planner("P\(row)"), model: model, unit: "min")
@@ -56,6 +56,7 @@ struct AdditivesSection: View {
                         TextField("minuten", text: model.flexibleBinding(forKey: CellKey.planner("L\(row)")))
                             .keyboardType(.decimalPad)
                             .multilineTextAlignment(.trailing)
+                            .textInputAutocapitalization(.never)
                     }
                     CellValue("Eenheid", key: CellKey.planner("K\(row)"), model: model)
                     CellTextBlock("Advies", key: CellKey.planner("AA\(row)"), model: model)

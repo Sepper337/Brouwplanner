@@ -43,7 +43,7 @@ struct CustomIngredientEditorView: View {
 
                 Section("Ingrediënt") {
                     TextField("Naam", text: $name)
-                        .textInputAutocapitalization(.words)
+                        .textInputAutocapitalization(.sentences)
                     Picker("Categorie", selection: categoryBinding) {
                         ForEach(CustomIngredientCategory.allCases) { category in
                             Text(category.title).tag(category)
@@ -156,6 +156,7 @@ struct CustomIngredientEditorView: View {
                     .foregroundStyle(.secondary)
                 TextField(key.placeholder, text: valueBinding(for: key), axis: .vertical)
                     .lineLimit(3...6)
+                    .textInputAutocapitalization(.sentences)
             }
         } else {
             LabeledContent(label(for: key)) {
@@ -163,6 +164,7 @@ struct CustomIngredientEditorView: View {
                     .keyboardType(key.isNumeric ? .decimalPad : .default)
                     .multilineTextAlignment(.trailing)
                     .autocorrectionDisabled()
+                    .textInputAutocapitalization(key.isNumeric ? .never : .sentences)
                     .frame(minWidth: 120)
             }
         }

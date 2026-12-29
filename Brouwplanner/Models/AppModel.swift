@@ -143,7 +143,10 @@ final class AppModel: ObservableObject {
         guard requireRecipeMutation() else {
             return
         }
-        let recipe = Recipe(cells: [CellKey.planner("A1"): .string("Nieuw brouwsel")])
+        let recipe = Recipe(cells: [
+            CellKey.planner("A1"): .string("Nieuw brouwsel"),
+            CellKey.brewTable("B2"): .string("Purple Hops"),
+        ])
         recipes.insert(recipe, at: 0)
         selectRecipe(recipe.id)
         persist()
@@ -357,12 +360,17 @@ final class AppModel: ObservableObject {
     func dateBinding(forKey key: String) -> Binding<Date> {
         Binding(
             get: { self.date(forKey: key) ?? Date() },
-            set: { self.updateCell(key, .number(Self.excelSerial(for: $0))) }
+            set: {
+                let day = Calendar.current.startOfDay(for: $0)
+                self.updateCell(key, .number(Self.excelSerial(for: day)))
+            }
         )
     }
 
     func date(forKey key: String) -> Date? {
-        guard let serial = engine.double(forKey: key) else {
+        let value = engine.value(forKey: key)
+        guard !value.textValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let serial = value.doubleValue else {
             return nil
         }
         return Date(timeInterval: serial * 86_400, since: Self.excelEpoch)

@@ -26,6 +26,7 @@ struct GeneralSection: View {
                     TextField("Extractefficiëntie", text: model.percentageBinding(forKey: CellKey.planner("G2")))
                         .keyboardType(.decimalPad)
                         .multilineTextAlignment(.trailing)
+                        .textInputAutocapitalization(.never)
                         .frame(minWidth: 90)
                     Text("%")
                 }

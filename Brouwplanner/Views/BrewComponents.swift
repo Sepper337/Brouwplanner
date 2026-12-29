@@ -56,12 +56,65 @@ struct BrewIconBadge: View {
     }
 
     var body: some View {
-        Image(systemName: systemImage)
-            .font(.system(size: size * 0.42, weight: .semibold))
-            .foregroundStyle(color)
-            .frame(width: size, height: size)
-            .background(color.opacity(0.14))
-            .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+        Group {
+            if systemImage == "trappist.glass" {
+                TrappistGlassIcon(color: color)
+                    .padding(size * 0.12)
+            } else {
+                Image(systemName: systemImage)
+                    .font(.system(size: size * 0.42, weight: .semibold))
+                    .foregroundStyle(color)
+            }
+        }
+        .frame(width: size, height: size)
+        .background(color.opacity(0.14))
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+    }
+}
+
+struct TrappistGlassIcon: View {
+    let color: Color
+
+    var body: some View {
+        Canvas { context, size in
+            func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+                CGPoint(x: size.width * x, y: size.height * y)
+            }
+
+            func rect(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat) -> CGRect {
+                CGRect(x: size.width * x, y: size.height * y, width: size.width * width, height: size.height * height)
+            }
+
+            let lineWidth = max(1.5, size.width * 0.045)
+            let stem = Path(rect(0.47, 0.55, 0.06, 0.27))
+            context.fill(stem, with: .color(color))
+            let base = Path(ellipseIn: rect(0.29, 0.79, 0.42, 0.09))
+            context.fill(base, with: .color(color))
+
+            var bowl = Path()
+            bowl.move(to: point(0.20, 0.12))
+            bowl.addLine(to: point(0.80, 0.12))
+            bowl.addCurve(to: point(0.58, 0.58), control1: point(0.78, 0.34), control2: point(0.68, 0.52))
+            bowl.addLine(to: point(0.42, 0.58))
+            bowl.addCurve(to: point(0.20, 0.12), control1: point(0.32, 0.52), control2: point(0.22, 0.34))
+            bowl.closeSubpath()
+            context.fill(bowl, with: .color(color.opacity(0.12)))
+
+            var beer = Path()
+            beer.move(to: point(0.25, 0.32))
+            beer.addLine(to: point(0.75, 0.32))
+            beer.addCurve(to: point(0.56, 0.53), control1: point(0.73, 0.43), control2: point(0.64, 0.50))
+            beer.addLine(to: point(0.44, 0.53))
+            beer.addCurve(to: point(0.25, 0.32), control1: point(0.36, 0.50), control2: point(0.27, 0.43))
+            beer.closeSubpath()
+            context.fill(beer, with: .color(BrewTheme.gold))
+
+            let foam = Path(ellipseIn: rect(0.25, 0.25, 0.50, 0.12))
+            context.fill(foam, with: .color(Color.white.opacity(0.88)))
+            context.stroke(bowl, with: .color(color), lineWidth: lineWidth)
+            let rim = Path(ellipseIn: rect(0.20, 0.09, 0.60, 0.08))
+            context.stroke(rim, with: .color(color), lineWidth: lineWidth)
+        }
     }
 }
 

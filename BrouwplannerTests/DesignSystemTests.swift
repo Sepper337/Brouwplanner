@@ -40,7 +40,7 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(BrewTheme.icon(for: "Mouten en granen"), "cube.fill")
         XCTAssertEqual(BrewTheme.icon(for: "Suikers en extracten"), "cube.fill")
         XCTAssertEqual(BrewTheme.icon(for: "Kruiden en additieven"), "sparkles")
-        XCTAssertEqual(BrewTheme.icon(for: "Bieren"), "mug.fill")
+        XCTAssertEqual(BrewTheme.icon(for: "Bieren"), "trappist.glass")
         XCTAssertEqual(BrewTheme.icon(for: "Mijn ingrediënten"), "circle.fill")
     }
 }
