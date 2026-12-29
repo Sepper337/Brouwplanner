@@ -53,58 +53,11 @@ struct RecipeListView: View {
 
                         Section {
                             ForEach(model.sortedRecipes) { recipe in
-                                BrewRecipeCard(recipe: recipe)
-                                    .onTapGesture {
-                                        model.selectRecipe(recipe.id)
-                                    }
-                                    .contentShape(Rectangle())
-                                    .accessibilityRole(.button)
-                                    .accessibilityLabel("Open \(recipe.name)")
-                                .listRowBackground(Color.clear)
-                                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                                .contextMenu {
-                                    Button {
-                                        model.duplicateRecipe(recipe.id)
-                                    } label: {
-                                        Label("Dupliceer", systemImage: "plus.square.on.square")
-                                    }
-                                    Button(role: .destructive) {
-                                        recipePendingDeletion = recipe
-                                    } label: {
-                                        Label("Verwijder", systemImage: "trash")
-                                    }
-                                }
-                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                    Button(role: .destructive) {
-                                        recipePendingDeletion = recipe
-                                    } label: {
-                                        Label("Verwijder", systemImage: "trash")
-                                    }
-                                    Button {
-                                        model.duplicateRecipe(recipe.id)
-                                    } label: {
-                                        Label("Dupliceer", systemImage: "plus.square.on.square")
-                                    }
-                                    .tint(BrewTheme.blue)
-                                }
-                                .confirmationDialog(
-                                    "Dit brouwsel definitief verwijderen?",
-                                    isPresented: Binding(
-                                        get: { recipePendingDeletion?.id == recipe.id },
-                                        set: { if !$0 { recipePendingDeletion = nil } }
-                                    ),
-                                    titleVisibility: .visible
-                                ) {
-                                    Button("Verwijder", role: .destructive) {
-                                        model.deleteRecipe(recipe.id)
-                                        recipePendingDeletion = nil
-                                    }
-                                    Button("Annuleer", role: .cancel) {
-                                        recipePendingDeletion = nil
-                                    }
-                                } message: {
-                                    Text("\(recipe.name) kan niet worden hersteld.")
-                                }
+                                RecipeRowView(
+                                    recipe: recipe,
+                                    model: model,
+                                    recipePendingDeletion: $recipePendingDeletion
+                                )
                             }
                             .onDelete { offsets in
                                 let recipes = model.sortedRecipes
@@ -191,6 +144,71 @@ struct RecipeListView: View {
                 }
             }
         }
+    }
+}
+
+@MainActor
+private struct RecipeRowView: View {
+    let recipe: Recipe
+    @ObservedObject var model: AppModel
+    @Binding var recipePendingDeletion: Recipe?
+
+    var body: some View {
+        BrewRecipeCard(recipe: recipe)
+            .onTapGesture {
+                model.selectRecipe(recipe.id)
+            }
+            .contentShape(Rectangle())
+            .accessibilityRole(.button)
+            .accessibilityLabel("Open \(recipe.name)")
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+            .contextMenu {
+                duplicateButton
+                deleteButton
+            }
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                deleteButton
+                duplicateButton.tint(BrewTheme.blue)
+            }
+            .confirmationDialog(
+                "Dit brouwsel definitief verwijderen?",
+                isPresented: isDeletePresented,
+                titleVisibility: .visible
+            ) {
+                Button("Verwijder", role: .destructive) {
+                    model.deleteRecipe(recipe.id)
+                    recipePendingDeletion = nil
+                }
+                Button("Annuleer", role: .cancel) {
+                    recipePendingDeletion = nil
+                }
+            } message: {
+                Text("\(recipe.name) kan niet worden hersteld.")
+            }
+    }
+
+    private var duplicateButton: some View {
+        Button {
+            model.duplicateRecipe(recipe.id)
+        } label: {
+            Label("Dupliceer", systemImage: "plus.square.on.square")
+        }
+    }
+
+    private var deleteButton: some View {
+        Button(role: .destructive) {
+            recipePendingDeletion = recipe
+        } label: {
+            Label("Verwijder", systemImage: "trash")
+        }
+    }
+
+    private var isDeletePresented: Binding<Bool> {
+        Binding(
+            get: { recipePendingDeletion?.id == recipe.id },
+            set: { if !$0 { recipePendingDeletion = nil } }
+        )
     }
 }
 
