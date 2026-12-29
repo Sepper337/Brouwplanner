@@ -160,11 +160,6 @@ struct RecipeEditorView: View {
                     }
                 }
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button {
-                        model.createRecipe()
-                    } label: {
-                        Label("Nieuw", systemImage: "plus")
-                    }
                     Button("Gereed") {
                         model.selectedTab = .recipes
                     }

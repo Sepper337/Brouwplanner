@@ -4,6 +4,7 @@ import SwiftUI
 struct RecipeListView: View {
     @ObservedObject var model: AppModel
     @State private var recipesPendingDeletion: [Recipe] = []
+    @State private var recipePendingDeletion: Recipe?
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
@@ -67,14 +68,14 @@ struct RecipeListView: View {
                                         Label("Dupliceer", systemImage: "plus.square.on.square")
                                     }
                                     Button(role: .destructive) {
-                                        recipesPendingDeletion = [recipe]
+                                        recipePendingDeletion = recipe
                                     } label: {
                                         Label("Verwijder", systemImage: "trash")
                                     }
                                 }
                                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                     Button(role: .destructive) {
-                                        recipesPendingDeletion = [recipe]
+                                        recipePendingDeletion = recipe
                                     } label: {
                                         Label("Verwijder", systemImage: "trash")
                                     }
@@ -85,10 +86,33 @@ struct RecipeListView: View {
                                     }
                                     .tint(BrewTheme.blue)
                                 }
+                                .confirmationDialog(
+                                    "Dit brouwsel definitief verwijderen?",
+                                    isPresented: Binding(
+                                        get: { recipePendingDeletion?.id == recipe.id },
+                                        set: { if !$0 { recipePendingDeletion = nil } }
+                                    ),
+                                    titleVisibility: .visible
+                                ) {
+                                    Button("Verwijder", role: .destructive) {
+                                        model.deleteRecipe(recipe.id)
+                                        recipePendingDeletion = nil
+                                    }
+                                    Button("Annuleer", role: .cancel) {
+                                        recipePendingDeletion = nil
+                                    }
+                                } message: {
+                                    Text("\(recipe.name) kan niet worden hersteld.")
+                                }
                             }
                             .onDelete { offsets in
                                 let recipes = model.sortedRecipes
-                                recipesPendingDeletion = offsets.map { recipes[$0] }
+                                let selected = offsets.map { recipes[$0] }
+                                if selected.count == 1, let recipe = selected.first {
+                                    recipePendingDeletion = recipe
+                                } else {
+                                    recipesPendingDeletion = selected
+                                }
                             }
                         } header: {
                             BrewSectionHeader("Recent bewerkt", subtitle: "Tik om een recept te openen", systemImage: "clock.fill")
