@@ -158,7 +158,6 @@ struct CellDatePicker: View {
             get: { model.date(forKey: key) ?? Date() },
             set: { newValue in
                 model.dateBinding(forKey: key).wrappedValue = newValue
-                showsDatePicker = false
             }
         )
     }
