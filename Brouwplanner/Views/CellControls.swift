@@ -160,7 +160,7 @@ struct CellDatePicker: View {
                 DatePicker(title, selection: dateSelection, displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .labelsHidden()
-                Button("Gereed", action: toggleDatePicker)
+                Button("Gereed", action: closeDatePicker)
                     .foregroundStyle(BrewTheme.accent)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
@@ -212,6 +212,11 @@ struct CellDatePicker: View {
 
     private func toggleDatePicker() {
         showsDatePicker.toggle()
+        validationMessage = nil
+    }
+
+    private func closeDatePicker() {
+        showsDatePicker = false
         validationMessage = nil
     }
 }

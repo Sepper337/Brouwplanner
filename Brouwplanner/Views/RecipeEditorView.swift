@@ -159,11 +159,6 @@ struct RecipeEditorView: View {
                         Label("Recepten", systemImage: "chevron.left")
                     }
                 }
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Gereed") {
-                        model.selectedTab = .recipes
-                    }
-                }
             }
         }
     }
