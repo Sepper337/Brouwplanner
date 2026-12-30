@@ -101,10 +101,6 @@ struct RecipeListView: View {
                             }
                         } header: {
                             BrewSectionHeader("Recent bewerkt", subtitle: "Tik om een recept te openen", systemImage: "clock.fill")
-                        } footer: {
-                            Text("Gebruik Wijzig, het contextmenu of veeg naar links om recepten te beheren.")
-                                .font(.caption)
-                                .foregroundStyle(BrewTheme.secondaryText)
                         }
 
                         Section {

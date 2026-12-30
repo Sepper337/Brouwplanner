@@ -10,7 +10,13 @@ struct GeneralSection: View {
             CellTextField("Type bier", key: CellKey.planner("A2"), model: model)
             CellTextField("Thuisbrouwerij", key: CellKey.brewTable("B2"), model: model)
             CellDatePicker("Brouwdatum", key: CellKey.planner("K1"), model: model)
-            CellDatePicker("Botteldatum", key: CellKey.planner("K2"), model: model)
+            CellDatePicker(
+                "Botteldatum",
+                key: CellKey.planner("K2"),
+                model: model,
+                brewDate: model.date(forKey: CellKey.planner("K1")) ?? Date(),
+                helperText: "Kies een datum na de brouwdatum; dezelfde dag is niet toegestaan."
+            )
             CellNumberField("Gewenste liters bier (L)", key: CellKey.planner("B3"), model: model)
             CellPicker("Hoofdgist", key: CellKey.planner("D3"), model: model, options: model.yeastOptions)
             CellTextBlock("Gistinformatie", key: CellKey.planner("G3"), model: model)

@@ -200,7 +200,7 @@ struct NotesSection: View {
                 .scrollDismissesKeyboard(.interactively)
                 .frame(minHeight: 140)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(.quaternary))
-            DisclosureGroup("Extra notitieregels uit Excel") {
+            DisclosureGroup("Extra notitieregels") {
                 ForEach(60...67, id: \.self) { row in
                     CellTextField("Notitie \(row - 59)", key: CellKey.planner("A\(row)"), model: model, axis: .vertical)
                 }

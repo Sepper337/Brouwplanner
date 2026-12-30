@@ -120,12 +120,23 @@ struct CellDatePicker: View {
     let title: String
     let key: String
     @ObservedObject var model: AppModel
+    let brewDate: Date?
+    let helperText: String?
     @State private var showsDatePicker = false
+    @State private var validationMessage: String?
 
-    init(_ title: String, key: String, model: AppModel) {
+    init(
+        _ title: String,
+        key: String,
+        model: AppModel,
+        brewDate: Date? = nil,
+        helperText: String? = nil
+    ) {
         self.title = title
         self.key = key
         self.model = model
+        self.brewDate = brewDate
+        self.helperText = helperText
     }
 
     var body: some View {
@@ -133,37 +144,75 @@ struct CellDatePicker: View {
             HStack {
                 Text(title)
                 Spacer()
-                Button(displayedDate) {
-                    showsDatePicker.toggle()
-                }
-                .foregroundStyle(BrewTheme.accent)
-                .accessibilityHint("Open de kalender")
+                Button(displayedDate, action: toggleDatePicker)
+                    .foregroundStyle(BrewTheme.accent)
+                    .accessibilityHint("Open de kalender")
+            }
+
+            if shouldShowHelper, let helperText {
+                Text(validationMessage ?? helperText)
+                    .font(.caption)
+                    .foregroundStyle(helperColor)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             if showsDatePicker {
                 DatePicker(title, selection: dateSelection, displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .labelsHidden()
-                Button("Gereed") {
-                    showsDatePicker = false
-                }
-                .foregroundStyle(BrewTheme.accent)
-                .frame(maxWidth: .infinity, alignment: .trailing)
+                Button("Gereed", action: toggleDatePicker)
+                    .foregroundStyle(BrewTheme.accent)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }
     }
 
     private var dateSelection: Binding<Date> {
         Binding(
-            get: { model.date(forKey: key) ?? Date() },
+            get: { defaultDate },
             set: { newValue in
+                guard BrewDateRules.isBottlingDateValid(newValue, brewDate: brewDate) else {
+                    validationMessage = helperText ?? "Kies een datum na de brouwdatum."
+                    return
+                }
+                validationMessage = nil
                 model.dateBinding(forKey: key).wrappedValue = newValue
             }
         )
     }
 
+    private var defaultDate: Date {
+        if let storedDate = model.date(forKey: key) {
+            return storedDate
+        }
+        if let brewDate {
+            return BrewDateRules.minimumBottlingDate(after: brewDate) ?? Date()
+        }
+        return Date()
+    }
+
     private var displayedDate: String {
-        (model.date(forKey: key) ?? Date()).formatted(date: .abbreviated, time: .omitted)
+        defaultDate.formatted(date: .abbreviated, time: .omitted)
+    }
+
+    private var currentValueIsInvalid: Bool {
+        guard let currentDate = model.date(forKey: key) else {
+            return false
+        }
+        return !BrewDateRules.isBottlingDateValid(currentDate, brewDate: brewDate)
+    }
+
+    private var shouldShowHelper: Bool {
+        helperText != nil && (showsDatePicker || validationMessage != nil || currentValueIsInvalid)
+    }
+
+    private var helperColor: Color {
+        validationMessage != nil || currentValueIsInvalid ? BrewTheme.red : BrewTheme.secondaryText
+    }
+
+    private func toggleDatePicker() {
+        showsDatePicker.toggle()
+        validationMessage = nil
     }
 }
 

@@ -14,6 +14,7 @@
 		126D277C39058E67617D6E95 = {isa = PBXBuildFile; fileRef = FF92A997ACE6EC3C2B7D8FB0; };
 		9209F381D55F69DC67D19B1E = {isa = PBXBuildFile; fileRef = 3A4710FAD3FD6FDF49423100; };
 		C60FF2B7C7A29801944E059D = {isa = PBXBuildFile; fileRef = D23A21584ABC57BEC27FECD9; };
+		B6CDC7AA45BEACF76EA3BF6B = {isa = PBXBuildFile; fileRef = 87E15145342128ADE7E40589; };
 		FC8F1ACF892AEB84445AFD70 = {isa = PBXBuildFile; fileRef = 09FA7DAA7CDEF3ED0339B8CB; };
 		5A5D1B557FB469A33CB100DB = {isa = PBXBuildFile; fileRef = C7A2528DE5DDDC62E7117995; };
 		A14C93EEB14493776551AD9A = {isa = PBXBuildFile; fileRef = 6CC89804F59B9602E35C5765; };
@@ -63,6 +64,7 @@
 		FF92A997ACE6EC3C2B7D8FB0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkbookEngine.swift"; sourceTree = "<group>"; };
 		3A4710FAD3FD6FDF49423100 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel.swift"; sourceTree = "<group>"; };
 		D23A21584ABC57BEC27FECD9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BeerColor.swift"; sourceTree = "<group>"; };
+		87E15145342128ADE7E40589 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewDateRules.swift"; sourceTree = "<group>"; };
 		09FA7DAA7CDEF3ED0339B8CB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetText.swift"; sourceTree = "<group>"; };
 		C7A2528DE5DDDC62E7117995 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredient.swift"; sourceTree = "<group>"; };
 		6CC89804F59B9602E35C5765 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IngredientCatalog.swift"; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 		F526AAAD9C2FEBCC950ED535 = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (
 			3A4710FAD3FD6FDF49423100,
 			D23A21584ABC57BEC27FECD9,
+			87E15145342128ADE7E40589,
 			09FA7DAA7CDEF3ED0339B8CB,
 			C7A2528DE5DDDC62E7117995,
 			6CC89804F59B9602E35C5765,
@@ -238,6 +241,7 @@
 			126D277C39058E67617D6E95,
 			9209F381D55F69DC67D19B1E,
 			C60FF2B7C7A29801944E059D,
+			B6CDC7AA45BEACF76EA3BF6B,
 			FC8F1ACF892AEB84445AFD70,
 			5A5D1B557FB469A33CB100DB,
 			A14C93EEB14493776551AD9A,

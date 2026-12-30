@@ -73,6 +73,22 @@ final class PickerTests: XCTestCase {
         XCTAssertTrue(Calendar.current.isDate(storedDate, inSameDayAs: tomorrow))
     }
 
+    func testBottlingDateMustBeAfterBrewDate() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "Europe/Brussels"))
+        let brewDate = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: 30)))
+        let before = try XCTUnwrap(calendar.date(byAdding: .day, value: -1, to: brewDate))
+        let after = try XCTUnwrap(calendar.date(byAdding: .day, value: 1, to: brewDate))
+
+        XCTAssertFalse(BrewDateRules.isBottlingDateValid(brewDate, brewDate: brewDate, calendar: calendar))
+        XCTAssertFalse(BrewDateRules.isBottlingDateValid(before, brewDate: brewDate, calendar: calendar))
+        XCTAssertTrue(BrewDateRules.isBottlingDateValid(after, brewDate: brewDate, calendar: calendar))
+        XCTAssertTrue(BrewDateRules.isBottlingDateValid(brewDate, brewDate: nil, calendar: calendar))
+
+        let minimum = try XCTUnwrap(BrewDateRules.minimumBottlingDate(after: brewDate, calendar: calendar))
+        XCTAssertTrue(calendar.isDate(minimum, inSameDayAs: after))
+    }
+
     func testPickerUpdateNeverPublishesStaleSelection() throws {
         let (model, recipes, ingredients) = try makeModel()
         defer { cleanup(recipes, ingredients) }
