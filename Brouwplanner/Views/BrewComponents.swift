@@ -52,7 +52,7 @@ struct BrewIconBadge: View {
     init(_ systemImage: String, color: Color = BrewTheme.accent, size: CGFloat = 44) {
         self.systemImage = systemImage
         self.color = color
-        self.size = size
+        self.size = size.isFinite && size > 0 ? size : 44
     }
 
     var body: some View {
@@ -77,15 +77,20 @@ struct TrappistGlassIcon: View {
 
     var body: some View {
         Canvas { context, size in
+            guard size.width.isFinite, size.height.isFinite, size.width > 0, size.height > 0 else {
+                return
+            }
+            let side = min(size.width, size.height)
+
             func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-                CGPoint(x: size.width * x, y: size.height * y)
+                CGPoint(x: side * x, y: side * y)
             }
 
             func rect(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat) -> CGRect {
-                CGRect(x: size.width * x, y: size.height * y, width: size.width * width, height: size.height * height)
+                CGRect(x: side * x, y: side * y, width: side * width, height: side * height)
             }
 
-            let lineWidth = max(1.5, size.width * 0.045)
+            let lineWidth = max(1.5, side * 0.045)
             let stem = Path(rect(0.47, 0.55, 0.06, 0.27))
             context.fill(stem, with: .color(color))
             let base = Path(ellipseIn: rect(0.29, 0.79, 0.42, 0.09))
