@@ -4,6 +4,7 @@ import SwiftUI
 struct RecipeEditorView: View {
     @ObservedObject var model: AppModel
     @State private var selectedPhaseID = RecipeEditorPhase.overview.id
+    @State private var isBrewChecklistExpanded = false
 
     private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
@@ -195,6 +196,32 @@ struct RecipeEditorView: View {
                     subtitle: "Van maischen tot bottelen",
                     systemImage: "list.number",
                     color: BrewTheme.accent
+                )
+            }
+            Section {
+                DisclosureGroup(isExpanded: $isBrewChecklistExpanded) {
+                    BrewChecklistContent(
+                        completedItemIDs: model.completedBrewChecklistItemIDs,
+                        onToggle: model.toggleBrewChecklistItem
+                    )
+                    .padding(.top, 8)
+                } label: {
+                    HStack {
+                        Label("Brouwdagchecklist", systemImage: "checklist")
+                        Spacer()
+                        Text("\(model.brewChecklistCompletedCount)/\(BrewChecklistCatalog.items.count)")
+                            .monospacedDigit()
+                            .foregroundStyle(BrewTheme.secondaryText)
+                    }
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+            } header: {
+                BrewSectionHeader(
+                    "Checklist uit brouwschema",
+                    subtitle: "61 taken in zes fasen en vijf werkkolommen",
+                    systemImage: "checklist",
+                    color: BrewTheme.green
                 )
             }
             MashSection(model: model)

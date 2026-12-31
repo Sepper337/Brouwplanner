@@ -14,6 +14,7 @@
 		126D277C39058E67617D6E95 = {isa = PBXBuildFile; fileRef = FF92A997ACE6EC3C2B7D8FB0; };
 		9209F381D55F69DC67D19B1E = {isa = PBXBuildFile; fileRef = 3A4710FAD3FD6FDF49423100; };
 		C60FF2B7C7A29801944E059D = {isa = PBXBuildFile; fileRef = D23A21584ABC57BEC27FECD9; };
+		BF8E40FEE6AF26EE9A1686F7 = {isa = PBXBuildFile; fileRef = 6A2E99B7C8DCF05671176CE8; };
 		B6CDC7AA45BEACF76EA3BF6B = {isa = PBXBuildFile; fileRef = 87E15145342128ADE7E40589; };
 		FC8F1ACF892AEB84445AFD70 = {isa = PBXBuildFile; fileRef = 09FA7DAA7CDEF3ED0339B8CB; };
 		5A5D1B557FB469A33CB100DB = {isa = PBXBuildFile; fileRef = C7A2528DE5DDDC62E7117995; };
@@ -26,6 +27,7 @@
 		AB3468B2186C715D4967F5A8 = {isa = PBXBuildFile; fileRef = B09BF78A379F644EF4EE7FBC; };
 		5B68CFC642C7A47E60BE4F67 = {isa = PBXBuildFile; fileRef = CCABED73E0684DBF0B973E86; };
 		968C338807A3F94678CDC2D3 = {isa = PBXBuildFile; fileRef = 6FFDC6F9002A0767D88A325C; };
+		0EFB3D092EDC4BA424EF2568 = {isa = PBXBuildFile; fileRef = 126962CF43A762DED4BFC14F; };
 		01395B2FFA387DB465C81CA6 = {isa = PBXBuildFile; fileRef = 27B7098C5CBB49CEEABEE21E; };
 		355251F31CC1A75A76DEA3ED = {isa = PBXBuildFile; fileRef = 310DF0112DEA1F9126577456; };
 		7B35994AE5DC133BEC6C4CA1 = {isa = PBXBuildFile; fileRef = 370945FAB552ECECA9261985; };
@@ -44,6 +46,7 @@
 		F4659E52CE51AC8E52091D7D = {isa = PBXBuildFile; fileRef = BAEEBFE696199F44373971AE; };
 		6CB3022ECDE5151248637626 = {isa = PBXBuildFile; fileRef = B9ED8E48DCE21EB4C43B517A; };
 		762955CA5AA0FB9648D12DC8 = {isa = PBXBuildFile; fileRef = 2F7757257C169316D7225468; };
+		DEC3C0B7EA132844FB0A36F4 = {isa = PBXBuildFile; fileRef = 06CBAA5F157050BDAD1DAC17; };
 		80091952F4D6C09419D3E737 = {isa = PBXBuildFile; fileRef = 2125E0932BACA61D089AC6F5; };
 		BC445F7C7A3E4F97C5F331B7 = {isa = PBXBuildFile; fileRef = 1E78F74D93015A66ECA45743; };
 		0B0D91EC7C034AB27B9F93C0 = {isa = PBXBuildFile; fileRef = D580AFF6DA39D040B8BCA4D9; };
@@ -72,6 +75,7 @@
 		FF92A997ACE6EC3C2B7D8FB0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkbookEngine.swift"; sourceTree = "<group>"; };
 		3A4710FAD3FD6FDF49423100 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel.swift"; sourceTree = "<group>"; };
 		D23A21584ABC57BEC27FECD9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BeerColor.swift"; sourceTree = "<group>"; };
+		6A2E99B7C8DCF05671176CE8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistCatalog.swift"; sourceTree = "<group>"; };
 		87E15145342128ADE7E40589 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewDateRules.swift"; sourceTree = "<group>"; };
 		09FA7DAA7CDEF3ED0339B8CB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetText.swift"; sourceTree = "<group>"; };
 		C7A2528DE5DDDC62E7117995 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredient.swift"; sourceTree = "<group>"; };
@@ -84,6 +88,7 @@
 		B09BF78A379F644EF4EE7FBC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStore.swift"; sourceTree = "<group>"; };
 		CCABED73E0684DBF0B973E86 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SecureJSONFile.swift"; sourceTree = "<group>"; };
 		6FFDC6F9002A0767D88A325C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WidgetSnapshotStore.swift"; sourceTree = "<group>"; };
+		126962CF43A762DED4BFC14F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistView.swift"; sourceTree = "<group>"; };
 		27B7098C5CBB49CEEABEE21E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewComponents.swift"; sourceTree = "<group>"; };
 		310DF0112DEA1F9126577456 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewProcessTimelineView.swift"; sourceTree = "<group>"; };
 		370945FAB552ECECA9261985 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetView.swift"; sourceTree = "<group>"; };
@@ -100,6 +105,7 @@
 		0C63419FEA9D92A882B2241C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeEditorView.swift"; sourceTree = "<group>"; };
 		22AC9299F275F98BCA907AFC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeListView.swift"; sourceTree = "<group>"; };
 		BAEEBFE696199F44373971AE = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeSections.swift"; sourceTree = "<group>"; };
+		06CBAA5F157050BDAD1DAC17 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistTests.swift"; sourceTree = "<group>"; };
 		2125E0932BACA61D089AC6F5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredientTests.swift"; sourceTree = "<group>"; };
 		1E78F74D93015A66ECA45743 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DesignSystemTests.swift"; sourceTree = "<group>"; };
 		D580AFF6DA39D040B8BCA4D9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FormulaParserTests.swift"; sourceTree = "<group>"; };
@@ -163,6 +169,7 @@
 		F526AAAD9C2FEBCC950ED535 = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (
 			3A4710FAD3FD6FDF49423100,
 			D23A21584ABC57BEC27FECD9,
+			6A2E99B7C8DCF05671176CE8,
 			87E15145342128ADE7E40589,
 			09FA7DAA7CDEF3ED0339B8CB,
 			C7A2528DE5DDDC62E7117995,
@@ -182,6 +189,7 @@
 			B9ED8E48DCE21EB4C43B517A,
 		); };
 		9D627FDA59C3F7CC6A0AC4FA = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (
+			126962CF43A762DED4BFC14F,
 			27B7098C5CBB49CEEABEE21E,
 			310DF0112DEA1F9126577456,
 			370945FAB552ECECA9261985,
@@ -206,6 +214,7 @@
 			6FFDC6F9002A0767D88A325C,
 		); };
 		092DEE1B9E766B1416E25C03 = {isa = PBXGroup; path = BrouwplannerTests; sourceTree = "<group>"; children = (
+			06CBAA5F157050BDAD1DAC17,
 			2125E0932BACA61D089AC6F5,
 			1E78F74D93015A66ECA45743,
 			D580AFF6DA39D040B8BCA4D9,
@@ -283,6 +292,7 @@
 			126D277C39058E67617D6E95,
 			9209F381D55F69DC67D19B1E,
 			C60FF2B7C7A29801944E059D,
+			BF8E40FEE6AF26EE9A1686F7,
 			B6CDC7AA45BEACF76EA3BF6B,
 			FC8F1ACF892AEB84445AFD70,
 			5A5D1B557FB469A33CB100DB,
@@ -295,6 +305,7 @@
 			AB3468B2186C715D4967F5A8,
 			5B68CFC642C7A47E60BE4F67,
 			968C338807A3F94678CDC2D3,
+			0EFB3D092EDC4BA424EF2568,
 			01395B2FFA387DB465C81CA6,
 			355251F31CC1A75A76DEA3ED,
 			7B35994AE5DC133BEC6C4CA1,
@@ -313,6 +324,7 @@
 			F4659E52CE51AC8E52091D7D,
 		); runOnlyForDeploymentPostprocessing = 0; };
 		846A64CD9838DB7DA8B7EDB2 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			DEC3C0B7EA132844FB0A36F4,
 			80091952F4D6C09419D3E737,
 			BC445F7C7A3E4F97C5F331B7,
 			0B0D91EC7C034AB27B9F93C0,

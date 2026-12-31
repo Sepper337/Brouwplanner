@@ -3,6 +3,7 @@ import SwiftUI
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case recipes
     case recipe
+    case checklist
     case brewSheet
     case catalog
     case help
@@ -17,6 +18,8 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
             return "Recepten"
         case .recipe:
             return "Bewerken"
+        case .checklist:
+            return "Checklist"
         case .brewSheet:
             return "Brouwstaat"
         case .catalog:
@@ -32,6 +35,8 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
             return "books.vertical"
         case .recipe:
             return "slider.horizontal.3"
+        case .checklist:
+            return "checklist"
         case .brewSheet:
             return "printer"
         case .catalog:
@@ -91,6 +96,21 @@ final class AppModel: ObservableObject {
 
     var hasSelectedRecipe: Bool {
         selectedRecipe != nil
+    }
+
+    var completedBrewChecklistItemIDs: Set<String> {
+        Set(selectedRecipe?.completedBrewChecklistItemIDs ?? [])
+    }
+
+    var brewChecklistCompletedCount: Int {
+        BrewChecklistCatalog.completedCount(completedIDs: completedBrewChecklistItemIDs)
+    }
+
+    var brewChecklistProgress: Double {
+        guard !BrewChecklistCatalog.items.isEmpty else {
+            return 0
+        }
+        return Double(brewChecklistCompletedCount) / Double(BrewChecklistCatalog.items.count)
     }
 
     init(
@@ -235,6 +255,29 @@ final class AppModel: ObservableObject {
         persist()
     }
 
+    func toggleBrewChecklistItem(_ id: String) {
+        guard requireRecipeMutation(), BrewChecklistCatalog.itemIDs.contains(id), let recipeID = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == recipeID }) else {
+            return
+        }
+        if updatedRecipes[index].completedBrewChecklistItemIDs.contains(id) {
+            updatedRecipes[index].completedBrewChecklistItemIDs.removeAll { $0 == id }
+        } else {
+            guard updatedRecipes[index].completedBrewChecklistItemIDs.count < Recipe.maximumBrewChecklistItems else {
+                validationMessage = "De brouwchecklist is te groot om op te slaan."
+                return
+            }
+            updatedRecipes[index].completedBrewChecklistItemIDs.append(id)
+        }
+        updatedRecipes[index].updatedAt = Date()
+        recipes = updatedRecipes
+        objectWillChange.send()
+        persist()
+    }
+
     func open(url: URL) {
         guard url.scheme == "brouwplanner" else {
             return
@@ -246,6 +289,8 @@ final class AppModel: ObservableObject {
             selectedTab = .brewSheet
         case "bewerken":
             selectedTab = hasSelectedRecipe ? .recipe : .recipes
+        case "checklist":
+            selectedTab = .checklist
         default:
             selectedTab = .recipes
         }

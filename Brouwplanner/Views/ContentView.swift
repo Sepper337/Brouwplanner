@@ -12,6 +12,9 @@ struct ContentView: View {
             RecipeEditorView(model: model)
                 .tag(AppTab.recipe)
                 .tabItem { Label(AppTab.recipe.title, systemImage: icon(for: .recipe)) }
+            BrewChecklistView(model: model)
+                .tag(AppTab.checklist)
+                .tabItem { Label(AppTab.checklist.title, systemImage: icon(for: .checklist)) }
             BrewSheetView(model: model)
                 .tag(AppTab.brewSheet)
                 .tabItem { Label(AppTab.brewSheet.title, systemImage: icon(for: .brewSheet)) }
@@ -59,6 +62,8 @@ struct ContentView: View {
             return "books.vertical.fill"
         case .recipe:
             return "slider.horizontal.3"
+        case .checklist:
+            return "checklist.checked"
         case .brewSheet:
             return "printer.fill"
         case .catalog:

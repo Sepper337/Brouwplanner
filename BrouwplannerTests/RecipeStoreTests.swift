@@ -6,6 +6,8 @@ final class RecipeStoreTests: XCTestCase {
         let store = TestSupport.temporaryStore()
         let date = Date(timeIntervalSince1970: 1_700_000_000)
         var recipe = Recipe(date: date)
+        recipe.completedBrewDayStepIDs = ["mash"]
+        recipe.completedBrewChecklistItemIDs = ["B2", "F39"]
         recipe.set(.string("Testbier"), forKey: CellKey.planner("A1"))
         recipe.set(.number(40), forKey: CellKey.planner("B3"))
         recipe.set(.empty, forKey: CellKey.planner("C47"))
@@ -48,6 +50,7 @@ final class RecipeStoreTests: XCTestCase {
         XCTAssertEqual(loaded.first?.name, "Testbier")
         XCTAssertEqual(loaded.first?.fermentationMeasurements, [])
         XCTAssertEqual(loaded.first?.completedBrewDayStepIDs, [])
+        XCTAssertEqual(loaded.first?.completedBrewChecklistItemIDs, [])
     }
 
     func testFermentationMeasurementsRoundTrip() throws {

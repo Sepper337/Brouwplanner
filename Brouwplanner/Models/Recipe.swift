@@ -34,6 +34,7 @@ struct FermentationMeasurement: Identifiable, Codable, Equatable {
 struct Recipe: Identifiable, Codable, Equatable {
     static let maximumFermentationMeasurements = 500
     static let maximumBrewDaySteps = 32
+    static let maximumBrewChecklistItems = 64
 
     let id: UUID
     var createdAt: Date
@@ -41,13 +42,15 @@ struct Recipe: Identifiable, Codable, Equatable {
     var cells: [String: StoredValue]
     var fermentationMeasurements: [FermentationMeasurement]
     var completedBrewDayStepIDs: [String]
+    var completedBrewChecklistItemIDs: [String]
 
     init(
         id: UUID = UUID(),
         date: Date = Date(),
         cells: [String: StoredValue] = [:],
         fermentationMeasurements: [FermentationMeasurement] = [],
-        completedBrewDayStepIDs: [String] = []
+        completedBrewDayStepIDs: [String] = [],
+        completedBrewChecklistItemIDs: [String] = []
     ) {
         self.id = id
         self.createdAt = date
@@ -55,6 +58,7 @@ struct Recipe: Identifiable, Codable, Equatable {
         self.cells = cells
         self.fermentationMeasurements = fermentationMeasurements
         self.completedBrewDayStepIDs = completedBrewDayStepIDs
+        self.completedBrewChecklistItemIDs = completedBrewChecklistItemIDs
     }
 
     enum CodingKeys: String, CodingKey {
@@ -64,6 +68,7 @@ struct Recipe: Identifiable, Codable, Equatable {
         case cells
         case fermentationMeasurements
         case completedBrewDayStepIDs
+        case completedBrewChecklistItemIDs
     }
 
     init(from decoder: Decoder) throws {
@@ -77,6 +82,7 @@ struct Recipe: Identifiable, Codable, Equatable {
             forKey: .fermentationMeasurements
         ) ?? []
         completedBrewDayStepIDs = try container.decodeIfPresent([String].self, forKey: .completedBrewDayStepIDs) ?? []
+        completedBrewChecklistItemIDs = try container.decodeIfPresent([String].self, forKey: .completedBrewChecklistItemIDs) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -87,6 +93,7 @@ struct Recipe: Identifiable, Codable, Equatable {
         try container.encode(cells, forKey: .cells)
         try container.encode(fermentationMeasurements, forKey: .fermentationMeasurements)
         try container.encode(completedBrewDayStepIDs, forKey: .completedBrewDayStepIDs)
+        try container.encode(completedBrewChecklistItemIDs, forKey: .completedBrewChecklistItemIDs)
     }
 
     var name: String {

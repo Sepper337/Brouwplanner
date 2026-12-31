@@ -203,6 +203,12 @@ struct BrewDayModeView: View {
                                     .frame(maxWidth: .infinity, alignment: .center)
                             }
 
+                            Button("Open checklist") {
+                                model.selectedTab = .checklist
+                                dismiss()
+                            }
+                            .buttonStyle(BrewButtonStyle(kind: .secondary))
+
                             Button("Open brouwstaat") {
                                 model.selectedTab = .brewSheet
                                 dismiss()

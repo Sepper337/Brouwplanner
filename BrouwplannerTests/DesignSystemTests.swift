@@ -37,7 +37,7 @@ final class DesignSystemTests: XCTestCase {
     func testTabTitlesAreDistinctAndClear() {
         XCTAssertEqual(
             AppTab.allCases.map(\.title),
-            ["Recepten", "Bewerken", "Brouwstaat", "Catalogus", "Hulp"]
+            ["Recepten", "Bewerken", "Checklist", "Brouwstaat", "Catalogus", "Hulp"]
         )
         XCTAssertEqual(Set(AppTab.allCases.map(\.title)).count, AppTab.allCases.count)
     }
