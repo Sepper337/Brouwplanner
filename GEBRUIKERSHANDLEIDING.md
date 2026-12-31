@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Appversie** | 1.3 |
+| **Appversie** | 1.4 |
 | **Systeemvereiste** | iOS 17 of nieuwer |
 | **Taal** | Nederlands |
 | **Gegevensopslag** | Automatisch en lokaal op je iPhone |
@@ -20,15 +20,16 @@
 2. [Snel starten](#snel-starten)
 3. [De vijf tabbladen](#de-vijf-tabbladen)
 4. [Een brouwsel van begin tot eind](#een-brouwsel-van-begin-tot-eind)
-5. [Recepten beheren](#recepten-beheren)
-6. [Waarden, eenheden en formules](#waarden-eenheden-en-formules)
-7. [Brouwstaat printen en delen](#brouwstaat-printen-en-delen)
-8. [Catalogus, eigen ingrediënten en hulp](#catalogus-eigen-ingrediënten-en-hulp)
-9. [Gegevens, privacy en back-ups](#gegevens-privacy-en-back-ups)
-10. [De app op je iPhone zetten](#de-app-op-je-iphone-zetten)
-11. [Probleemoplossing](#probleemoplossing)
-12. [Veelgestelde vragen](#veelgestelde-vragen)
-13. [Woordenlijst](#woordenlijst)
+5. [Procestijdlijn, brouwdagmodus en widgets](#procestijdlijn-brouwdagmodus-en-widgets)
+6. [Recepten beheren](#recepten-beheren)
+7. [Waarden, eenheden en formules](#waarden-eenheden-en-formules)
+8. [Brouwstaat printen en delen](#brouwstaat-printen-en-delen)
+9. [Catalogus, eigen ingrediënten en hulp](#catalogus-eigen-ingrediënten-en-hulp)
+10. [Gegevens, privacy en back-ups](#gegevens-privacy-en-back-ups)
+11. [De app op je iPhone zetten](#de-app-op-je-iphone-zetten)
+12. [Probleemoplossing](#probleemoplossing)
+13. [Veelgestelde vragen](#veelgestelde-vragen)
+14. [Woordenlijst](#woordenlijst)
 
 ---
 
@@ -173,6 +174,42 @@ Gebruik daarna:
 - **Flesvoorraad** voor maximaal vijf flesformaten, aantallen, totale inhoud en overschot;
 - **Notities** voor eigen observaties en extra notitieregels.
 
+## Procestijdlijn, brouwdagmodus en widgets
+
+### De procestijdlijn lezen
+
+Open **Bewerken → Brouwproces → Procestijdlijn**. De tijdlijn toont zes stappen in vaste volgorde:
+
+1. **Maischen** met maischwater en storttemperatuur.
+2. **Filterspoelen** met spoelwater en spoelwatertemperatuur.
+3. **Hop & koken** met het aantal hopgiften en de totale kooktijd.
+4. **Koelen** met het bekomen volume en de begin-SG.
+5. **Gisten** met de ingestelde gistingstemperaturen.
+6. **Bottelen** met de hergistingstemperatuur en botteldatum.
+
+De waarden komen uit je geselecteerde recept en veranderen mee wanneer je de invoer wijzigt. Een streepje of **Datum kiezen** betekent dat een gegeven nog ontbreekt. De tijdlijn meet geen temperatuur, start geen timers en leest geen sensoren uit.
+
+### De brouwdagmodus gebruiken
+
+1. Selecteer een recept en tik in **Bewerken** rechtsboven op **Brouwdag**.
+2. Lees de voortgang en de zes stappen in het full-screen overzicht.
+3. Tik op **Markeer … als gedaan** voor de volgende stap, of tik rechtstreeks op een stap in de tijdlijn.
+4. Tik nogmaals op een voltooide stap om een foutieve markering ongedaan te maken.
+5. Gebruik **Open brouwstaat** voor het printbare overzicht of **Sluit** om terug te keren.
+
+De voltooide stappen worden automatisch en uitsluitend lokaal bij dat recept bewaard. Je kunt de brouwdagmodus sluiten en de app herstarten zonder je voortgang te verliezen. Elk recept heeft een eigen voortgang; dupliceren maakt een kopie zonder voltooide brouwdagstappen.
+
+### Widgets op je beginscherm toevoegen
+
+1. Open de app en selecteer het recept dat je op je beginscherm wilt zien.
+2. Houd een leeg deel van je iPhone-beginscherm ingedrukt en tik linksboven op **+**.
+3. Zoek **Brouwplanner**, kies het kleine of medium widget en tik op **Voeg widget toe**.
+4. Tik buiten de bewerkmodus om te bewaren.
+
+Het kleine widget toont onder andere volume, begin-SG en bitterheid. Het medium widget toont daarnaast kleur en het tijdstip van bijwerken. Tik op de widget zelf voor **Bewerken**, of gebruik de afzonderlijke acties **Brouwdag** en **Brouwstaat**.
+
+De app schrijft alleen een kleine momentopname van het geselecteerde recept naar de gedeelde lokale app group. De widget ververst zijn tijdlijn ongeveer elke 15 minuten en wanneer iOS daarvoor ruimte biedt. Er is geen account, cloudsynchronisatie of netwerkverbinding voor nodig. Zonder geselecteerd recept verschijnt een uitleg om eerst de app te openen. Het verwijderen van het laatste recept wist ook de widgetmomentopname.
+
 ## Recepten beheren
 
 | Actie | Zo doe je het | Resultaat |
@@ -294,7 +331,7 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 | Onderdeel | Wat je er vindt |
 |---|---|
-| **Start → Snel starten** | De vier receptfasen en de weg naar de brouwstaat |
+| **Start → Snel starten** | De vier receptfasen, procestijdlijn, brouwdagmodus, widgets en de weg naar de brouwstaat |
 | **Start → Privacy en opslag** | Uitleg over lokale opslag en zelf gekozen delen of printen |
 | **Tools → Eenheden omrekenen** | °F naar °C, gallons naar liters, lbs naar kg en oz naar gram |
 | **Tools → Verstijfseltemperaturen** | Richtwaarden voor gerst, tarwe, rogge, haver, maïs en rijst |
@@ -306,8 +343,9 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 ### Wat gebeurt er met je gegevens?
 
-- Recepten, metingen en eigen ingrediënten worden automatisch in de lokale opslag van de app bewaard.
-- Je hebt geen account nodig. De app bevat geen analyse- of advertentiediensten en geen cloudsynchronisatie.
+- Recepten, metingen, brouwdagvoortgang en eigen ingrediënten worden automatisch in de lokale opslag van de app bewaard.
+- Voor de widgets wordt een begrensde momentopname van het geselecteerde recept lokaal gedeeld via de app group `group.nl.sepper337.brouwplanner`.
+- Je hebt geen account nodig. De app en widgets bevatten geen analyse- of advertentiediensten en geen cloudsynchronisatie.
 - De benodigde werkmapgegevens zitten al in de app.
 - Delen en printen gebeurt alleen wanneer jij daarvoor kiest.
 
@@ -325,9 +363,10 @@ Deze repository publiceert niet zelf naar TestFlight of de App Store. Voor eigen
 2. Open `Brouwplanner.xcodeproj` in Xcode.
 3. Voeg je Apple ID toe via **Xcode → Settings → Accounts**.
 4. Verbind de iPhone via USB en vertrouw de computer.
-5. Selecteer bij het target **Brouwplanner → Signing & Capabilities** je eigen team en schakel automatisch ondertekenen in.
-6. Schakel op de iPhone **Developer Mode** in via **Instellingen → Privacy en beveiliging**.
-7. Kies de fysieke iPhone als bestemming en druk op **Cmd+R**.
+5. Selecteer bij **Brouwplanner → Signing & Capabilities** je eigen team en schakel automatisch ondertekenen in.
+6. Doe hetzelfde voor het target **BrouwplannerWidgets**. Controleer bij beide targets onder **App Groups** dat `group.nl.sepper337.brouwplanner` is ingeschakeld; deze groep is nodig voor de lokale widgetgegevens.
+7. Schakel op de iPhone **Developer Mode** in via **Instellingen → Privacy en beveiliging**.
+8. Kies de fysieke iPhone als bestemming en druk op **Cmd+R**.
 
 Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7 dagen**. Je installeert de app dan opnieuw vanuit Xcode. Voor TestFlight of publicatie in de App Store is een betaald Apple Developer Program-lidmaatschap nodig.
 
@@ -343,6 +382,8 @@ Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7
 | Het toetsenbord blijft over de invoer staan | Is de Gereed-balk zichtbaar? | Tik op **Gereed** of scroll de invoer interactief |
 | Een eigen ingrediënt ontbreekt in het recept | Kloppen categorie en verplichte eigenschappen? | Open de catalogusdetail en controleer de gegevens met **Wijzig ingrediënt** |
 | Een eigen ingrediënt geeft een onlogische voorspelling | Zijn hoeveelheid en eigenschappen realistisch ingevuld? | Controleer opbrengst, kleur, vergistingsgegevens, alfazuur en eenheden |
+| De widget blijft leeg of toont oude gegevens | Is een recept geselecteerd en staat de app group bij beide targets aan? | Open het recept in de app, controleer `group.nl.sepper337.brouwplanner` bij app en widget en bouw opnieuw |
+| De widgetactie opent niet de juiste bestemming | Werkt de app verder normaal en gebruik je de meest recente installatie? | Installeer opnieuw vanuit Xcode en controleer de acties **Bewerken**, **Brouwdag** en **Brouwstaat** |
 | AirPrint vindt geen printer | Staan iPhone en printer op hetzelfde wifi-netwerk? | Controleer de printer en kies anders **Deel brouwstaat** |
 | Opslaan mislukt | Is er voldoende vrije opslagruimte? | Lees de melding onder **Opslag of gegevens**, maak ruimte en probeer opnieuw |
 | Een recept is per ongeluk verwijderd | Is er een recente apparaatback-up? | Herstellen is in de app niet mogelijk; gebruik een back-up |

@@ -12,6 +12,8 @@ Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [A
 
 - Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
 - Een koperen en marineblauwe interface met lichte/donkere modus, hero-metrics en vier receptfasen om lange formulieren op te delen.
+- Een procestijdlijn van maischen tot bottelen en een full-screen brouwdagmodus met corrigeerbare, lokaal bewaarde stapvoortgang per recept.
+- Native kleine en medium beginschermwidgets met lokale app-group-gegevens en deep links naar Bewerken, Brouwdag en Brouwstaat.
 - Consistente Terug/Gereed-navigatie en een Gereed-toetsenbordbalk.
 - Eigen ingrediënten met categorie-specifieke eigenschappen, lokale opslag, zoeken, filteren, bewerken en verwijderen.
 - Alle invoervelden van de Planner en de printbare Brouwtabel.
@@ -29,9 +31,10 @@ Vereisten: een Mac met Xcode 16 of nieuwer. De deployment target is iOS 17.0.
 
 1. Open `Brouwplanner.xcodeproj` in Xcode.
 2. Kies het scheme **Brouwplanner** en een iPhone-simulator.
-3. Kies bij **Signing & Capabilities** je eigen Apple-team voor een fysiek toestel.
-4. Druk op **Run** of **Cmd+R**.
-5. Draai de tests met **Cmd+U**.
+3. Kies bij **Signing & Capabilities** je eigen Apple-team voor een fysiek toestel, zowel voor **Brouwplanner** als voor **BrouwplannerWidgets**.
+4. Controleer bij beide targets of de app group `group.nl.sepper337.brouwplanner` is ingeschakeld voor de lokale widgetmomentopname.
+5. Druk op **Run** of **Cmd+R**.
+6. Draai de tests met **Cmd+U**.
 
 Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bundle-ID naar keuze en het gebruikelijke Apple-reviewproces nodig. Die stappen zijn niet in deze repository uitgevoerd.
 
@@ -43,7 +46,8 @@ Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bund
 - `Brouwplanner/Models/AppModel.swift` koppelt de native schermen aan de rekenkern en receptopslag.
 - `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten als JSON in de Application Support-map van de app.
 - `Brouwplanner/Storage/CustomIngredientStore.swift` bewaart eigen ingrediënten en hun eigenschappen afzonderlijk als lokale JSON.
-- `Brouwplanner/Views/` bevat de SwiftUI-schermen en de AirPrint-brouwstaat.
+- `Brouwplanner/Storage/WidgetSnapshotStore.swift` deelt een begrensde momentopname uitsluitend via de lokale app group met `BrouwplannerWidgets/`.
+- `Brouwplanner/Views/` bevat de SwiftUI-schermen, de procestijdlijn, de brouwdagmodus en de AirPrint-brouwstaat.
 
 De rekenkern is specifiek voor deze werkmap en is geen algemene Excel-vervanger.
 
@@ -64,7 +68,7 @@ python3 -m py_compile Tools/*.py
 python3 Tools/verify_project.py
 ```
 
-De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
+De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag, brouwdagvoortgang, deep links, widgetmomentopnamen en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
 
 Een lokale Linux-omgeving heeft geen Swift-toolchain of Xcode. De GitHub Actions-workflow [.github/workflows/ios.yml](.github/workflows/ios.yml) voert daarom bij elke pull request en push naar `main` twee controles uit:
 
@@ -89,6 +93,6 @@ python3 Tools/verify_project.py
 
 ## Privacy en bronvermelding
 
-Recepten en eigen ingrediënten verlaten het toestel niet. Er is geen analytics, advertising of cloudsynchronisatie ingebouwd.
+Recepten, brouwdagvoortgang, eigen ingrediënten en widgetmomentopnamen verlaten het toestel niet. De widgets gebruiken alleen de lokale app group `group.nl.sepper337.brouwplanner`. Er is geen analytics, advertising, cloudsynchronisatie of netwerkdienst voor widgets ingebouwd.
 
 De bronwerkmap vermeldt R. Baert, Reynaert Wijn & Biergilde en Herman H. voor het tekstbestand/tabel VHF; deze vermeldingen zijn ook in de geëxporteerde werkmapgegevens bewaard.

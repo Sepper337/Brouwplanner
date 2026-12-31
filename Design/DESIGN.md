@@ -56,6 +56,18 @@ Compacte kaart met categorie-icoon, klein label, grote tabulaire waarde en optio
 
 Native SwiftUI-grafiek voor lokale vergistingsmetingen. Toont SG of temperatuur, periodechips voor 7 dagen, 30 dagen of alles, een tekstuele delta en een lege staat bij minder dan twee metingen. Metingen worden per recept lokaal bewaard.
 
+### BrewProcessTimelineView
+
+Zes opeenvolgende stappen van **Maischen** tot **Bottelen**, met waarden uit het geselecteerde recept. In **Brouwproces** is de tijdlijn alleen-lezen; in de brouwdagmodus zijn de stappen aantikbaar om voortgang te markeren of ongedaan te maken.
+
+### BrewDayModeView
+
+Volledig scherm voor de brouwdag met voortgangsbalk, de volgende openstaande stap en een directe actie naar **Brouwstaat**. Voltooide stappen worden per recept lokaal bewaard en blijven na herstarten behouden.
+
+### BrouwplannerWidgets
+
+Native WidgetKit-widgets in kleine en medium formaat met de receptnaam, bierstijl en kerngegevens van het geselecteerde recept. De app bewaart een begrensde momentopname in de lokale app group `group.nl.sepper337.brouwplanner`; de widget ververst maximaal elke 15 minuten en gebruikt geen netwerkdienst. Tikken opent **Bewerken**, terwijl afzonderlijke acties **Brouwdag** en **Brouwstaat** openen.
+
 ### BrewPhasePicker
 
 Horizontaal scrollbare chips met icoon en label. De actieve fase heeft een koperen vulling én een contrasterend label; kleur is niet de enige statusindicator.
@@ -89,7 +101,8 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Vorige/Volgende navigatie onderaan; alle bestaande velden blijven beschikbaar.
 - Overzicht: algemene gegevens en voorspelling.
 - Ingrediënten: mouten, suikers, hop en additieven.
-- Brouwproces: maischschema en water/volumes.
+- Brouwproces: zesstapige procestijdlijn, maischschema en water/volumes.
+- Rechtsboven **Brouwdag** voor de full-screen brouwdagmodus met lokaal bewaarde voortgang.
 - Afwerking: vergistingstrend en lokaal meetlog, bottelen en notities.
 
 ### 3. Brouwstaat
@@ -120,7 +133,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 
 ## Navigatie en interactie
 
-De vijf bestaande bestemmingen blijven behouden: Recepten, Bewerken, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en bevestigingsdialogen blijven functioneel.
+De vijf bestaande bestemmingen blijven behouden: Recepten, Bewerken, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en inline bevestigingskaarten blijven functioneel. De widgets gebruiken het lokale URL-schema `brouwplanner` voor **Bewerken**, **Brouwdag** en **Brouwstaat**; andere URL-schema’s worden genegeerd.
 
 ## Typografie en afstanden
 
