@@ -12,6 +12,9 @@ struct BrouwplannerApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView(model: model)
+                .onOpenURL { url in
+                    model.open(url: url)
+                }
         }
     }
 }

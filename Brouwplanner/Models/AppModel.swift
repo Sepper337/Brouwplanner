@@ -49,6 +49,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var catalog: IngredientCatalog
     @Published var selectedRecipeID: Recipe.ID? = nil
     @Published var selectedTab: AppTab = .recipes
+    @Published var isBrewDayModePresented = false
     @Published private(set) var saveError: String? = nil
     @Published private(set) var loadError: String? = nil
     @Published var validationMessage: String? = nil
@@ -195,6 +196,51 @@ final class AppModel: ObservableObject {
             engine.reset(with: selectedRecipe?.cells ?? [:])
         }
         persist()
+        objectWillChange.send()
+    }
+
+    func showBrewDayMode() {
+        guard hasSelectedRecipe else {
+            selectedTab = .recipes
+            return
+        }
+        isBrewDayModePresented = true
+    }
+
+    func toggleBrewDayStep(_ id: String) {
+        guard requireRecipeMutation(), !id.isEmpty, let recipeID = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == recipeID }) else {
+            return
+        }
+        if updatedRecipes[index].completedBrewDayStepIDs.contains(id) {
+            updatedRecipes[index].completedBrewDayStepIDs.removeAll { $0 == id }
+        } else {
+            guard updatedRecipes[index].completedBrewDayStepIDs.count < Recipe.maximumBrewDaySteps else {
+                validationMessage = "De brouwdagvoortgang is te groot om op te slaan."
+                return
+            }
+            updatedRecipes[index].completedBrewDayStepIDs.append(id)
+        }
+        updatedRecipes[index].updatedAt = Date()
+        recipes = updatedRecipes
+        objectWillChange.send()
+        persist()
+    }
+
+    func open(url: URL) {
+        switch url.host {
+        case "brouwdag":
+            showBrewDayMode()
+        case "brouwstaat":
+            selectedTab = .brewSheet
+        case "bewerken":
+            selectedTab = hasSelectedRecipe ? .recipe : .recipes
+        default:
+            selectedTab = .recipes
+        }
         objectWillChange.send()
     }
 

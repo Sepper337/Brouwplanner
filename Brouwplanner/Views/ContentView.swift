@@ -24,6 +24,9 @@ struct ContentView: View {
         }
         .tint(BrewTheme.accent)
         .background(BrewTheme.background)
+        .fullScreenCover(isPresented: $model.isBrewDayModePresented) {
+            BrewDayModeView(model: model)
+        }
         .alert(alertTitle, isPresented: Binding(
             get: { model.saveError != nil || model.loadError != nil || model.validationMessage != nil },
             set: { if !$0 { clearAlerts() } }

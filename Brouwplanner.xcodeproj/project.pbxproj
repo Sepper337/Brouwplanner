@@ -26,6 +26,7 @@
 		AB3468B2186C715D4967F5A8 = {isa = PBXBuildFile; fileRef = B09BF78A379F644EF4EE7FBC; };
 		5B68CFC642C7A47E60BE4F67 = {isa = PBXBuildFile; fileRef = CCABED73E0684DBF0B973E86; };
 		01395B2FFA387DB465C81CA6 = {isa = PBXBuildFile; fileRef = 27B7098C5CBB49CEEABEE21E; };
+		355251F31CC1A75A76DEA3ED = {isa = PBXBuildFile; fileRef = 310DF0112DEA1F9126577456; };
 		7B35994AE5DC133BEC6C4CA1 = {isa = PBXBuildFile; fileRef = 370945FAB552ECECA9261985; };
 		6D82EA3DA519A26C740C67DF = {isa = PBXBuildFile; fileRef = 170C7ED4A3907A85282328E7; };
 		6408DE9F0B7A2B7FC0A80FC6 = {isa = PBXBuildFile; fileRef = 595844670D6C2E6BB81B5126; };
@@ -77,6 +78,7 @@
 		B09BF78A379F644EF4EE7FBC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStore.swift"; sourceTree = "<group>"; };
 		CCABED73E0684DBF0B973E86 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SecureJSONFile.swift"; sourceTree = "<group>"; };
 		27B7098C5CBB49CEEABEE21E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewComponents.swift"; sourceTree = "<group>"; };
+		310DF0112DEA1F9126577456 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewProcessTimelineView.swift"; sourceTree = "<group>"; };
 		370945FAB552ECECA9261985 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetView.swift"; sourceTree = "<group>"; };
 		170C7ED4A3907A85282328E7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewTheme.swift"; sourceTree = "<group>"; };
 		595844670D6C2E6BB81B5126 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogView.swift"; sourceTree = "<group>"; };
@@ -165,6 +167,7 @@
 		); };
 		9D627FDA59C3F7CC6A0AC4FA = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (
 			27B7098C5CBB49CEEABEE21E,
+			310DF0112DEA1F9126577456,
 			370945FAB552ECECA9261985,
 			170C7ED4A3907A85282328E7,
 			595844670D6C2E6BB81B5126,
@@ -256,6 +259,7 @@
 			AB3468B2186C715D4967F5A8,
 			5B68CFC642C7A47E60BE4F67,
 			01395B2FFA387DB465C81CA6,
+			355251F31CC1A75A76DEA3ED,
 			7B35994AE5DC133BEC6C4CA1,
 			6D82EA3DA519A26C740C67DF,
 			6408DE9F0B7A2B7FC0A80FC6,

@@ -47,6 +47,7 @@ final class RecipeStoreTests: XCTestCase {
         XCTAssertEqual(loaded.first?.updatedAt, Date(timeIntervalSince1970: 1_700_000_000))
         XCTAssertEqual(loaded.first?.name, "Testbier")
         XCTAssertEqual(loaded.first?.fermentationMeasurements, [])
+        XCTAssertEqual(loaded.first?.completedBrewDayStepIDs, [])
     }
 
     func testFermentationMeasurementsRoundTrip() throws {
@@ -164,5 +165,34 @@ final class AppModelTests: XCTestCase {
         let measurementID = try XCTUnwrap(model.selectedRecipe?.fermentationMeasurements.first?.id)
         model.deleteFermentationMeasurement(measurementID)
         XCTAssertEqual(model.selectedRecipe?.fermentationMeasurements.count, 0)
+    }
+
+    func testBrewDayProgressPersistsAndDeepLinks() throws {
+        let store = TestSupport.temporaryStore()
+        let ingredientStore = TestSupport.temporaryIngredientStore()
+        defer {
+            try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+            try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
+        }
+        let model = AppModel(store: store, engine: try TestSupport.makeEngine(), ingredientStore: ingredientStore)
+        model.createRecipe()
+
+        XCTAssertEqual(
+            BrewProcessStep.steps(model: model).map(\.id),
+            ["mash", "sparge", "boil", "chill", "ferment", "bottle"]
+        )
+        model.toggleBrewDayStep("mash")
+        XCTAssertEqual(model.selectedRecipe?.completedBrewDayStepIDs, ["mash"])
+        XCTAssertEqual(try store.load().first?.completedBrewDayStepIDs, ["mash"])
+        model.toggleBrewDayStep("mash")
+        XCTAssertEqual(model.selectedRecipe?.completedBrewDayStepIDs, [])
+
+        model.open(url: try XCTUnwrap(URL(string: "brouwplanner://brouwdag")))
+        XCTAssertTrue(model.isBrewDayModePresented)
+        model.isBrewDayModePresented = false
+        model.open(url: try XCTUnwrap(URL(string: "brouwplanner://brouwstaat")))
+        XCTAssertEqual(model.selectedTab, .brewSheet)
+        model.open(url: try XCTUnwrap(URL(string: "brouwplanner://bewerken")))
+        XCTAssertEqual(model.selectedTab, .recipe)
     }
 }

@@ -33,24 +33,28 @@ struct FermentationMeasurement: Identifiable, Codable, Equatable {
 
 struct Recipe: Identifiable, Codable, Equatable {
     static let maximumFermentationMeasurements = 500
+    static let maximumBrewDaySteps = 32
 
     let id: UUID
     var createdAt: Date
     var updatedAt: Date
     var cells: [String: StoredValue]
     var fermentationMeasurements: [FermentationMeasurement]
+    var completedBrewDayStepIDs: [String]
 
     init(
         id: UUID = UUID(),
         date: Date = Date(),
         cells: [String: StoredValue] = [:],
-        fermentationMeasurements: [FermentationMeasurement] = []
+        fermentationMeasurements: [FermentationMeasurement] = [],
+        completedBrewDayStepIDs: [String] = []
     ) {
         self.id = id
         self.createdAt = date
         self.updatedAt = date
         self.cells = cells
         self.fermentationMeasurements = fermentationMeasurements
+        self.completedBrewDayStepIDs = completedBrewDayStepIDs
     }
 
     enum CodingKeys: String, CodingKey {
@@ -59,6 +63,7 @@ struct Recipe: Identifiable, Codable, Equatable {
         case updatedAt
         case cells
         case fermentationMeasurements
+        case completedBrewDayStepIDs
     }
 
     init(from decoder: Decoder) throws {
@@ -71,6 +76,7 @@ struct Recipe: Identifiable, Codable, Equatable {
             [FermentationMeasurement].self,
             forKey: .fermentationMeasurements
         ) ?? []
+        completedBrewDayStepIDs = try container.decodeIfPresent([String].self, forKey: .completedBrewDayStepIDs) ?? []
     }
 
     func encode(to encoder: Encoder) throws {
@@ -80,6 +86,7 @@ struct Recipe: Identifiable, Codable, Equatable {
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(cells, forKey: .cells)
         try container.encode(fermentationMeasurements, forKey: .fermentationMeasurements)
+        try container.encode(completedBrewDayStepIDs, forKey: .completedBrewDayStepIDs)
     }
 
     var name: String {

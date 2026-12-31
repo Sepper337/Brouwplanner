@@ -163,6 +163,13 @@ struct RecipeEditorView: View {
                         Label("Recepten", systemImage: "chevron.left")
                     }
                 }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        model.showBrewDayMode()
+                    } label: {
+                        Label("Brouwdag", systemImage: "flame.fill")
+                    }
+                }
             }
         }
     }
@@ -178,6 +185,18 @@ struct RecipeEditorView: View {
             HopsSection(model: model)
             AdditivesSection(model: model)
         case .process:
+            Section {
+                BrewProcessTimelineView(model: model)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+            } header: {
+                BrewSectionHeader(
+                    "Procestijdlijn",
+                    subtitle: "Van maischen tot bottelen",
+                    systemImage: "list.number",
+                    color: BrewTheme.accent
+                )
+            }
             MashSection(model: model)
             MeasurementSection(model: model)
         case .finish:

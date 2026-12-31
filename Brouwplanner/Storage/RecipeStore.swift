@@ -32,7 +32,9 @@ struct RecipeStore {
         let recipes = try decoder.decode([Recipe].self, from: data)
         guard recipes.allSatisfy({ recipe in
             recipe.fermentationMeasurements.count <= Recipe.maximumFermentationMeasurements &&
-            recipe.fermentationMeasurements.allSatisfy(\.isValid)
+            recipe.fermentationMeasurements.allSatisfy(\.isValid) &&
+            recipe.completedBrewDayStepIDs.count <= Recipe.maximumBrewDaySteps &&
+            recipe.completedBrewDayStepIDs.allSatisfy { !$0.isEmpty }
         }) else {
             throw LoadError.invalidFermentationMeasurements
         }
