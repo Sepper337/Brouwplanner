@@ -223,9 +223,7 @@ private struct BrewFlavorWheelView: View {
         context.draw(
             Text("Gist · \(profile.yeastSubtitle)")
                 .font(.system(size: 8 * labelScale, weight: .semibold))
-                .foregroundStyle(BrewTheme.purple)
-                .lineLimit(1)
-                .minimumScaleFactor(0.65),
+                .foregroundStyle(BrewTheme.purple),
             at: CGPoint(x: center.x, y: center.y + radius * 0.075),
             anchor: .center
         )
@@ -253,8 +251,7 @@ private struct BrewFlavorWheelView: View {
             context.draw(
                 Text("\(family.title)\n\(family.wheelSubtitle)")
                     .font(.system(size: 9 * labelScale, weight: .semibold))
-                    .foregroundStyle(activeFamily ? BrewTheme.text : BrewTheme.secondaryText)
-                    .multilineTextAlignment(.center),
+                    .foregroundStyle(activeFamily ? BrewTheme.text : BrewTheme.secondaryText),
                 at: polarPoint(center: center, radius: radius * 0.32, angle: (familyStart + familyEnd) / 2),
                 anchor: .center
             )
@@ -291,10 +288,7 @@ private struct BrewFlavorWheelView: View {
                                 size: (ring == 2 ? 9.5 : 9) * labelScale,
                                 weight: prediction == nil ? .regular : .semibold
                             ))
-                            .foregroundStyle(prediction == nil ? BrewTheme.secondaryText.opacity(0.62) : BrewTheme.text)
-                            .multilineTextAlignment(.center)
-                            .lineLimit(2)
-                            .minimumScaleFactor(0.7),
+                            .foregroundStyle(prediction == nil ? BrewTheme.secondaryText.opacity(0.62) : BrewTheme.text),
                         at: polarPoint(
                             center: center,
                             radius: radius * ((innerRatio + outerRatio) / 2),
@@ -440,8 +434,7 @@ private struct BrewRadarProfileView: View {
             context.draw(
                 Text(axes[index].shortTitle)
                     .font(.system(size: 10 * labelScale, weight: .semibold))
-                    .foregroundStyle(BrewTheme.secondaryText)
-                    .multilineTextAlignment(.center),
+                    .foregroundStyle(BrewTheme.secondaryText),
                 at: point(center: center, radius: radius + 28 * labelScale, index: index, value: 1),
                 anchor: .center
             )
@@ -672,10 +665,7 @@ private struct BrewIngredientRelationshipsView: View {
         context.draw(
             Text(flowLabel(node.title))
                 .font(.system(size: 10 * labelScale, weight: .semibold))
-                .foregroundStyle(BrewTheme.text)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.75),
+                .foregroundStyle(BrewTheme.text),
             at: CGPoint(x: rect.midX, y: rect.midY),
             anchor: .center
         )
