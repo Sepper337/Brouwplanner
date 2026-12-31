@@ -57,6 +57,7 @@ final class AppModel: ObservableObject {
     let engine: WorkbookEngine
     private let store: RecipeStore
     private let ingredientStore: CustomIngredientStore
+    private let widgetSnapshotStore: WidgetSnapshotStore?
     private var canModifyRecipes = false
     private var canModifyIngredients = false
 
@@ -95,10 +96,12 @@ final class AppModel: ObservableObject {
     init(
         store: RecipeStore = RecipeStore(),
         engine: WorkbookEngine? = nil,
-        ingredientStore: CustomIngredientStore = CustomIngredientStore()
+        ingredientStore: CustomIngredientStore = CustomIngredientStore(),
+        widgetSnapshotStore: WidgetSnapshotStore? = nil
     ) {
         self.store = store
         self.ingredientStore = ingredientStore
+        self.widgetSnapshotStore = widgetSnapshotStore
         var initialLoadError: String?
         let resolvedEngine: WorkbookEngine
         if let engine {
@@ -138,6 +141,7 @@ final class AppModel: ObservableObject {
         loadError = initialLoadError
         catalog = IngredientCatalog(engine: resolvedEngine, customIngredients: loadedIngredients)
         resolvedEngine.reset(with: loadedRecipes.first?.cells ?? [:])
+        saveWidgetSnapshot()
     }
 
     func createRecipe() {
@@ -162,6 +166,7 @@ final class AppModel: ObservableObject {
             selectedTab = .recipe
         }
         objectWillChange.send()
+        saveWidgetSnapshot()
     }
 
     func duplicateRecipe(_ id: Recipe.ID) {
@@ -231,6 +236,9 @@ final class AppModel: ObservableObject {
     }
 
     func open(url: URL) {
+        guard url.scheme == "brouwplanner" else {
+            return
+        }
         switch url.host {
         case "brouwdag":
             showBrewDayMode()
@@ -726,6 +734,44 @@ final class AppModel: ObservableObject {
         } catch {
             saveError = "Opslaan is mislukt: \(error.localizedDescription)"
         }
+        saveWidgetSnapshot()
+    }
+
+    private func saveWidgetSnapshot() {
+        guard let widgetSnapshotStore else {
+            return
+        }
+        guard let recipe = selectedRecipe else {
+            widgetSnapshotStore.clear()
+            return
+        }
+        let style = engine.displayString(forKey: CellKey.planner("A2"))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let snapshot = WidgetSnapshot(
+            recipeName: recipe.name,
+            style: style.isEmpty ? "Eigen recept" : style,
+            volume: widgetMetric(CellKey.planner("B3"), unit: "L"),
+            beginSG: widgetMetric(CellKey.planner("K12"), multiplier: 0.001, digits: 3),
+            bitterness: widgetMetric(CellKey.planner("F43"), unit: "IBU"),
+            color: widgetMetric(CellKey.planner("F26"), unit: "EBC"),
+            updatedAt: recipe.updatedAt
+        )
+        try? widgetSnapshotStore.save(snapshot)
+    }
+
+    private func widgetMetric(
+        _ key: String,
+        multiplier: Double = 1,
+        digits: Int = 1,
+        unit: String = ""
+    ) -> String {
+        let value = engine.value(forKey: key)
+        if case .number(let number) = value, number.isFinite {
+            let formatted = String(format: "%.\(digits)f", number * multiplier)
+            return unit.isEmpty ? formatted : "\(formatted) \(unit)"
+        }
+        let text = value.displayText
+        return unit.isEmpty || text.isEmpty ? text : "\(text) \(unit)"
     }
 
     private static let hopPropertyCells = [

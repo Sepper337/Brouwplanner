@@ -194,5 +194,37 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.selectedTab, .brewSheet)
         model.open(url: try XCTUnwrap(URL(string: "brouwplanner://bewerken")))
         XCTAssertEqual(model.selectedTab, .recipe)
+        model.open(url: try XCTUnwrap(URL(string: "https://example.com/brouwstaat")))
+        XCTAssertEqual(model.selectedTab, .recipe)
+    }
+
+    func testWidgetSnapshotPersistsLocally() throws {
+        let store = TestSupport.temporaryStore()
+        let ingredientStore = TestSupport.temporaryIngredientStore()
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("BrouwplannerWidgetTests-\(UUID().uuidString)", isDirectory: true)
+        defer {
+            try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+            try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
+            try? FileManager.default.removeItem(at: directory)
+        }
+        let snapshotStore = WidgetSnapshotStore(
+            fileURL: directory.appendingPathComponent("widget-snapshot.json")
+        )
+        let model = AppModel(
+            store: store,
+            engine: try TestSupport.makeEngine(),
+            ingredientStore: ingredientStore,
+            widgetSnapshotStore: snapshotStore
+        )
+        model.createRecipe()
+        model.updateCell(CellKey.planner("B3"), .number(40))
+
+        let snapshot = try XCTUnwrap(snapshotStore.load())
+        XCTAssertEqual(snapshot.recipeName, "Nieuw brouwsel")
+        XCTAssertEqual(snapshot.volume, "40.0 L")
+
+        model.deleteRecipe(try XCTUnwrap(model.selectedRecipeID))
+        XCTAssertNil(snapshotStore.load())
     }
 }
