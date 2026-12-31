@@ -66,7 +66,7 @@ struct ContentView: View {
     }
 
     private var regularNavigation: some View {
-        NavigationSplitView(selection: splitViewSelection) {
+        NavigationSplitView {
             List(selection: splitViewSelection) {
                 ForEach(AppTab.allCases) { tab in
                     NavigationLink(value: tab) {
