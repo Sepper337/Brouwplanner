@@ -313,7 +313,7 @@ struct BrewPredictiveProfile: Equatable {
                 rawValue: color.map { $0 * 0.508 },
                 fullScale: 40,
                 scaleHint: "0–40 SRM · omgerekend uit EBC",
-                display: {
+                display: { _ in
                     guard let color else { return "—" }
                     return "\(Self.format(color, digits: 1)) EBC · \(Self.format(color * 0.508, digits: 1)) SRM"
                 }

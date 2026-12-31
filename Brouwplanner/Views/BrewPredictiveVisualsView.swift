@@ -213,14 +213,14 @@ private struct BrewFlavorWheelView: View {
         ))
         context.fill(centerPath, with: .color(BrewTheme.surfaceAlt))
         context.stroke(centerPath, with: .color(BrewTheme.border), lineWidth: 1)
-        context.drawText(
+        context.draw(
             Text("Water · \(profile.waterSubtitle)")
                 .font(.system(size: 9 * labelScale, weight: .semibold))
                 .foregroundStyle(BrewTheme.blue),
             at: CGPoint(x: center.x, y: center.y - radius * 0.075),
             anchor: .center
         )
-        context.drawText(
+        context.draw(
             Text("Gist · \(profile.yeastSubtitle)")
                 .font(.system(size: 8 * labelScale, weight: .semibold))
                 .foregroundStyle(BrewTheme.purple)
@@ -250,7 +250,7 @@ private struct BrewFlavorWheelView: View {
                 with: .color(family.predictiveColor.opacity(activeFamily ? 0.95 : 0.30)),
                 lineWidth: activeFamily ? 1.8 : 0.8
             )
-            context.drawText(
+            context.draw(
                 Text("\(family.title)\n\(family.wheelSubtitle)")
                     .font(.system(size: 9 * labelScale, weight: .semibold))
                     .foregroundStyle(activeFamily ? BrewTheme.text : BrewTheme.secondaryText)
@@ -285,7 +285,7 @@ private struct BrewFlavorWheelView: View {
                         with: .color(color.opacity(prediction == nil ? 0.24 : 0.55 + intensity * 0.40)),
                         lineWidth: prediction == nil ? 0.7 : 1.4
                     )
-                    context.drawText(
+                    context.draw(
                         Text(note.title)
                             .font(.system(
                                 size: (ring == 2 ? 9.5 : 9) * labelScale,
@@ -437,7 +437,7 @@ private struct BrewRadarProfileView: View {
             line.move(to: center)
             line.addLine(to: outer)
             context.stroke(line, with: .color(BrewTheme.border), lineWidth: 0.8)
-            context.drawText(
+            context.draw(
                 Text(axes[index].shortTitle)
                     .font(.system(size: 10 * labelScale, weight: .semibold))
                     .foregroundStyle(BrewTheme.secondaryText)
@@ -669,7 +669,7 @@ private struct BrewIngredientRelationshipsView: View {
         let path = Path(roundedRect: rect, cornerRadius: 11)
         context.fill(path, with: .color(BrewTheme.surfaceAlt))
         context.stroke(path, with: .color(node.family.predictiveColor.opacity(0.75)), lineWidth: 1.2)
-        context.drawText(
+        context.draw(
             Text(flowLabel(node.title))
                 .font(.system(size: 10 * labelScale, weight: .semibold))
                 .foregroundStyle(BrewTheme.text)
