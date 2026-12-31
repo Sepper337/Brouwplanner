@@ -136,10 +136,6 @@ private struct BrewChecklistRow: View {
                         .foregroundStyle(item.equipment.color)
                         .lineLimit(1)
                 }
-                Spacer()
-                Text(item.id)
-                    .font(.caption2.monospaced())
-                    .foregroundStyle(BrewTheme.secondaryText)
             }
             .contentShape(Rectangle())
         }
@@ -172,7 +168,7 @@ struct BrewChecklistView: View {
                                         .foregroundStyle(BrewTheme.heroSecondary)
                                     ProgressView(value: model.brewChecklistProgress)
                                         .tint(BrewTheme.gold)
-                                    Text("De rijvolgorde en taken komen uit Algemeenbrouwschema.xlsx. Vink voorbereiding en uitvoering af; tik nogmaals om een markering ongedaan te maken.")
+                                    Text("Volg de vaste brouwvolgorde van voorbereiding tot en met kuisen. Vink taken af zodra ze klaar zijn; tik nogmaals om een markering ongedaan te maken.")
                                         .font(.caption)
                                         .foregroundStyle(BrewTheme.heroSecondary)
                                         .fixedSize(horizontal: false, vertical: true)

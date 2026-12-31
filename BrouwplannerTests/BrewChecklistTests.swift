@@ -2,7 +2,7 @@ import XCTest
 @testable import Brouwplanner
 
 final class BrewChecklistTests: XCTestCase {
-    func testCatalogMatchesBrouwschemaExcel() {
+    func testCatalogMatchesExpectedBrewSequence() {
         let items = BrewChecklistCatalog.items
         XCTAssertEqual(items.count, 61)
         XCTAssertEqual(Set(items.map(\.id)).count, 61)

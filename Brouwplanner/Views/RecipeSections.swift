@@ -66,6 +66,24 @@ struct PredictionSection: View {
             beerColor
         }
 
+        Section {
+            BrewPredictiveVisualsView(
+                profile: BrewPredictiveProfile(
+                    engine: model.engine,
+                    customIngredients: model.customIngredients
+                )
+            )
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+        } header: {
+            BrewSectionHeader(
+                "Voorspeld smaakprofiel",
+                subtitle: "Smaakwiel, zes assen en ingrediëntrelaties",
+                systemImage: "circle.hexagongrid",
+                color: BrewTheme.purple
+            )
+        }
+
         Section("Water, volumes en rendement") {
             DisclosureGroup("Alle berekende waarden") {
                 CellValue("Maischwater", key: CellKey.planner("B28"), model: model, unit: "L")

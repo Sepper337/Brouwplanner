@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Appversie** | 1.5 |
+| **Appversie** | 1.6 |
 | **Systeemvereiste** | iOS 17 of nieuwer |
 | **Taal** | Nederlands |
 | **Gegevensopslag** | Automatisch en lokaal op je iPhone |
@@ -52,10 +52,11 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 1. Open **Recepten** en tik rechtsboven op **+**.
 2. Geef je brouwsel een naam in de fase **Overzicht** van het tabblad **Bewerken** en vul de basisgegevens in.
 3. Kies de fase **Ingrediënten** voor mouten, suikers, hop en additieven.
-4. Controleer in **Brouwproces** het maischschema, water, de volumes en de uitklapbare brouwchecklist.
-5. Registreer in **Afwerking** de gisting, bottelgegevens en notities.
-6. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt toe te voegen en kies het daarna in de fase **Ingrediënten**.
-7. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
+4. Open in **Overzicht → Voorspeld smaakprofiel** het smaakwiel, de radar of de ingrediëntrelaties om de indicaties van je recept te vergelijken.
+5. Controleer in **Brouwproces** het maischschema, water, de volumes en de uitklapbare brouwchecklist.
+6. Registreer in **Afwerking** de gisting, bottelgegevens en notities.
+7. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt toe te voegen en kies het daarna in de fase **Ingrediënten**.
+8. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
 
 > **Tip:** gebruik de fasechips of de knoppen **Vorige** en **Volgende** onderaan de editor. In **Overzicht** blijven de belangrijkste metrics bovenaan zichtbaar.
 
@@ -64,8 +65,8 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 | Tabblad | Waarvoor gebruik je het? | Belangrijkste acties |
 |---|---|---|
 | **Recepten** | Je brouwsels overzichtelijk houden | Nieuw brouwsel maken, openen, dupliceren en verwijderen |
-| **Bewerken** | Alles voor één brouwsel invoeren in vier fasen | Overzicht, ingrediënten, brouwproces en afwerking |
-| **Checklist** | Voorbereiden en uitvoeren volgens het algemene brouwschema | 61 taken afvinken, fasevoortgang volgen en markeringen ongedaan maken |
+| **Bewerken** | Alles voor één brouwsel invoeren en verkennen in vier fasen | Overzicht, ingrediënten, brouwproces, afwerking en voorspellende visuals |
+| **Checklist** | Brouwwerk voorbereiden en uitvoeren in een vaste volgorde | 61 taken afvinken, fasevoortgang volgen en markeringen ongedaan maken |
 | **Brouwstaat** | Een compact werkdocument maken | Metrics controleren, details openen, via AirPrint printen en als tekst delen |
 | **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, categoriechips gebruiken, details bekijken en eigen ingrediënten beheren |
 | **Hulp** | Uitleg en gereedschappen vinden in drie onderdelen | Start, Tools en Gegevens |
@@ -76,7 +77,7 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 
 | Fase | Inhoud |
 |---|---|
-| **Overzicht** | Bier- en brouwdata, installatie, maischprofiel en voorspelling |
+| **Overzicht** | Bier- en brouwdata, installatie, maischprofiel, metrische voorspelling en het voorspelde smaakprofiel |
 | **Ingrediënten** | Mouten, granen, suikers, extracten, hop en additieven |
 | **Brouwproces** | Procestijdlijn, brouwchecklist, maischschema, metingen na koelen, water en volumes |
 | **Afwerking** | Gistingslog, bottelen, flesvoorraad en notities |
@@ -107,6 +108,14 @@ In de fase **Overzicht** toont de sectie **Voorspelling** onder andere:
 - kookkleur in EBC en bitterheid in IBU;
 - verwachte alcohol en benodigde wort;
 - een visuele indicatie van de voorspelde bierkleur.
+
+Open daarna **Voorspeld smaakprofiel** voor drie manieren om je huidige recept te verkennen:
+
+- **Smaakwiel:** water en gist in het centrum, mout/hop/gist in de eerste ring en 18 mogelijke noten in de volgende ringen. Actieve noten tonen hun indicatieve intensiteit en de ingrediënten waarop ze gebaseerd zijn.
+- **Profiel:** een radargrafiek met zes assen voor bitterheid, zoetheid/body, hoparoma, alcohol/warmte, koolzuurindicatie en kleur. Het midden is nul. Onder de grafiek staan de echte waarden en de schaal van elke as.
+- **Relaties:** gebogen verbindingen tussen je ingrediënten en verwachte noten. Minerale brouwzouten verbinden met water. De lijndikte is alleen een relatieve indicatie binnen dit recept.
+
+Deze visuals zijn **indicaties, geen metingen of smaakgaranties**. Ze gebruiken je huidige recept en expliciete ingrediëntinformatie. Een algemene omschrijving zoals “fruitig” wordt niet zomaar vertaald naar banaan of appel. Ontbrekende gegevens blijven **—**; bij een onvolledige radar wordt geen schijnbaar complete polygoon getekend. Klap de tekst onder een visual open voor de bronnen, waarden en relaties, ook met VoiceOver.
 
 Open **Water, volumes en rendement** voor de gedetailleerde berekeningen, zoals maischwater, spoelwater, verdamping, verliezen en minimaal ketelvolume.
 
@@ -192,7 +201,7 @@ De waarden komen uit je geselecteerde recept en veranderen mee wanneer je de inv
 
 ### De brouwchecklist gebruiken
 
-De tab **Checklist** en de uitklapbare sectie **Brouwdagchecklist** in **Bewerken → Brouwproces** bevatten dezelfde 61 taken uit `Algemeenbrouwschema.xlsx`. De oorspronkelijke rijvolgorde, teksten en celverwijzingen zijn behouden, inclusief afkortingen zoals `evtl` en `desinf`.
+De tab **Checklist** en de uitklapbare sectie **Brouwdagchecklist** in **Bewerken → Brouwproces** bevatten dezelfde 61 taken in een vaste brouwvolgorde, van voorbereiding en maischen tot gisten en kuisen.
 
 | Fase | Aantal taken |
 |---|---:|
@@ -204,7 +213,7 @@ De tab **Checklist** en de uitklapbare sectie **Brouwdagchecklist** in **Bewerke
 | **KUISEN — Kuizen** | 4 |
 | **Totaal** | **61** |
 
-Elke taak toont ook de werkkolom uit de Excel: **maischketel/kookketel**, **filterkuip**, **spoelwaterketel**, **gisttank** of **varia**. Zo blijf je zien welke actie bij welk onderdeel hoort, ook wanneer meerdere kolommen op dezelfde rij een taak hebben.
+Elke taak toont ook de bijbehorende werkkolom: **maischketel/kookketel**, **filterkuip**, **spoelwaterketel**, **gisttank** of **varia**. Zo blijf je zien welke actie bij welk onderdeel hoort.
 
 1. Selecteer een recept in **Recepten**.
 2. Open de tab **Checklist** voor het volledige overzicht, of klap in **Bewerken → Brouwproces** de sectie **Brouwdagchecklist** open.
@@ -356,7 +365,7 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 | Onderdeel | Wat je er vindt |
 |---|---|
-| **Start → Snel starten** | De vier receptfasen, procestijdlijn, brouwchecklist, brouwdagmodus, widgets en de weg naar de brouwstaat |
+| **Start → Snel starten** | De vier receptfasen, voorspellende visuals, procestijdlijn, brouwchecklist, brouwdagmodus, widgets en de weg naar de brouwstaat |
 | **Start → Privacy en opslag** | Uitleg over lokale opslag en zelf gekozen delen of printen |
 | **Tools → Eenheden omrekenen** | °F naar °C, gallons naar liters, lbs naar kg en oz naar gram |
 | **Tools → Verstijfseltemperaturen** | Richtwaarden voor gerst, tarwe, rogge, haver, maïs en rijst |

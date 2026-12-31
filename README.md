@@ -6,14 +6,14 @@ Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F verv
 
 Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
 
-Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [App Store-designonderzoek](Design/APP-STORE-ONDERZOEK.md) en het eerdere [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md). Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
+Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [App Store-designonderzoek](Design/APP-STORE-ONDERZOEK.md), het [onderzoek voor de voorspellende visuals](Design/VISUAL-ONDERZOEK.md) en het eerdere [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md). Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
 
 ## Functionaliteit
 
 - Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
 - Een koperen en marineblauwe interface met lichte/donkere modus, hero-metrics en vier receptfasen om lange formulieren op te delen.
 - Een procestijdlijn van maischen tot bottelen en een full-screen brouwdagmodus met corrigeerbare, lokaal bewaarde stapvoortgang per recept.
-- Een aparte tab **Checklist** en een uitklapbare checklist in **Brouwproces** met alle 61 taken uit `Algemeenbrouwschema.xlsx`, zes fasen, vijf werkkolommen en lokale voortgang per recept.
+- Een aparte tab **Checklist** en een uitklapbare checklist in **Brouwproces** met 61 brouwtaken in zes fasen, vijf werkkolommen en lokale voortgang per recept.
 - Native kleine en medium beginschermwidgets met lokale app-group-gegevens en deep links naar Bewerken, Brouwdag en Brouwstaat.
 - Consistente Terug/Gereed-navigatie en een Gereed-toetsenbordbalk.
 - Eigen ingrediënten met categorie-specifieke eigenschappen, lokale opslag, zoeken, filteren, bewerken en verwijderen.
@@ -21,6 +21,7 @@ Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [A
 - Mouten, granen, suikers, extracten, hop, kruiden, brouwzouten en additieven.
 - Maischschema's, water- en volumeberekeningen, high-gravity-correcties en rendement.
 - EBC-kleur, IBU, SG, °Plato en Brix, inclusief refractometercorrecties.
+- Drie receptgestuurde visuals in **Bewerken → Overzicht → Voorspeld smaakprofiel**: een smaakwiel met 18 noten, een radargrafiek met zes genormaliseerde assen en een ingrediëntrelatiediagram. Alle drie zijn duidelijk gemarkeerd als indicatie en hebben een tekstueel alternatief.
 - Giststarters, vergistingsgraad, alcohol, restsuiker en bottelsuiker.
 - Flesvoorraad, brouwlogboek, notities en een brouwstaat voor AirPrint en delen.
 - Doorzoekbare en filterbare catalogus met 54 bieren, 43 mouten/granen, 28 suikers/extracten, 45 hopsoorten, 106 gisten, 29 additieven en je eigen ingrediënten.
@@ -45,7 +46,9 @@ Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bund
 - `Brouwplanner/Engine/FormulaParser.swift` ondersteunt de operatoren en functies die deze werkmap gebruikt: `IF`, `VLOOKUP`, `LOOKUP`, `SUM`, `ISNUMBER`, `INT`, `TANH`, `PI` en de native vervanging van `SetRGB`.
 - `Brouwplanner/Resources/workbook.json` bevat alle cellen, 563 formules, 79 named ranges, 37 toelichtingen en 27 validaties. Het oorspronkelijke Excel-bestand is tijdens gebruik niet nodig.
 - `Brouwplanner/Models/AppModel.swift` koppelt de native schermen aan de rekenkern en receptopslag.
-- `Brouwplanner/Models/BrewChecklistCatalog.swift` bevat de 61 taken in exacte Excel-volgorde met fase, werkkolom en broncel.
+- `Brouwplanner/Models/BrewPredictiveProfile.swift` leidt mout-, hop-, gist- en waterindicaties af uit het huidige recept en begrenst alle radar- en flowwaarden.
+- `Brouwplanner/Views/BrewPredictiveVisualsView.swift` tekent het smaakwiel, de radar en de ingrediëntrelaties native in SwiftUI met tekstuele alternatieven.
+- `Brouwplanner/Models/BrewChecklistCatalog.swift` bevat de 61 vaste taken met fase, werkkolom en een interne unieke taak-ID.
 - `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten en hun brouwdag- en checklistvoortgang als JSON in de Application Support-map van de app.
 - `Brouwplanner/Storage/CustomIngredientStore.swift` bewaart eigen ingrediënten en hun eigenschappen afzonderlijk als lokale JSON.
 - `Brouwplanner/Storage/WidgetSnapshotStore.swift` deelt een begrensde momentopname uitsluitend via de lokale app group met `BrouwplannerWidgets/`.
@@ -70,7 +73,7 @@ python3 -m py_compile Tools/*.py
 python3 Tools/verify_project.py
 ```
 
-De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag, brouwdag- en checklistvoortgang, de 61 checklisttaken in Excel-volgorde, deep links, widgetmomentopnamen en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
+De XCTest-suite controleert dezelfde rekenresultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag, brouwdag- en checklistvoortgang, de 61 checklisttaken in vaste werkvolgorde, deep links, widgetmomentopnamen en de eigenschappenoverdracht van eigen ingrediënten. De voorspellende tests dekken alle 18 smaaknoten, zes radarassen, normalisatie en begrenzing, lege en representatieve recepten, ontbrekende gegevens, expliciete gist- en hopomschrijvingen, eigen ingrediënten en eindige ingrediëntrelaties.
 
 Een lokale Linux-omgeving heeft geen Swift-toolchain of Xcode. De GitHub Actions-workflow [.github/workflows/ios.yml](.github/workflows/ios.yml) voert daarom bij elke pull request en push naar `main` twee controles uit:
 

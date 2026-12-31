@@ -1,6 +1,6 @@
 # Brouwplanner — nieuw designsysteem
 
-Dit is de visuele en functionele ontwerprichting voor de vernieuwde Brouwplanner-app. De afbeeldingen zijn **mock-ups, geen screenshots van een gecompileerde app**. De brouwgegevens zijn fictief. De officiële App Store-analyse staat in [APP-STORE-ONDERZOEK.md](APP-STORE-ONDERZOEK.md); er zijn geen concurrerende assets overgenomen.
+Dit is de visuele en functionele ontwerprichting voor de vernieuwde Brouwplanner-app. De afbeeldingen zijn **mock-ups, geen screenshots van een gecompileerde app**. De brouwgegevens zijn fictief. De officiële App Store-analyse staat in [APP-STORE-ONDERZOEK.md](APP-STORE-ONDERZOEK.md) en de bronnen voor de voorspellende grafieken in [VISUAL-ONDERZOEK.md](VISUAL-ONDERZOEK.md); er zijn geen concurrerende assets overgenomen.
 
 ## Overzicht
 
@@ -56,6 +56,12 @@ Compacte kaart met categorie-icoon, klein label, grote tabulaire waarde en optio
 
 Native SwiftUI-grafiek voor lokale vergistingsmetingen. Toont SG of temperatuur, periodechips voor 7 dagen, 30 dagen of alles, een tekstuele delta en een lege staat bij minder dan twee metingen. Metingen worden per recept lokaal bewaard.
 
+### BrewPredictiveVisualsView
+
+Drie receptgestuurde indicaties in **Bewerken → Overzicht → Voorspeld smaakprofiel**, gekozen met de bestaande fasechips. Het smaakwiel heeft water en gist in het centrum, mout/hop/gist in ring 1 en 18 noten in ringen 2 en 3. De radar gebruikt zes assen met een nulpunt in het midden en genormaliseerde waarden van 0 tot 1. Het relatiediagram verbindt werkelijke ingrediënten via native gebogen lijnen met verwachte noten of mineraal water.
+
+De visuals gebruiken geen decoratieve vaste receptdata. Mout volgt uit naam, notities, EBC en extractaandeel; hop uit expliciete aroma-omschrijvingen, hoeveelheid, volume en giftmoment; gist alleen uit expliciete omschrijvingen. Generieke fruittermen en negaties worden niet als specifieke noot geïnterpreteerd. Ontbrekende waarden blijven `—`; bij een onvolledige radar verschijnt geen polygoon. Flowlijnen zijn relatief en indicatief. Onder elke visual staan de bronnen of werkelijke waarden als tekst voor VoiceOver en precieze vergelijking. De onderbouwing staat in [VISUAL-ONDERZOEK.md](VISUAL-ONDERZOEK.md).
+
 ### BrewProcessTimelineView
 
 Zes opeenvolgende stappen van **Maischen** tot **Bottelen**, met waarden uit het geselecteerde recept. In **Brouwproces** is de tijdlijn alleen-lezen; in de brouwdagmodus zijn de stappen aantikbaar om voortgang te markeren of ongedaan te maken.
@@ -66,7 +72,7 @@ Volledig scherm voor de brouwdag met voortgangsbalk, de volgende openstaande sta
 
 ### BrewChecklistView
 
-De nieuwe tab **Checklist** toont alle 61 taken uit `Algemeenbrouwschema.xlsx` in de oorspronkelijke rijvolgorde. Zes fasen en vijf werkkolommen blijven zichtbaar; elke taak heeft een eigen afvinkknop, broncel en voortgangsindicator. Dezelfde inhoud is uitklapbaar in **Bewerken → Brouwproces**. Voortgang wordt afzonderlijk per recept lokaal bewaard en kan per taak ongedaan worden gemaakt.
+De tab **Checklist** toont 61 brouwtaken in een vaste werkvolgorde. Zes fasen en vijf werkkolommen blijven zichtbaar; elke taak heeft een eigen afvinkknop en de fase een voortgangsindicator. Dezelfde inhoud is uitklapbaar in **Bewerken → Brouwproces**. Voortgang wordt afzonderlijk per recept lokaal bewaard en kan per taak ongedaan worden gemaakt.
 
 ### BrouwplannerWidgets
 
@@ -103,7 +109,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Vier metrics: stamwort, begin-SG, kookkleur en bitterheid.
 - Vier fasen: **Overzicht**, **Ingrediënten**, **Brouwproces** en **Afwerking**.
 - Vorige/Volgende navigatie onderaan; alle bestaande velden blijven beschikbaar.
-- Overzicht: algemene gegevens en voorspelling.
+- Overzicht: algemene gegevens, metrische voorspelling en de drie interactieve smaakvisuals met tekstuele alternatieven.
 - Ingrediënten: mouten, suikers, hop en additieven.
 - Brouwproces: zesstapige procestijdlijn, uitklapbare checklist met 61 taken, maischschema en water/volumes.
 - Rechtsboven **Brouwdag** voor de full-screen brouwdagmodus met lokaal bewaarde voortgang.
@@ -111,9 +117,9 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 
 ### 3. Checklist
 
-- Hero met receptnaam, totaalvoortgang en uitleg over de Excel-bron.
+- Hero met receptnaam, totaalvoortgang en een korte uitleg over de vaste brouwvolgorde.
 - Zes fasekaarten: **Voorbereiden**, **Maischen**, **Filteren**, **Koken & koelen**, **Gisten** en **Kuizen**.
-- Taken behouden de Excel-rijvolgorde en tonen de werkkolom en broncel.
+- Taken tonen de werkkolom zonder interne administratie of bronverwijzingen.
 - Afvinken en ongedaan maken werkt overal hetzelfde en wordt lokaal per recept bewaard.
 - Rechtsboven **Brouwdag** opent de full-screen brouwdagmodus.
 

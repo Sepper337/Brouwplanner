@@ -218,7 +218,7 @@ struct RecipeEditorView: View {
                 .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
             } header: {
                 BrewSectionHeader(
-                    "Checklist uit brouwschema",
+                    "Brouwdagchecklist",
                     subtitle: "61 taken in zes fasen en vijf werkkolommen",
                     systemImage: "checklist",
                     color: BrewTheme.green

@@ -224,8 +224,9 @@ struct HelpView: View {
     private static let steps = [
         (title: "Maak een brouwsel", message: "Start in Recepten met een nieuwe, lege planner."),
         (title: "Doorloop de receptfasen", message: "Vul overzicht, ingrediënten, brouwproces en afwerking in je eigen tempo in."),
+        (title: "Verken het verwachte smaakprofiel", message: "Open in Bewerken → Overzicht de sectie Voorspeld smaakprofiel. Wissel tussen Smaakwiel, Profiel en Relaties. De visuals gebruiken je recept en zijn indicaties, geen metingen of smaakgaranties. Ontbrekende waarden blijven een streepje."),
         (title: "Volg je brouwdag", message: "Bekijk de tijdlijn met zes stappen in Brouwproces of tik rechtsboven in Bewerken op Brouwdag. Tik een stap opnieuw aan om de markering ongedaan te maken."),
-        (title: "Vink de brouwchecklist af", message: "Open de tab Checklist of klap de checklist open in Brouwproces. Alle 61 taken uit het brouwschema tonen hun werkkolom en bewaren voortgang lokaal per recept."),
+        (title: "Vink de brouwchecklist af", message: "Open de tab Checklist of klap de checklist open in Brouwproces. Alle 61 taken tonen hun werkkolom en bewaren voortgang lokaal per recept."),
         (title: "Zet een widget op je beginscherm", message: "Kies een recept en voeg via de widgetgalerij het kleine of medium Brouwplanner-widget toe voor Bewerken, Brouwdag en Brouwstaat."),
         (title: "Print of deel", message: "Open Brouwstaat voor de kerngegevens, AirPrint en de volledige details."),
         (title: "Herken formules", message: "Grijze waarden zijn formules. Gebruik ‘Herstel formule of standaard’ om een toegestane overschrijving ongedaan te maken."),
