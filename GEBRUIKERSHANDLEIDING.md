@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Appversie** | 1.4 |
+| **Appversie** | 1.5 |
 | **Systeemvereiste** | iOS 17 of nieuwer |
 | **Taal** | Nederlands |
 | **Gegevensopslag** | Automatisch en lokaal op je iPhone |
@@ -18,9 +18,9 @@
 
 1. [Kort overzicht](#kort-overzicht)
 2. [Snel starten](#snel-starten)
-3. [De vijf tabbladen](#de-vijf-tabbladen)
+3. [De zes tabbladen](#de-zes-tabbladen)
 4. [Een brouwsel van begin tot eind](#een-brouwsel-van-begin-tot-eind)
-5. [Procestijdlijn, brouwdagmodus en widgets](#procestijdlijn-brouwdagmodus-en-widgets)
+5. [Procestijdlijn, checklist, brouwdagmodus en widgets](#procestijdlijn-checklist-brouwdagmodus-en-widgets)
 6. [Recepten beheren](#recepten-beheren)
 7. [Waarden, eenheden en formules](#waarden-eenheden-en-formules)
 8. [Brouwstaat printen en delen](#brouwstaat-printen-en-delen)
@@ -52,19 +52,20 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 1. Open **Recepten** en tik rechtsboven op **+**.
 2. Geef je brouwsel een naam in de fase **Overzicht** van het tabblad **Bewerken** en vul de basisgegevens in.
 3. Kies de fase **Ingrediënten** voor mouten, suikers, hop en additieven.
-4. Controleer in **Brouwproces** het maischschema, water en de volumes.
+4. Controleer in **Brouwproces** het maischschema, water, de volumes en de uitklapbare brouwchecklist.
 5. Registreer in **Afwerking** de gisting, bottelgegevens en notities.
 6. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt toe te voegen en kies het daarna in de fase **Ingrediënten**.
 7. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
 
 > **Tip:** gebruik de fasechips of de knoppen **Vorige** en **Volgende** onderaan de editor. In **Overzicht** blijven de belangrijkste metrics bovenaan zichtbaar.
 
-## De vijf tabbladen
+## De zes tabbladen
 
 | Tabblad | Waarvoor gebruik je het? | Belangrijkste acties |
 |---|---|---|
 | **Recepten** | Je brouwsels overzichtelijk houden | Nieuw brouwsel maken, openen, dupliceren en verwijderen |
 | **Bewerken** | Alles voor één brouwsel invoeren in vier fasen | Overzicht, ingrediënten, brouwproces en afwerking |
+| **Checklist** | Voorbereiden en uitvoeren volgens het algemene brouwschema | 61 taken afvinken, fasevoortgang volgen en markeringen ongedaan maken |
 | **Brouwstaat** | Een compact werkdocument maken | Metrics controleren, details openen, via AirPrint printen en als tekst delen |
 | **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, categoriechips gebruiken, details bekijken en eigen ingrediënten beheren |
 | **Hulp** | Uitleg en gereedschappen vinden in drie onderdelen | Start, Tools en Gegevens |
@@ -77,7 +78,7 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 |---|---|
 | **Overzicht** | Bier- en brouwdata, installatie, maischprofiel en voorspelling |
 | **Ingrediënten** | Mouten, granen, suikers, extracten, hop en additieven |
-| **Brouwproces** | Maischschema, metingen na koelen, water en volumes |
+| **Brouwproces** | Procestijdlijn, brouwchecklist, maischschema, metingen na koelen, water en volumes |
 | **Afwerking** | Gistingslog, bottelen, flesvoorraad en notities |
 
 Tik op een fasechip of gebruik **Vorige** en **Volgende** onderaan. In **Overzicht** tonen de hero en de metric-kaarten de belangrijkste waarden. Alle invoervelden uit de eerdere versie zijn behouden; ze worden alleen in kleinere groepen getoond.
@@ -174,7 +175,7 @@ Gebruik daarna:
 - **Flesvoorraad** voor maximaal vijf flesformaten, aantallen, totale inhoud en overschot;
 - **Notities** voor eigen observaties en extra notitieregels.
 
-## Procestijdlijn, brouwdagmodus en widgets
+## Procestijdlijn, checklist, brouwdagmodus en widgets
 
 ### De procestijdlijn lezen
 
@@ -189,13 +190,37 @@ Open **Bewerken → Brouwproces → Procestijdlijn**. De tijdlijn toont zes stap
 
 De waarden komen uit je geselecteerde recept en veranderen mee wanneer je de invoer wijzigt. Een streepje of **Datum kiezen** betekent dat een gegeven nog ontbreekt. De tijdlijn meet geen temperatuur, start geen timers en leest geen sensoren uit.
 
+### De brouwchecklist gebruiken
+
+De tab **Checklist** en de uitklapbare sectie **Brouwdagchecklist** in **Bewerken → Brouwproces** bevatten dezelfde 61 taken uit `Algemeenbrouwschema.xlsx`. De oorspronkelijke rijvolgorde, teksten en celverwijzingen zijn behouden, inclusief afkortingen zoals `evtl` en `desinf`.
+
+| Fase | Aantal taken |
+|---|---:|
+| **PRE — Voorbereiden** | 9 |
+| **MAISCH — Maischen** | 13 |
+| **FILTER — Filteren** | 8 |
+| **KOKEN — Koken & koelen** | 17 |
+| **GIST — Gisten** | 10 |
+| **KUISEN — Kuizen** | 4 |
+| **Totaal** | **61** |
+
+Elke taak toont ook de werkkolom uit de Excel: **maischketel/kookketel**, **filterkuip**, **spoelwaterketel**, **gisttank** of **varia**. Zo blijf je zien welke actie bij welk onderdeel hoort, ook wanneer meerdere kolommen op dezelfde rij een taak hebben.
+
+1. Selecteer een recept in **Recepten**.
+2. Open de tab **Checklist** voor het volledige overzicht, of klap in **Bewerken → Brouwproces** de sectie **Brouwdagchecklist** open.
+3. Tik op een taak zodra je die hebt voorbereid of uitgevoerd. Het vinkje en de fasevoortgang worden direct bijgewerkt.
+4. Tik opnieuw op een taak om een foutieve markering ongedaan te maken.
+5. Gebruik in de brouwdagmodus **Open checklist** om rechtstreeks naar het volledige overzicht te gaan.
+
+De voortgang wordt automatisch en uitsluitend lokaal bij het geselecteerde recept bewaard. Elk recept heeft een eigen checklist; dupliceren maakt een kopie zonder afgevinkte taken. De checklist start geen timers, leest geen sensoren uit en vervangt geen veiligheids- of receptcontrole.
+
 ### De brouwdagmodus gebruiken
 
 1. Selecteer een recept en tik in **Bewerken** rechtsboven op **Brouwdag**.
 2. Lees de voortgang en de zes stappen in het full-screen overzicht.
 3. Tik op **Markeer … als gedaan** voor de volgende stap, of tik rechtstreeks op een stap in de tijdlijn.
 4. Tik nogmaals op een voltooide stap om een foutieve markering ongedaan te maken.
-5. Gebruik **Open brouwstaat** voor het printbare overzicht of **Sluit** om terug te keren.
+5. Gebruik **Open checklist** voor de 61 taken, **Open brouwstaat** voor het printbare overzicht of **Sluit** om terug te keren.
 
 De voltooide stappen worden automatisch en uitsluitend lokaal bij dat recept bewaard. Je kunt de brouwdagmodus sluiten en de app herstarten zonder je voortgang te verliezen. Elk recept heeft een eigen voortgang; dupliceren maakt een kopie zonder voltooide brouwdagstappen.
 
@@ -331,7 +356,7 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 | Onderdeel | Wat je er vindt |
 |---|---|
-| **Start → Snel starten** | De vier receptfasen, procestijdlijn, brouwdagmodus, widgets en de weg naar de brouwstaat |
+| **Start → Snel starten** | De vier receptfasen, procestijdlijn, brouwchecklist, brouwdagmodus, widgets en de weg naar de brouwstaat |
 | **Start → Privacy en opslag** | Uitleg over lokale opslag en zelf gekozen delen of printen |
 | **Tools → Eenheden omrekenen** | °F naar °C, gallons naar liters, lbs naar kg en oz naar gram |
 | **Tools → Verstijfseltemperaturen** | Richtwaarden voor gerst, tarwe, rogge, haver, maïs en rijst |
@@ -343,7 +368,7 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 ### Wat gebeurt er met je gegevens?
 
-- Recepten, metingen, brouwdagvoortgang en eigen ingrediënten worden automatisch in de lokale opslag van de app bewaard.
+- Recepten, metingen, brouwdagvoortgang, checklistvoortgang en eigen ingrediënten worden automatisch in de lokale opslag van de app bewaard.
 - Voor de widgets wordt een begrensde momentopname van het geselecteerde recept lokaal gedeeld via de app group `group.nl.sepper337.brouwplanner`.
 - Je hebt geen account nodig. De app en widgets bevatten geen analyse- of advertentiediensten en geen cloudsynchronisatie.
 - De benodigde werkmapgegevens zitten al in de app.
@@ -382,6 +407,7 @@ Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7
 | Het toetsenbord blijft over de invoer staan | Is de Gereed-balk zichtbaar? | Tik op **Gereed** of scroll de invoer interactief |
 | Een eigen ingrediënt ontbreekt in het recept | Kloppen categorie en verplichte eigenschappen? | Open de catalogusdetail en controleer de gegevens met **Wijzig ingrediënt** |
 | Een eigen ingrediënt geeft een onlogische voorspelling | Zijn hoeveelheid en eigenschappen realistisch ingevuld? | Controleer opbrengst, kleur, vergistingsgegevens, alfazuur en eenheden |
+| De checklistvoortgang lijkt verkeerd | Is het juiste recept geselecteerd en is de taak al eerder afgevinkt? | Open het juiste recept en tik de taak opnieuw aan om de markering ongedaan te maken |
 | De widget blijft leeg of toont oude gegevens | Is een recept geselecteerd en staat de app group bij beide targets aan? | Open het recept in de app, controleer `group.nl.sepper337.brouwplanner` bij app en widget en bouw opnieuw |
 | De widgetactie opent niet de juiste bestemming | Werkt de app verder normaal en gebruik je de meest recente installatie? | Installeer opnieuw vanuit Xcode en controleer de acties **Bewerken**, **Brouwdag** en **Brouwstaat** |
 | AirPrint vindt geen printer | Staan iPhone en printer op hetzelfde wifi-netwerk? | Controleer de printer en kies anders **Deel brouwstaat** |
@@ -397,7 +423,7 @@ Nee, voor recepten, berekeningen en de catalogus niet. AirPrint en delen kunnen 
 
 **Heb ik een apart bronbestand nog nodig?**
 
-Nee. De benodigde cellen, formules, tabellen en toelichtingen zitten in de app.
+Nee. De benodigde cellen, formules, tabellen, toelichtingen en de 61 checklisttaken zitten in de app.
 
 **Kan ik meerdere recepten bewaren?**
 

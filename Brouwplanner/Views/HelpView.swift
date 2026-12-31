@@ -133,7 +133,7 @@ struct HelpView: View {
                             Text("Jouw gegevens blijven lokaal")
                                 .font(.headline)
                                 .foregroundStyle(BrewTheme.green)
-                            Text("Recepten, metingen, brouwdagvoortgang en eigen ingrediënten worden automatisch en alleen op deze iPhone bewaard. Widgets gebruiken een kleine lokale momentopname via de app group. Print of deel de brouwstaat alleen wanneer je dat zelf kiest.")
+                            Text("Recepten, metingen, brouwdag- en checklistvoortgang en eigen ingrediënten worden automatisch en alleen op deze iPhone bewaard. Widgets gebruiken een kleine lokale momentopname via de app group. Print of deel de brouwstaat alleen wanneer je dat zelf kiest.")
                                 .font(.caption)
                                 .foregroundStyle(BrewTheme.text)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -225,6 +225,7 @@ struct HelpView: View {
         (title: "Maak een brouwsel", message: "Start in Recepten met een nieuwe, lege planner."),
         (title: "Doorloop de receptfasen", message: "Vul overzicht, ingrediënten, brouwproces en afwerking in je eigen tempo in."),
         (title: "Volg je brouwdag", message: "Bekijk de tijdlijn met zes stappen in Brouwproces of tik rechtsboven in Bewerken op Brouwdag. Tik een stap opnieuw aan om de markering ongedaan te maken."),
+        (title: "Vink de brouwchecklist af", message: "Open de tab Checklist of klap de checklist open in Brouwproces. Alle 61 taken uit het brouwschema tonen hun werkkolom en bewaren voortgang lokaal per recept."),
         (title: "Zet een widget op je beginscherm", message: "Kies een recept en voeg via de widgetgalerij het kleine of medium Brouwplanner-widget toe voor Bewerken, Brouwdag en Brouwstaat."),
         (title: "Print of deel", message: "Open Brouwstaat voor de kerngegevens, AirPrint en de volledige details."),
         (title: "Herken formules", message: "Grijze waarden zijn formules. Gebruik ‘Herstel formule of standaard’ om een toegestane overschrijving ongedaan te maken."),

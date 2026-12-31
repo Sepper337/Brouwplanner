@@ -62,7 +62,11 @@ Zes opeenvolgende stappen van **Maischen** tot **Bottelen**, met waarden uit het
 
 ### BrewDayModeView
 
-Volledig scherm voor de brouwdag met voortgangsbalk, de volgende openstaande stap en een directe actie naar **Brouwstaat**. Voltooide stappen worden per recept lokaal bewaard en blijven na herstarten behouden.
+Volledig scherm voor de brouwdag met voortgangsbalk, de volgende openstaande stap en directe acties naar **Checklist** en **Brouwstaat**. Voltooide stappen worden per recept lokaal bewaard en blijven na herstarten behouden.
+
+### BrewChecklistView
+
+De nieuwe tab **Checklist** toont alle 61 taken uit `Algemeenbrouwschema.xlsx` in de oorspronkelijke rijvolgorde. Zes fasen en vijf werkkolommen blijven zichtbaar; elke taak heeft een eigen afvinkknop, broncel en voortgangsindicator. Dezelfde inhoud is uitklapbaar in **Bewerken → Brouwproces**. Voortgang wordt afzonderlijk per recept lokaal bewaard en kan per taak ongedaan worden gemaakt.
 
 ### BrouwplannerWidgets
 
@@ -101,11 +105,19 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Vorige/Volgende navigatie onderaan; alle bestaande velden blijven beschikbaar.
 - Overzicht: algemene gegevens en voorspelling.
 - Ingrediënten: mouten, suikers, hop en additieven.
-- Brouwproces: zesstapige procestijdlijn, maischschema en water/volumes.
+- Brouwproces: zesstapige procestijdlijn, uitklapbare checklist met 61 taken, maischschema en water/volumes.
 - Rechtsboven **Brouwdag** voor de full-screen brouwdagmodus met lokaal bewaarde voortgang.
 - Afwerking: vergistingstrend en lokaal meetlog, bottelen en notities.
 
-### 3. Brouwstaat
+### 3. Checklist
+
+- Hero met receptnaam, totaalvoortgang en uitleg over de Excel-bron.
+- Zes fasekaarten: **Voorbereiden**, **Maischen**, **Filteren**, **Koken & koelen**, **Gisten** en **Kuizen**.
+- Taken behouden de Excel-rijvolgorde en tonen de werkkolom en broncel.
+- Afvinken en ongedaan maken werkt overal hetzelfde en wordt lokaal per recept bewaard.
+- Rechtsboven **Brouwdag** opent de full-screen brouwdagmodus.
+
+### 4. Brouwstaat
 
 ![Nieuwe brouwstaat](03-brouwstaat.png)
 
@@ -113,7 +125,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Direct zichtbare water-, IBU- en EBC-metrics.
 - Volledige monospaced brouwstaat in een uitklapbare kaart om de initiële scrolllengte te beperken.
 
-### 4. Catalogus
+### 5. Catalogus
 
 ![Nieuwe ingredientcatalogus](04-catalogus.png)
 
@@ -122,7 +134,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Ingrediëntkaarten met categorie-icoon, naam, eigenschap en chevron.
 - Bestaande zoekopdracht, details, eigen ingrediënten en beheer blijven behouden.
 
-### 5. Hulp
+### 6. Hulp
 
 ![Nieuwe help en gegevens](05-hulp.png)
 
@@ -133,7 +145,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 
 ## Navigatie en interactie
 
-De vijf bestaande bestemmingen blijven behouden: Recepten, Bewerken, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en inline bevestigingskaarten blijven functioneel. De widgets gebruiken het lokale URL-schema `brouwplanner` voor **Bewerken**, **Brouwdag** en **Brouwstaat**; andere URL-schema’s worden genegeerd.
+De app heeft zes bestemmingen: Recepten, Bewerken, **Checklist**, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en inline bevestigingskaarten blijven functioneel. De widgets gebruiken het lokale URL-schema `brouwplanner` voor **Bewerken**, **Brouwdag** en **Brouwstaat**; de app herkent daarnaast `brouwplanner://checklist`. Andere URL-schema’s worden genegeerd.
 
 ## Typografie en afstanden
 

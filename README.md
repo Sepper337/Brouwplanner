@@ -13,6 +13,7 @@ Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [A
 - Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
 - Een koperen en marineblauwe interface met lichte/donkere modus, hero-metrics en vier receptfasen om lange formulieren op te delen.
 - Een procestijdlijn van maischen tot bottelen en een full-screen brouwdagmodus met corrigeerbare, lokaal bewaarde stapvoortgang per recept.
+- Een aparte tab **Checklist** en een uitklapbare checklist in **Brouwproces** met alle 61 taken uit `Algemeenbrouwschema.xlsx`, zes fasen, vijf werkkolommen en lokale voortgang per recept.
 - Native kleine en medium beginschermwidgets met lokale app-group-gegevens en deep links naar Bewerken, Brouwdag en Brouwstaat.
 - Consistente Terug/Gereed-navigatie en een Gereed-toetsenbordbalk.
 - Eigen ingrediënten met categorie-specifieke eigenschappen, lokale opslag, zoeken, filteren, bewerken en verwijderen.
@@ -44,7 +45,8 @@ Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bund
 - `Brouwplanner/Engine/FormulaParser.swift` ondersteunt de operatoren en functies die deze werkmap gebruikt: `IF`, `VLOOKUP`, `LOOKUP`, `SUM`, `ISNUMBER`, `INT`, `TANH`, `PI` en de native vervanging van `SetRGB`.
 - `Brouwplanner/Resources/workbook.json` bevat alle cellen, 563 formules, 79 named ranges, 37 toelichtingen en 27 validaties. Het oorspronkelijke Excel-bestand is tijdens gebruik niet nodig.
 - `Brouwplanner/Models/AppModel.swift` koppelt de native schermen aan de rekenkern en receptopslag.
-- `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten als JSON in de Application Support-map van de app.
+- `Brouwplanner/Models/BrewChecklistCatalog.swift` bevat de 61 taken in exacte Excel-volgorde met fase, werkkolom en broncel.
+- `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten en hun brouwdag- en checklistvoortgang als JSON in de Application Support-map van de app.
 - `Brouwplanner/Storage/CustomIngredientStore.swift` bewaart eigen ingrediënten en hun eigenschappen afzonderlijk als lokale JSON.
 - `Brouwplanner/Storage/WidgetSnapshotStore.swift` deelt een begrensde momentopname uitsluitend via de lokale app group met `BrouwplannerWidgets/`.
 - `Brouwplanner/Views/` bevat de SwiftUI-schermen, de procestijdlijn, de brouwdagmodus en de AirPrint-brouwstaat.
@@ -68,7 +70,7 @@ python3 -m py_compile Tools/*.py
 python3 Tools/verify_project.py
 ```
 
-De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag, brouwdagvoortgang, deep links, widgetmomentopnamen en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
+De XCTest-suite controleert dezelfde Excel-resultaten, alle formuleparsers, catalogusaantallen, herberekening na invoer, formule-overschrijvingen, lokale opslag, brouwdag- en checklistvoortgang, de 61 checklisttaken in Excel-volgorde, deep links, widgetmomentopnamen en de eigenschappenoverdracht van eigen mouten, suikers, hop, gisten en additieven.
 
 Een lokale Linux-omgeving heeft geen Swift-toolchain of Xcode. De GitHub Actions-workflow [.github/workflows/ios.yml](.github/workflows/ios.yml) voert daarom bij elke pull request en push naar `main` twee controles uit:
 
@@ -93,6 +95,6 @@ python3 Tools/verify_project.py
 
 ## Privacy en bronvermelding
 
-Recepten, brouwdagvoortgang, eigen ingrediënten en widgetmomentopnamen verlaten het toestel niet. De widgets gebruiken alleen de lokale app group `group.nl.sepper337.brouwplanner`. Er is geen analytics, advertising, cloudsynchronisatie of netwerkdienst voor widgets ingebouwd.
+Recepten, brouwdag- en checklistvoortgang, eigen ingrediënten en widgetmomentopnamen verlaten het toestel niet. De widgets gebruiken alleen de lokale app group `group.nl.sepper337.brouwplanner`. Er is geen analytics, advertising, cloudsynchronisatie of netwerkdienst voor widgets ingebouwd.
 
 De bronwerkmap vermeldt R. Baert, Reynaert Wijn & Biergilde en Herman H. voor het tekstbestand/tabel VHF; deze vermeldingen zijn ook in de geëxporteerde werkmapgegevens bewaard.
