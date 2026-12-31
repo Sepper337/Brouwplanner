@@ -1,5 +1,6 @@
 import SwiftUI
 
+@MainActor
 struct BrewProcessStep: Identifiable {
     let id: String
     let title: String
@@ -84,13 +85,20 @@ struct BrewProcessStep: Identifiable {
     }
 }
 
+@MainActor
 struct BrewProcessTimelineView: View {
     let model: AppModel
     let completedStepIDs: Set<String>
+    let onToggle: ((String) -> Void)?
 
-    init(model: AppModel, completedStepIDs: Set<String> = []) {
+    init(
+        model: AppModel,
+        completedStepIDs: Set<String> = [],
+        onToggle: ((String) -> Void)? = nil
+    ) {
         self.model = model
         self.completedStepIDs = completedStepIDs
+        self.onToggle = onToggle
     }
 
     var body: some View {
@@ -99,39 +107,54 @@ struct BrewProcessTimelineView: View {
             ForEach(Array(steps.enumerated()), id: \.element.id) { pair in
                 let step = pair.element
                 let completed = completedStepIDs.contains(step.id)
-                HStack(alignment: .top, spacing: 12) {
-                    ZStack {
-                        Circle()
-                            .fill(completed ? BrewTheme.green : step.color.opacity(0.14))
-                        Image(systemName: completed ? "checkmark" : step.systemImage)
-                            .font(.caption.weight(.bold))
-                            .foregroundStyle(completed ? Color.white : step.color)
+                if let onToggle {
+                    Button {
+                        onToggle(step.id)
+                    } label: {
+                        stepRow(for: step, completed: completed)
                     }
-                    .frame(width: 32, height: 32)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(step.title)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(BrewTheme.text)
-                        Text(step.detail)
-                            .font(.caption)
-                            .foregroundStyle(BrewTheme.secondaryText)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer()
-                    if completed {
-                        Text("Gedaan")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(BrewTheme.green)
-                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(completed ? "Tik om de voltooiing ongedaan te maken" : "Tik om deze stap voltooid te markeren")
+                } else {
+                    stepRow(for: step, completed: completed)
                 }
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(step.title), \(step.detail), \(completed ? "voltooid" : "niet voltooid")")
                 if pair.offset + 1 < steps.count {
                     Divider()
                         .padding(.leading, 44)
                 }
             }
         }
+    }
+
+    private func stepRow(for step: BrewProcessStep, completed: Bool) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            ZStack {
+                Circle()
+                    .fill(completed ? BrewTheme.green : step.color.opacity(0.14))
+                Image(systemName: completed ? "checkmark" : step.systemImage)
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(completed ? Color.white : step.color)
+            }
+            .frame(width: 32, height: 32)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(step.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(BrewTheme.text)
+                Text(step.detail)
+                    .font(.caption)
+                    .foregroundStyle(BrewTheme.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer()
+            if completed {
+                Text("Gedaan")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(BrewTheme.green)
+            }
+        }
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(step.title), \(step.detail), \(completed ? "voltooid" : "niet voltooid")")
     }
 }
 
@@ -159,7 +182,11 @@ struct BrewDayModeView: View {
                                 }
                             }
 
-                            BrewProcessTimelineView(model: model, completedStepIDs: completedStepIDs)
+                            BrewProcessTimelineView(
+                                model: model,
+                                completedStepIDs: completedStepIDs,
+                                onToggle: model.toggleBrewDayStep
+                            )
                                 .padding()
                                 .background(BrewTheme.surface)
                                 .clipShape(RoundedRectangle(cornerRadius: BrewTheme.cornerRadius, style: .continuous))
