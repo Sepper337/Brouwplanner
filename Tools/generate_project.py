@@ -23,6 +23,7 @@ def file_type(path):
         ".md": "net.daringfireball.markdown",
         ".xcassets": "folder.assetcatalog",
         ".entitlements": "text.plist.entitlements",
+        ".plist": "text.plist.xml",
     }[suffix]
 
 
@@ -35,6 +36,7 @@ def main():
         ROOT / "Brouwplanner/Storage/SecureJSONFile.swift",
     ]
     entitlements_file = ROOT / "Brouwplanner/Brouwplanner.entitlements"
+    widget_info_plist = ROOT / "BrouwplannerWidgets/Info.plist"
     tool_files = sorted((ROOT / "Tools").glob("*.py"))
     resource_files = [ROOT / "Brouwplanner/Resources/workbook.json", ROOT / "Brouwplanner/Assets.xcassets"]
     app_target = oid("target-app")
@@ -54,7 +56,7 @@ def main():
     widgets_group = oid("group-widgets")
     tools_group = oid("group-tools")
     subgroup_ids = {name: oid("group-" + name) for name in ["Models", "Engine", "Resources", "Views", "Storage"]}
-    file_ids = {path: oid("file-" + str(path.relative_to(ROOT))) for path in app_files + test_files + tool_files + resource_files + widget_source_files + [entitlements_file, ROOT / "README.md"]}
+    file_ids = {path: oid("file-" + str(path.relative_to(ROOT))) for path in app_files + test_files + tool_files + resource_files + widget_source_files + [entitlements_file, widget_info_plist, ROOT / "README.md"]}
     build_ids = {path: oid("build-" + str(path.relative_to(ROOT))) for path in app_files + test_files + resource_files}
     widget_build_ids = {path: oid("widget-build-" + str(path.relative_to(ROOT))) for path in widget_source_files}
     app_product_build = oid("build-app-product-in-tests")
@@ -131,6 +133,7 @@ def main():
     lines.append(f"\t\t{widgets_group} = {{isa = PBXGroup; path = BrouwplannerWidgets; sourceTree = \"<group>\"; children = (")
     for path in widget_files:
         lines.append(f"\t\t\t{file_ids[path]},")
+    lines.append(f"\t\t\t{file_ids[widget_info_plist]},")
     lines.append("\t\t); };")
     lines.append(f"\t\t{tools_group} = {{isa = PBXGroup; path = Tools; sourceTree = \"<group>\"; children = (")
     for path in tool_files:
@@ -237,7 +240,7 @@ def main():
                 "CODE_SIGN_ENTITLEMENTS": "Brouwplanner/Brouwplanner.entitlements",
                 "CURRENT_PROJECT_VERSION": "1",
                 "GENERATE_INFOPLIST_FILE": "YES",
-                "INFOPLIST_KEY_NSExtension": "{ NSExtensionPointIdentifier = \"com.apple.widgetkit-extension\"; }",
+                "INFOPLIST_FILE": "BrouwplannerWidgets/Info.plist",
                 "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks @loader_path/Frameworks",
                 "PRODUCT_BUNDLE_IDENTIFIER": "nl.sepper337.brouwplanner.widgets",
                 "PRODUCT_NAME": "$(TARGET_NAME)",

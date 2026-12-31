@@ -119,6 +119,7 @@
 		2F7757257C169316D7225468 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
 		FFF95E2FC41987C44E952EAD = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrouwplannerWidgets.swift"; sourceTree = "<group>"; };
 		1C05CDD0A826AC4B9D5AD06C = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Brouwplanner.entitlements"; sourceTree = "<group>"; };
+		B7E8531DBE5C4C116B8914D3 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		3FD22BA0EA7FF1F51D87A021 = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "README.md"; sourceTree = "<group>"; };
 		571CD3829D85311D5626CD79 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Brouwplanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BE96C569CF148F6020319A8D = {isa = PBXFileReference; explicitFileType = wrapper.cocoa-touch-unit-test; includeInIndex = 0; path = BrouwplannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -216,6 +217,7 @@
 		); };
 		E03FD3E766A40E8ED7758C74 = {isa = PBXGroup; path = BrouwplannerWidgets; sourceTree = "<group>"; children = (
 			FFF95E2FC41987C44E952EAD,
+			B7E8531DBE5C4C116B8914D3,
 		); };
 		75FBBBA9798CC24E7D28C780 = {isa = PBXGroup; path = Tools; sourceTree = "<group>"; children = (
 			0FBFE975469992B665D863B9,
@@ -426,7 +428,7 @@
 			CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements";
 			CURRENT_PROJECT_VERSION = 1;
 			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_KEY_NSExtension = "{ NSExtensionPointIdentifier = \"com.apple.widgetkit-extension\"; }";
+			INFOPLIST_FILE = "BrouwplannerWidgets/Info.plist";
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner.widgets;
 			PRODUCT_NAME = "$(TARGET_NAME)";
@@ -442,7 +444,7 @@
 			CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements";
 			CURRENT_PROJECT_VERSION = 1;
 			GENERATE_INFOPLIST_FILE = YES;
-			INFOPLIST_KEY_NSExtension = "{ NSExtensionPointIdentifier = \"com.apple.widgetkit-extension\"; }";
+			INFOPLIST_FILE = "BrouwplannerWidgets/Info.plist";
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
 			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner.widgets;
 			PRODUCT_NAME = "$(TARGET_NAME)";

@@ -41,12 +41,14 @@ def main():
         ROOT / "Brouwplanner/Storage/SecureJSONFile.swift",
     ]
     entitlements_file = ROOT / "Brouwplanner/Brouwplanner.entitlements"
+    widget_info_plist = ROOT / "BrouwplannerWidgets/Info.plist"
     expected_files = app_files + test_files + widget_files
     expected_files += list((ROOT / "Tools").glob("*.py"))
     expected_files += [
         ROOT / "Brouwplanner/Resources/workbook.json",
         ROOT / "Brouwplanner/Assets.xcassets",
         entitlements_file,
+        widget_info_plist,
         ROOT / "README.md",
     ]
     for path in expected_files:
@@ -61,7 +63,7 @@ def main():
         "nl.sepper337.brouwplanner.widgets",
         "nl.sepper337.brouwplannerTests",
         "BrouwplannerWidgets.appex",
-        "com.apple.widgetkit-extension",
+        'INFOPLIST_FILE = "BrouwplannerWidgets/Info.plist"',
         "IPHONEOS_DEPLOYMENT_TARGET = 17.0",
         "GENERATE_INFOPLIST_FILE = YES",
         "CURRENT_PROJECT_VERSION = 1",
@@ -72,6 +74,8 @@ def main():
     ]:
         if required not in text:
             errors.append(f"Ontbrekende projectinstelling: {required}")
+    if "INFOPLIST_KEY_NSExtension" in text:
+        errors.append("Gebruik het expliciete widget-Info.plist in plaats van INFOPLIST_KEY_NSExtension")
     entitlements_setting = 'CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements"'
     if text.count(entitlements_setting) != 4:
         errors.append("App en widget moeten elk in Debug en Release dezelfde entitlements gebruiken")
@@ -82,6 +86,14 @@ def main():
             errors.append(f"Entitlements moeten uitsluitend app group {APP_GROUP} bevatten")
     except Exception as error:
         errors.append(f"Ongeldig entitlements-bestand: {error}")
+
+    try:
+        widget_info = plistlib.loads(widget_info_plist.read_bytes())
+        extension = widget_info.get("NSExtension")
+        if not isinstance(extension, dict) or extension.get("NSExtensionPointIdentifier") != "com.apple.widgetkit-extension":
+            errors.append("Widget-Info.plist mist het NSExtension-dictionary voor com.apple.widgetkit-extension")
+    except Exception as error:
+        errors.append(f"Ongeldig widget-Info.plist: {error}")
 
     widget_phase_id = oid("phase-widget-sources")
     widget_phase = re.search(
