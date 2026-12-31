@@ -48,8 +48,8 @@ jobs:
           xcodebuild -version
           python3 Tools/generate_project.py
           python3 Tools/verify_project.py
-      - name: Kies een beschikbare iOS-simulator
-        id: simulator
+      - name: Kies beschikbare iPhone- en iPad-simulators
+        id: simulators
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json
@@ -74,17 +74,36 @@ jobs:
               raise SystemExit("Geen beschikbare iOS-runtime gevonden")
           runtime = max(available, key=version_key)
           devices = json.loads(simctl("list", "devicetypes", "--json"))["devicetypes"]
-          device = next((item for item in devices if item["name"] == "iPhone 16"), None)
-          if device is None:
-              device = next(item for item in devices if item["name"].startswith("iPhone"))
-          udid = simctl("create", "Brouwplanner CI", device["identifier"], runtime["identifier"]).strip()
-          print(f"destination=platform=iOS Simulator,id={udid}")
+
+          def device(named, prefix):
+              selected = next((item for item in devices if item["name"] == named), None)
+              if selected is None:
+                  selected = next((item for item in devices if item["name"].startswith(prefix)), None)
+              if selected is None:
+                  raise SystemExit(f"Geen beschikbaar apparaat voor {prefix}")
+              return selected
+
+          for output, name, prefix in [
+              ("iphone_destination", "iPhone 16", "iPhone"),
+              ("ipad_destination", "iPad Pro 11-inch (M4)", "iPad"),
+          ]:
+              selected = device(name, prefix)
+              udid = simctl("create", f"Brouwplanner CI {prefix}", selected["identifier"], runtime["identifier"]).strip()
+              print(f"{output}=platform=iOS Simulator,id={udid}")
           PY
-      - name: Bouw en test op iOS
+      - name: Bouw en test op iPhone
         run: |
           set -euo pipefail
           xcodebuild \
             -project Brouwplanner.xcodeproj \
             -scheme Brouwplanner \
-            -destination '${{ steps.simulator.outputs.destination }}' \
+            -destination '${{ steps.simulators.outputs.iphone_destination }}' \
+            build test
+      - name: Bouw en test op iPad
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project Brouwplanner.xcodeproj \
+            -scheme Brouwplanner \
+            -destination '${{ steps.simulators.outputs.ipad_destination }}' \
             build test

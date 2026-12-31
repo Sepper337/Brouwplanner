@@ -6,6 +6,7 @@ struct CatalogView: View {
     @State private var searchText = ""
     @State private var selectedGroup = "all"
     @State private var showingCustomEditor = false
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         NavigationStack {
@@ -47,18 +48,25 @@ struct CatalogView: View {
 
                 ForEach(filteredGroups) { group in
                     Section {
-                        ForEach(group.entries) { entry in
-                            NavigationLink {
-                                CatalogDetailView(entry: entry, model: model, groupTitle: group.title)
-                            } label: {
-                                BrewCatalogRow(
-                                    entry: entry,
-                                    groupTitle: group.title,
-                                    isCustom: model.customIngredients.contains { $0.catalogID == entry.id }
-                                )
+                        if horizontalSizeClass == .regular {
+                            BrewAdaptiveGrid(
+                                minimumColumnWidth: 280,
+                                maximumColumnCount: 3,
+                                compactColumnCount: 1,
+                                spacing: 12
+                            ) {
+                                ForEach(group.entries) { entry in
+                                    catalogLink(for: entry, group: group)
+                                }
                             }
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                        } else {
+                            ForEach(group.entries) { entry in
+                                catalogLink(for: entry, group: group)
+                                    .listRowBackground(Color.clear)
+                                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+                            }
                         }
                     } header: {
                         BrewSectionHeader(
@@ -76,7 +84,7 @@ struct CatalogView: View {
                             VStack(alignment: .leading, spacing: 12) {
                                 BrewSectionHeader(
                                     "Maak de catalogus persoonlijk",
-                                    subtitle: "Bewaar eigen eigenschappen lokaal op deze iPhone",
+                                    subtitle: "Bewaar eigen eigenschappen lokaal op dit apparaat",
                                     systemImage: "person.fill",
                                     color: BrewTheme.purple
                                 )
@@ -96,6 +104,7 @@ struct CatalogView: View {
             .listStyle(.plain)
             .listRowSeparator(.hidden)
             .brewScrollBackground()
+            .brewContentFrame()
             .navigationTitle("Catalogus")
             .searchable(text: $searchText, prompt: "Zoek naam of eigenschap")
             .scrollDismissesKeyboard(.interactively)
@@ -133,6 +142,19 @@ struct CatalogView: View {
             .sheet(isPresented: $showingCustomEditor) {
                 CustomIngredientEditorView(ingredient: nil, model: model)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func catalogLink(for entry: CatalogEntry, group: CatalogGroup) -> some View {
+        NavigationLink {
+            CatalogDetailView(entry: entry, model: model, groupTitle: group.title)
+        } label: {
+            BrewCatalogRow(
+                entry: entry,
+                groupTitle: group.title,
+                isCustom: model.customIngredients.contains { $0.catalogID == entry.id }
+            )
         }
     }
 
@@ -313,6 +335,7 @@ struct CatalogDetailView: View {
         .listStyle(.plain)
         .listRowSeparator(.hidden)
         .brewScrollBackground()
+        .brewContentFrame(maxWidth: BrewLayout.formContentWidth)
         .navigationTitle(entry.title)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)

@@ -28,6 +28,7 @@
 		AB3468B2186C715D4967F5A8 = {isa = PBXBuildFile; fileRef = B09BF78A379F644EF4EE7FBC; };
 		5B68CFC642C7A47E60BE4F67 = {isa = PBXBuildFile; fileRef = CCABED73E0684DBF0B973E86; };
 		968C338807A3F94678CDC2D3 = {isa = PBXBuildFile; fileRef = 6FFDC6F9002A0767D88A325C; };
+		EA6308A516405C292A8A7C71 = {isa = PBXBuildFile; fileRef = C598E88D72F515A6BF8CEF1E; };
 		0EFB3D092EDC4BA424EF2568 = {isa = PBXBuildFile; fileRef = 126962CF43A762DED4BFC14F; };
 		01395B2FFA387DB465C81CA6 = {isa = PBXBuildFile; fileRef = 27B7098C5CBB49CEEABEE21E; };
 		8D76F26C463827252BBEB729 = {isa = PBXBuildFile; fileRef = 903967CFF7CDA84FCF611943; };
@@ -92,6 +93,7 @@
 		B09BF78A379F644EF4EE7FBC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStore.swift"; sourceTree = "<group>"; };
 		CCABED73E0684DBF0B973E86 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SecureJSONFile.swift"; sourceTree = "<group>"; };
 		6FFDC6F9002A0767D88A325C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WidgetSnapshotStore.swift"; sourceTree = "<group>"; };
+		C598E88D72F515A6BF8CEF1E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewAdaptiveLayout.swift"; sourceTree = "<group>"; };
 		126962CF43A762DED4BFC14F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistView.swift"; sourceTree = "<group>"; };
 		27B7098C5CBB49CEEABEE21E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewComponents.swift"; sourceTree = "<group>"; };
 		903967CFF7CDA84FCF611943 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewPredictiveVisualsView.swift"; sourceTree = "<group>"; };
@@ -196,6 +198,7 @@
 			B9ED8E48DCE21EB4C43B517A,
 		); };
 		9D627FDA59C3F7CC6A0AC4FA = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (
+			C598E88D72F515A6BF8CEF1E,
 			126962CF43A762DED4BFC14F,
 			27B7098C5CBB49CEEABEE21E,
 			903967CFF7CDA84FCF611943,
@@ -315,6 +318,7 @@
 			AB3468B2186C715D4967F5A8,
 			5B68CFC642C7A47E60BE4F67,
 			968C338807A3F94678CDC2D3,
+			EA6308A516405C292A8A7C71,
 			0EFB3D092EDC4BA424EF2568,
 			01395B2FFA387DB465C81CA6,
 			8D76F26C463827252BBEB729,
@@ -390,6 +394,8 @@
 			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UIRequiresFullScreen = NO;
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 			MARKETING_VERSION = 1.0;
 			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner;
@@ -413,6 +419,8 @@
 			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UIRequiresFullScreen = NO;
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 			MARKETING_VERSION = 1.0;
 			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner;

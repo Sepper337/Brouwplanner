@@ -121,6 +121,7 @@ private extension BrewProfileFamily {
 private struct BrewFlavorWheelView: View {
     let profile: BrewPredictiveProfile
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     private let families = [BrewProfileFamily.malt, .hop, .yeast]
 
@@ -129,7 +130,8 @@ private struct BrewFlavorWheelView: View {
             Canvas { context, size in
                 drawWheel(context: context, size: size)
             }
-            .frame(maxWidth: .infinity, minHeight: 350)
+            .frame(maxWidth: BrewLayout.visualWidth(for: horizontalSizeClass), minHeight: horizontalSizeClass == .regular ? 480 : 350)
+            .frame(maxWidth: .infinity, alignment: .center)
             .accessibilityHidden(true)
 
             HStack(spacing: 12) {
@@ -351,13 +353,15 @@ private struct BrewRadarProfileView: View {
     let axes: [BrewProfileAxis]
     let hasCompleteProfile: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Canvas { context, size in
                 drawRadar(context: context, size: size)
             }
-            .frame(maxWidth: .infinity, minHeight: 300)
+            .frame(maxWidth: BrewLayout.visualWidth(for: horizontalSizeClass), minHeight: horizontalSizeClass == .regular ? 420 : 300)
+            .frame(maxWidth: .infinity, alignment: .center)
             .accessibilityHidden(true)
 
             Text("0 staat in het midden; de buitenring is 100% van elke as. Gebruik de waarden hieronder voor een precieze vergelijking.")
@@ -483,6 +487,7 @@ private struct BrewRadarProfileView: View {
 private struct BrewIngredientRelationshipsView: View {
     let links: [BrewProfileLink]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     private struct FlowNode: Identifiable {
         let id: String
@@ -556,7 +561,8 @@ private struct BrewIngredientRelationshipsView: View {
                 Canvas { context, size in
                     drawRelationships(context: context, size: size)
                 }
-                .frame(maxWidth: .infinity, minHeight: diagramHeight)
+                .frame(maxWidth: BrewLayout.visualWidth(for: horizontalSizeClass), minHeight: diagramHeight)
+                .frame(maxWidth: .infinity, alignment: .center)
                 .accessibilityHidden(true)
 
                 if links.count > visibleLinks.count {

@@ -1,18 +1,19 @@
 # Brouwplanner
 
-Een native iPhone-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F vervangt. De app werkt volledig lokaal, zonder account, netwerkdienst of externe Swift-packages.
+Een native iPhone- en iPad-app in SwiftUI die de aangeleverde Excel-brouwplanner V7F vervangt. De app werkt volledig lokaal, zonder account, netwerkdienst of externe Swift-packages.
 
 [![iOS CI](https://github.com/Sepper337/Brouwplanner/actions/workflows/ios.yml/badge.svg)](https://github.com/Sepper337/Brouwplanner/actions/workflows/ios.yml)
 
-Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle tabbladen, installatie op je iPhone en probleemoplossing.
+Lees de [gebruikershandleiding](GEBRUIKERSHANDLEIDING.md) of [download de PDF-versie](GEBRUIKERSHANDLEIDING.pdf) voor de snelle start, alle bestemmingen, installatie op je iPhone of iPad en probleemoplossing.
 
-Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [App Store-designonderzoek](Design/APP-STORE-ONDERZOEK.md), het [onderzoek voor de voorspellende visuals](Design/VISUAL-ONDERZOEK.md) en het eerdere [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md). Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
+Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [adaptieve iPhone- en iPad-ontwerp](Design/IPAD-ONTWERP.md), het [App Store-designonderzoek](Design/APP-STORE-ONDERZOEK.md), het [onderzoek voor de voorspellende visuals](Design/VISUAL-ONDERZOEK.md) en het eerdere [UX-onderzoek naar vergelijkbare brouwapps](Design/UX-ONDERZOEK.md). Lees ook de [securityreview en genomen mitigaties](SECURITY.md).
 
 ## Functionaliteit
 
 - Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
 - Een koperen en marineblauwe interface met lichte/donkere modus, hero-metrics en vier receptfasen om lange formulieren op te delen.
-- Een procestijdlijn van maischen tot bottelen en een full-screen brouwdagmodus met corrigeerbare, lokaal bewaarde stapvoortgang per recept.
+- Adaptieve navigatie volgens size classes: zes tabs op compact width en een native zijbalk op regular width. Brede schermen gebruiken responsieve grids, grotere visuals en multitasking zonder functionaliteit te verlieren.
+- Een procestijdlijn van maischen tot bottelen en een adaptieve brouwdagmodus met corrigeerbare, lokaal bewaarde stapvoortgang per recept.
 - Een aparte tab **Checklist** en een uitklapbare checklist in **Brouwproces** met 61 brouwtaken in zes fasen, vijf werkkolommen en lokale voortgang per recept.
 - Native kleine en medium beginschermwidgets met lokale app-group-gegevens en deep links naar Bewerken, Brouwdag en Brouwstaat.
 - Consistente Terug/Gereed-navigatie en een Gereed-toetsenbordbalk.
@@ -29,10 +30,10 @@ Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [A
 
 ## Openen en bouwen
 
-Vereisten: een Mac met Xcode 16 of nieuwer. De deployment target is iOS 17.0.
+Vereisten: een Mac met Xcode 16 of nieuwer. De deployment target is iOS/iPadOS 17.0.
 
 1. Open `Brouwplanner.xcodeproj` in Xcode.
-2. Kies het scheme **Brouwplanner** en een iPhone-simulator.
+2. Kies het scheme **Brouwplanner** en een iPhone- of iPad-simulator.
 3. Kies bij **Signing & Capabilities** je eigen Apple-team voor een fysiek toestel, zowel voor **Brouwplanner** als voor **BrouwplannerWidgets**.
 4. Controleer bij beide targets of de app group `group.nl.sepper337.brouwplanner` is ingeschakeld voor de lokale widgetmomentopname.
 5. Druk op **Run** of **Cmd+R**.
@@ -48,6 +49,7 @@ Voor publicatie in de App Store zijn een Apple Developer-account, een uniek bund
 - `Brouwplanner/Models/AppModel.swift` koppelt de native schermen aan de rekenkern en receptopslag.
 - `Brouwplanner/Models/BrewPredictiveProfile.swift` leidt mout-, hop-, gist- en waterindicaties af uit het huidige recept en begrenst alle radar- en flowwaarden.
 - `Brouwplanner/Views/BrewPredictiveVisualsView.swift` tekent het smaakwiel, de radar en de ingrediëntrelaties native in SwiftUI met tekstuele alternatieven.
+- `Brouwplanner/Views/BrewAdaptiveLayout.swift` en `ContentView.swift` kiezen navigatie, padding, contentbreedtes en kolommen op basis van size classes, beschikbare breedte en Dynamic Type.
 - `Brouwplanner/Models/BrewChecklistCatalog.swift` bevat de 61 vaste taken met fase, werkkolom en een interne unieke taak-ID.
 - `Brouwplanner/Storage/RecipeStore.swift` bewaart recepten en hun brouwdag- en checklistvoortgang als JSON in de Application Support-map van de app.
 - `Brouwplanner/Storage/CustomIngredientStore.swift` bewaart eigen ingrediënten en hun eigenschappen afzonderlijk als lokale JSON.
@@ -78,7 +80,7 @@ De XCTest-suite controleert dezelfde rekenresultaten, alle formuleparsers, catal
 Een lokale Linux-omgeving heeft geen Swift-toolchain of Xcode. De GitHub Actions-workflow [.github/workflows/ios.yml](.github/workflows/ios.yml) voert daarom bij elke pull request en push naar `main` twee controles uit:
 
 - **Ubuntu:** Python-compilatie, projectgeneratie, design- en PDF-generatie, projectvalidatie, werkmapvalidatie en diffcontroles.
-- **macOS:** Xcode-projectvalidatie gevolgd door een volledige `build test` op een dynamisch gekozen iPhone-simulator met de nieuwste beschikbare iOS-runtime.
+- **macOS:** Xcode-projectvalidatie gevolgd door een volledige `build test` op dynamisch gekozen iPhone- en iPad-simulators met de nieuwste beschikbare iOS-runtime.
 
 De actuele status verschijnt bij **Checks** in de pull request en op de [Actions-pagina](https://github.com/Sepper337/Brouwplanner/actions).
 

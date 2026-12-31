@@ -5,8 +5,7 @@ struct RecipeEditorView: View {
     @ObservedObject var model: AppModel
     @State private var selectedPhaseID = RecipeEditorPhase.overview.id
     @State private var isBrewChecklistExpanded = false
-
-    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     private var selectedPhase: RecipeEditorPhase {
         RecipeEditorPhase.allCases.first { $0.id == selectedPhaseID } ?? .overview
@@ -53,7 +52,12 @@ struct RecipeEditorView: View {
 
                         if selectedPhase.showsOverviewSummary {
                             Section {
-                                LazyVGrid(columns: columns, spacing: 12) {
+                                BrewAdaptiveGrid(
+                                    minimumColumnWidth: 220,
+                                    maximumColumnCount: 4,
+                                    compactColumnCount: 2,
+                                    spacing: 12
+                                ) {
                                     BrewMetricCard(
                                         title: "Stamwort",
                                         value: metric(CellKey.planner("E25"), unit: "°P"),
@@ -109,7 +113,7 @@ struct RecipeEditorView: View {
                         phaseSections
 
                         Section {
-                            HStack(spacing: 12) {
+                            BrewAccessibilityStack(spacing: 12) {
                                 if let previous = selectedPhase.previous {
                                     Button {
                                         selectedPhaseID = previous.id
@@ -137,6 +141,7 @@ struct RecipeEditorView: View {
                         }
                     }
                     .brewScrollBackground()
+                    .brewContentFrame(maxWidth: BrewLayout.formContentWidth)
                     .scrollDismissesKeyboard(.interactively)
                     .keyboardDoneToolbar()
                     .id(selectedPhaseID)
@@ -152,16 +157,19 @@ struct RecipeEditorView: View {
                         .padding()
                     }
                     .brewScrollBackground()
+                    .brewContentFrame(maxWidth: BrewLayout.readingContentWidth)
                 }
             }
             .navigationTitle(model.selectedRecipe?.name ?? "Recept")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        model.selectedTab = .recipes
-                    } label: {
-                        Label("Recepten", systemImage: "chevron.left")
+                if horizontalSizeClass != .regular {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button {
+                            model.selectedTab = .recipes
+                        } label: {
+                            Label("Recepten", systemImage: "chevron.left")
+                        }
                     }
                 }
                 ToolbarItem(placement: .topBarTrailing) {

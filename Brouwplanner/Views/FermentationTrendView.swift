@@ -3,6 +3,7 @@ import Charts
 
 struct FermentationTrendView: View {
     let measurements: [FermentationMeasurement]
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var metricID = TrendMetric.sg.rawValue
     @State private var periodID = TrendPeriod.all.rawValue
@@ -82,7 +83,7 @@ struct FermentationTrendView: View {
                         .foregroundStyle(BrewTheme.accent)
                     }
                 }
-                .frame(height: 180)
+                .frame(height: horizontalSizeClass == .regular ? 260 : 180)
                 .chartYScale(domain: yDomain)
                 .accessibilityLabel(accessibilitySummary)
                 Text(interpretation)

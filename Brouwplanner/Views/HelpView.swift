@@ -67,7 +67,10 @@ struct HelpView: View {
                                 Spacer()
                                 BrewIconBadge("questionmark.circle.fill", color: .white, size: 52)
                             }
-                            BrewInfoBadge("Lokaal en transparant", color: BrewTheme.heroSecondary)
+                            BrewAccessibilityStack(spacing: 8) {
+                                BrewInfoBadge("Lokaal en transparant", color: BrewTheme.heroSecondary)
+                                BrewInfoBadge("iPhone en iPad", color: BrewTheme.heroSecondary)
+                            }
                         }
                     }
                     .listRowBackground(Color.clear)
@@ -85,6 +88,7 @@ struct HelpView: View {
             .listStyle(.plain)
             .listRowSeparator(.hidden)
             .brewScrollBackground()
+            .brewContentFrame()
             .navigationTitle("Hulp en gegevens")
             .scrollDismissesKeyboard(.interactively)
             .keyboardDoneToolbar()
@@ -133,7 +137,7 @@ struct HelpView: View {
                             Text("Jouw gegevens blijven lokaal")
                                 .font(.headline)
                                 .foregroundStyle(BrewTheme.green)
-                            Text("Recepten, metingen, brouwdag- en checklistvoortgang en eigen ingrediënten worden automatisch en alleen op deze iPhone bewaard. Widgets gebruiken een kleine lokale momentopname via de app group. Print of deel de brouwstaat alleen wanneer je dat zelf kiest.")
+                            Text("Recepten, metingen, brouwdag- en checklistvoortgang en eigen ingrediënten worden automatisch en alleen op dit apparaat bewaard. Widgets gebruiken een kleine lokale momentopname via de app group. Print of deel de brouwstaat alleen wanneer je dat zelf kiest.")
                                 .font(.caption)
                                 .foregroundStyle(BrewTheme.text)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -223,10 +227,11 @@ struct HelpView: View {
 
     private static let steps = [
         (title: "Maak een brouwsel", message: "Start in Recepten met een nieuwe, lege planner."),
+        (title: "Gebruik je iPhone of iPad", message: "Op een compact scherm gebruik je de zes tabs. Op een breed scherm verschijnen dezelfde bestemmingen in de zijbalk. Rotatie, Split View en Slide Over worden ondersteund; grote lettergroottes verminderen het aantal kolommen."),
         (title: "Doorloop de receptfasen", message: "Vul overzicht, ingrediënten, brouwproces en afwerking in je eigen tempo in."),
         (title: "Verken het verwachte smaakprofiel", message: "Open in Bewerken → Overzicht de sectie Voorspeld smaakprofiel. Wissel tussen Smaakwiel, Profiel en Relaties. De visuals gebruiken je recept en zijn indicaties, geen metingen of smaakgaranties. Ontbrekende waarden blijven een streepje."),
         (title: "Volg je brouwdag", message: "Bekijk de tijdlijn met zes stappen in Brouwproces of tik rechtsboven in Bewerken op Brouwdag. Tik een stap opnieuw aan om de markering ongedaan te maken."),
-        (title: "Vink de brouwchecklist af", message: "Open de tab Checklist of klap de checklist open in Brouwproces. Alle 61 taken tonen hun werkkolom en bewaren voortgang lokaal per recept."),
+        (title: "Vink de brouwchecklist af", message: "Open Checklist via de tab of zijbalk, of klap de checklist open in Brouwproces. Alle 61 taken tonen hun werkkolom en bewaren voortgang lokaal per recept."),
         (title: "Zet een widget op je beginscherm", message: "Kies een recept en voeg via de widgetgalerij het kleine of medium Brouwplanner-widget toe voor Bewerken, Brouwdag en Brouwstaat."),
         (title: "Print of deel", message: "Open Brouwstaat voor de kerngegevens, AirPrint en de volledige details."),
         (title: "Herken formules", message: "Grijze waarden zijn formules. Gebruik ‘Herstel formule of standaard’ om een toegestane overschrijving ongedaan te maken."),
@@ -244,6 +249,7 @@ struct HelpView: View {
 
 @MainActor
 struct UnitConvertersView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var fahrenheit = "32"
     @State private var gallons = "1"
     @State private var pounds = "1"
@@ -251,29 +257,47 @@ struct UnitConvertersView: View {
 
     var body: some View {
         Section {
-            converterRow("Temperatuur (°F)", text: $fahrenheit, result: converted(fahrenheit) { ($0 - 32) * 5 / 9 }, unit: "°C")
-            converterRow("Volume (gallon)", text: $gallons, result: converted(gallons) { $0 / 0.26417 }, unit: "L")
-            converterRow("Gewicht (lbs)", text: $pounds, result: converted(pounds) { $0 * 0.45359237 }, unit: "kg")
-            converterRow("Gewicht (oz)", text: $ounces, result: converted(ounces) { $0 * 28.349523125 }, unit: "g")
+            if horizontalSizeClass == .regular {
+                BrewAdaptiveGrid(
+                    minimumColumnWidth: 320,
+                    maximumColumnCount: 2,
+                    compactColumnCount: 1,
+                    spacing: 12
+                ) {
+                    converterRows
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+            } else {
+                converterRows
+            }
         } header: {
             BrewSectionHeader("Eenheden omrekenen", systemImage: "arrow.left.and.right", color: BrewTheme.blue)
         }
     }
 
+    @ViewBuilder
+    private var converterRows: some View {
+        converterRow("Temperatuur (°F)", text: $fahrenheit, result: converted(fahrenheit) { ($0 - 32) * 5 / 9 }, unit: "°C")
+        converterRow("Volume (gallon)", text: $gallons, result: converted(gallons) { $0 / 0.26417 }, unit: "L")
+        converterRow("Gewicht (lbs)", text: $pounds, result: converted(pounds) { $0 * 0.45359237 }, unit: "kg")
+        converterRow("Gewicht (oz)", text: $ounces, result: converted(ounces) { $0 * 28.349523125 }, unit: "g")
+    }
+
     private func converterRow(_ title: String, text: Binding<String>, result: String, unit: String) -> some View {
-        HStack {
+        BrewAccessibilityStack(spacing: 12) {
             Text(title)
                 .foregroundStyle(BrewTheme.text)
-            Spacer()
             TextField(title, text: text)
                 .keyboardType(.decimalPad)
                 .multilineTextAlignment(.trailing)
                 .textInputAutocapitalization(.never)
-                .frame(width: 80)
+                .frame(minWidth: 80, maxWidth: 160)
+                .frame(minHeight: 44)
                 .tint(BrewTheme.accent)
             Text("= \(result) \(unit)")
                 .foregroundStyle(BrewTheme.secondaryText)
-                .frame(minWidth: 90, alignment: .trailing)
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
     }
 

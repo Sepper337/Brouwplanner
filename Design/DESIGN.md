@@ -1,6 +1,6 @@
 # Brouwplanner — nieuw designsysteem
 
-Dit is de visuele en functionele ontwerprichting voor de vernieuwde Brouwplanner-app. De afbeeldingen zijn **mock-ups, geen screenshots van een gecompileerde app**. De brouwgegevens zijn fictief. De officiële App Store-analyse staat in [APP-STORE-ONDERZOEK.md](APP-STORE-ONDERZOEK.md) en de bronnen voor de voorspellende grafieken in [VISUAL-ONDERZOEK.md](VISUAL-ONDERZOEK.md); er zijn geen concurrerende assets overgenomen.
+Dit is de visuele en functionele ontwerprichting voor de vernieuwde Brouwplanner-app. De afbeeldingen zijn **mock-ups, geen screenshots van een gecompileerde app**. De brouwgegevens zijn fictief. De officiële App Store-analyse staat in [APP-STORE-ONDERZOEK.md](APP-STORE-ONDERZOEK.md), de adaptieve iPhone- en iPad-richtlijnen in [IPAD-ONTWERP.md](IPAD-ONTWERP.md) en de bronnen voor de voorspellende grafieken in [VISUAL-ONDERZOEK.md](VISUAL-ONDERZOEK.md); er zijn geen concurrerende assets overgenomen.
 
 ## Overzicht
 
@@ -68,7 +68,7 @@ Zes opeenvolgende stappen van **Maischen** tot **Bottelen**, met waarden uit het
 
 ### BrewDayModeView
 
-Volledig scherm voor de brouwdag met voortgangsbalk, de volgende openstaande stap en directe acties naar **Checklist** en **Brouwstaat**. Voltooide stappen worden per recept lokaal bewaard en blijven na herstarten behouden.
+De brouwdagmodus toont een voortgangsbalk, de volgende openstaande stap en directe acties naar **Checklist** en **Brouwstaat**. Op compact width gebruikt hij een full-screen cover; op regular width een native sheet met tijdlijn en acties naast elkaar wanneer de breedte dat toelaat. Voltooide stappen worden per recept lokaal bewaard en blijven na herstarten behouden.
 
 ### BrewChecklistView
 
@@ -112,7 +112,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Overzicht: algemene gegevens, metrische voorspelling en de drie interactieve smaakvisuals met tekstuele alternatieven.
 - Ingrediënten: mouten, suikers, hop en additieven.
 - Brouwproces: zesstapige procestijdlijn, uitklapbare checklist met 61 taken, maischschema en water/volumes.
-- Rechtsboven **Brouwdag** voor de full-screen brouwdagmodus met lokaal bewaarde voortgang.
+- Rechtsboven **Brouwdag** voor de adaptieve brouwdagmodus met lokaal bewaarde voortgang.
 - Afwerking: vergistingstrend en lokaal meetlog, bottelen en notities.
 
 ### 3. Checklist
@@ -121,7 +121,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Zes fasekaarten: **Voorbereiden**, **Maischen**, **Filteren**, **Koken & koelen**, **Gisten** en **Kuizen**.
 - Taken tonen de werkkolom zonder interne administratie of bronverwijzingen.
 - Afvinken en ongedaan maken werkt overal hetzelfde en wordt lokaal per recept bewaard.
-- Rechtsboven **Brouwdag** opent de full-screen brouwdagmodus.
+- Rechtsboven **Brouwdag** opent de adaptieve brouwdagmodus.
 
 ### 4. Brouwstaat
 
@@ -151,7 +151,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 
 ## Navigatie en interactie
 
-De app heeft zes bestemmingen: Recepten, Bewerken, **Checklist**, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en inline bevestigingskaarten blijven functioneel. De widgets gebruiken het lokale URL-schema `brouwplanner` voor **Bewerken**, **Brouwdag** en **Brouwstaat**; de app herkent daarnaast `brouwplanner://checklist`. Andere URL-schema’s worden genegeerd.
+De app heeft zes bestemmingen: Recepten, Bewerken, **Checklist**, Brouwstaat, Catalogus en Hulp. Op compact width blijven de bestaande tabs met een koperen tint en gevuld icoon behouden. Op regular width toont een native `NavigationSplitView` dezelfde bestemmingen in een persistente zijbalk. De layout volgt size classes en beschikbare breedte, niet het apparaattype of een vaste oriëntatie; Split View, Slide Over en rotatie worden daarom opgevangen. Bestaande keyboard-toolbar, Gereed-acties, sheets en inline bevestigingskaarten blijven functioneel. De widgets gebruiken het lokale URL-schema `brouwplanner` voor **Bewerken**, **Brouwdag** en **Brouwstaat**; de app herkent daarnaast `brouwplanner://checklist`. Andere URL-schema’s worden genegeerd. Zie [IPAD-ONTWERP.md](IPAD-ONTWERP.md) voor de layoutmatrix en validatiechecklist.
 
 ## Typografie en afstanden
 
@@ -160,12 +160,13 @@ De app heeft zes bestemmingen: Recepten, Bewerken, **Checklist**, Brouwstaat, Ca
 - Metrics: grote waarden met `.monospacedDigit()` en een korte interpretatie.
 - Semantische kleuren: groen voor geldig, amber voor aandacht, rood voor fouten en blauw voor informatie.
 - Kaartradius: 20 points; chips: capsule.
-- Standaardmarge: 16–20 points; kaarttussenruimte: 12–16 points.
+- Standaardmarge: 16 points op compact width en 24 points op regular width; kaarttussenruimte: 12–16 points.
+- Content is gecentreerd en begrensd tot 1120 points; formulieren tot 960 points en leesbare tekst tot 760 points. Grids voegen alleen kolommen toe wanneer de gemeten breedte dat toelaat.
 - Acties: minimaal 44×44 points, primaire knoppen minimaal 48 points hoog.
 
 ## Toegankelijkheid
 
-- Dynamic Type en grote Nederlandse labels testen.
+- Dynamic Type en grote Nederlandse labels testen; grote lettergroottes verminderen kolommen en stapelen horizontale acties en converterrijen.
 - Bij Reduce Motion stoppen knopanimaties; grafieken hebben ook een tekstuele samenvatting.
 - Icon-only knoppen krijgen een VoiceOver-label.
 - Kleur wordt altijd gecombineerd met tekst, icoonvorm of statuslabel.

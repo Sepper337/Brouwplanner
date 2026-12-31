@@ -42,7 +42,11 @@ struct BrewChecklistContent: View {
     let onToggle: (String) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        BrewAdaptiveGrid(
+            minimumColumnWidth: 360,
+            maximumColumnCount: 2,
+            compactColumnCount: 1
+        ) {
             ForEach(BrewChecklistPhase.allCases) { phase in
                 BrewChecklistPhaseSection(
                     phase: phase,
@@ -138,6 +142,8 @@ private struct BrewChecklistRow: View {
                 }
             }
             .contentShape(Rectangle())
+            .frame(minHeight: 44, alignment: .leading)
+            .padding(.vertical, 4)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -180,9 +186,10 @@ struct BrewChecklistView: View {
                                 onToggle: model.toggleBrewChecklistItem
                             )
                         }
-                        .padding()
+                        .brewPagePadding()
                     }
                     .brewScrollBackground()
+                    .brewContentFrame()
                 } else {
                     BrewEmptyState(
                         systemImage: "checklist",
@@ -192,6 +199,7 @@ struct BrewChecklistView: View {
                         action: { model.selectedTab = .recipes }
                     )
                     .padding()
+                    .brewContentFrame(maxWidth: BrewLayout.readingContentWidth)
                 }
             }
             .navigationTitle("Brouwchecklist")

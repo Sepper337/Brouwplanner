@@ -268,12 +268,13 @@ struct BottlingSection: View {
 @MainActor
 struct NotesSection: View {
     let model: AppModel
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     var body: some View {
         Section("Notities") {
             TextEditor(text: model.textBinding(forKey: CellKey.planner("A59")))
                 .scrollDismissesKeyboard(.interactively)
-                .frame(minHeight: 140)
+                .frame(minHeight: horizontalSizeClass == .regular ? 220 : 140)
                 .overlay(RoundedRectangle(cornerRadius: 8).stroke(.quaternary))
             DisclosureGroup("Extra notitieregels") {
                 ForEach(60...67, id: \.self) { row in

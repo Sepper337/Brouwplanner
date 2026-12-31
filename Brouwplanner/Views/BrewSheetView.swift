@@ -4,8 +4,7 @@ import UIKit
 @MainActor
 struct BrewSheetView: View {
     @ObservedObject var model: AppModel
-
-    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
+    @State private var printButtonFrame: CGRect = .zero
 
     var body: some View {
         NavigationStack {
@@ -36,26 +35,47 @@ struct BrewSheetView: View {
                         }
 
                         Section {
-                            Button {
-                                printSheet()
-                            } label: {
-                                Label("Print via AirPrint", systemImage: "printer")
+                            BrewAdaptiveGrid(
+                                minimumColumnWidth: 280,
+                                maximumColumnCount: 2,
+                                compactColumnCount: 1,
+                                spacing: 12
+                            ) {
+                                Button {
+                                    printSheet()
+                                } label: {
+                                    Label("Print via AirPrint", systemImage: "printer")
+                                }
+                                .buttonStyle(BrewButtonStyle(kind: .primary))
+                                .background {
+                                    GeometryReader { proxy in
+                                        Color.clear.preference(
+                                            key: BrewFramePreferenceKey.self,
+                                            value: proxy.frame(in: .global)
+                                        )
+                                    }
+                                }
+                                ShareLink(item: BrewSheetText(model: model).make()) {
+                                    Label("Deel brouwstaat", systemImage: "square.and.arrow.up")
+                                }
+                                .buttonStyle(BrewButtonStyle(kind: .secondary))
                             }
-                            .buttonStyle(BrewButtonStyle(kind: .primary))
                             .listRowBackground(Color.clear)
                             .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
-                            ShareLink(item: BrewSheetText(model: model).make()) {
-                                Label("Deel brouwstaat", systemImage: "square.and.arrow.up")
+                            .onPreferenceChange(BrewFramePreferenceKey.self) { frame in
+                                printButtonFrame = frame
                             }
-                            .buttonStyle(BrewButtonStyle(kind: .secondary))
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16))
                         } header: {
                             BrewSectionHeader("Acties", systemImage: "square.and.arrow.up.fill")
                         }
 
                         Section {
-                            LazyVGrid(columns: columns, spacing: 12) {
+                            BrewAdaptiveGrid(
+                                minimumColumnWidth: 220,
+                                maximumColumnCount: 4,
+                                compactColumnCount: 2,
+                                spacing: 12
+                            ) {
                                 BrewMetricCard(
                                     title: "Maischwater",
                                     value: metric(CellKey.planner("B28"), unit: "L"),
@@ -107,6 +127,7 @@ struct BrewSheetView: View {
                         }
                     }
                     .brewScrollBackground()
+                    .brewContentFrame(maxWidth: BrewLayout.formContentWidth)
                     .scrollDismissesKeyboard(.interactively)
                     .keyboardDoneToolbar()
                 } else {
@@ -121,6 +142,7 @@ struct BrewSheetView: View {
                         .padding()
                     }
                     .brewScrollBackground()
+                    .brewContentFrame(maxWidth: BrewLayout.readingContentWidth)
                 }
             }
             .navigationTitle("Brouwstaat")
@@ -141,6 +163,29 @@ struct BrewSheetView: View {
         let controller = UIPrintInteractionController.shared
         let formatter = UISimpleTextPrintFormatter(text: BrewSheetText(model: model).make())
         controller.printFormatter = formatter
-        controller.present(animated: true, completionHandler: nil)
+        guard let window = activeWindow else {
+            return
+        }
+        let buttonFrame = printButtonFrame == .zero
+            ? CGRect(x: window.bounds.midX, y: window.bounds.midY, width: 1, height: 1)
+            : printButtonFrame
+        let sourceRect = window.screen.coordinateSpace.convert(buttonFrame, to: window)
+        controller.present(from: sourceRect, in: window, animated: true, completionHandler: nil)
+    }
+
+    private var activeWindow: UIWindow? {
+        let windows = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive || $0.activationState == .foregroundInactive }
+            .flatMap(\.windows)
+        return windows.first { $0.isKeyWindow } ?? windows.first
+    }
+}
+
+private struct BrewFramePreferenceKey: PreferenceKey {
+    static var defaultValue: CGRect = .zero
+
+    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
+        value = nextValue()
     }
 }

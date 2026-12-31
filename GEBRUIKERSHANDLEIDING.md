@@ -7,9 +7,9 @@
 | | |
 |---|---|
 | **Appversie** | 1.6 |
-| **Systeemvereiste** | iOS 17 of nieuwer |
+| **Systeemvereiste** | iOS/iPadOS 17 of nieuwer |
 | **Taal** | Nederlands |
-| **Gegevensopslag** | Automatisch en lokaal op je iPhone |
+| **Gegevensopslag** | Automatisch en lokaal op je iPhone of iPad |
 | **Account nodig** | Nee |
 
 ---
@@ -18,7 +18,7 @@
 
 1. [Kort overzicht](#kort-overzicht)
 2. [Snel starten](#snel-starten)
-3. [De zes tabbladen](#de-zes-tabbladen)
+3. [De zes bestemmingen](#de-zes-bestemmingen)
 4. [Een brouwsel van begin tot eind](#een-brouwsel-van-begin-tot-eind)
 5. [Procestijdlijn, checklist, brouwdagmodus en widgets](#procestijdlijn-checklist-brouwdagmodus-en-widgets)
 6. [Recepten beheren](#recepten-beheren)
@@ -26,7 +26,7 @@
 8. [Brouwstaat printen en delen](#brouwstaat-printen-en-delen)
 9. [Catalogus, eigen ingrediënten en hulp](#catalogus-eigen-ingrediënten-en-hulp)
 10. [Gegevens, privacy en back-ups](#gegevens-privacy-en-back-ups)
-11. [De app op je iPhone zetten](#de-app-op-je-iphone-zetten)
+11. [De app op je iPhone of iPad zetten](#de-app-op-je-iphone-of-ipad-zetten)
 12. [Probleemoplossing](#probleemoplossing)
 13. [Veelgestelde vragen](#veelgestelde-vragen)
 14. [Woordenlijst](#woordenlijst)
@@ -35,7 +35,7 @@
 
 ## Kort overzicht
 
-Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je voert je recept en metingen in; de app berekent onder meer waterbehoefte, stamwort, SG, kleur, bitterheid, alcohol en bottelsuiker. Daarna maak je een overzichtelijke brouwstaat om te printen of te delen.
+Brouwplanner is een native iPhone- en iPad-app voor je recept- en brouwberekeningen. Je voert je recept en metingen in; de app berekent onder meer waterbehoefte, stamwort, SG, kleur, bitterheid, alcohol en bottelsuiker. Daarna maak je een overzichtelijke brouwstaat om te printen of te delen.
 
 | De app helpt je met | De app is geen vervanging voor |
 |---|---|
@@ -45,12 +45,12 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 | Metingen en het brouwlogboek bijhouden | Een cloudback-updienst |
 | Een brouwstaat printen en delen | Het handmatig controleren van je recept |
 
-> **Goed om te weten:** de kern van de app werkt zonder internet. Je recept- en ingrediëntgegevens verlaten je iPhone niet, tenzij je zelf een brouwstaat deelt of print.
+> **Goed om te weten:** de kern van de app werkt zonder internet. Je recept- en ingrediëntgegevens verlaten je iPhone of iPad niet, tenzij je zelf een brouwstaat deelt of print.
 
 ## Snel starten
 
 1. Open **Recepten** en tik rechtsboven op **+**.
-2. Geef je brouwsel een naam in de fase **Overzicht** van het tabblad **Bewerken** en vul de basisgegevens in.
+2. Geef je brouwsel een naam in de fase **Overzicht** van de bestemming **Bewerken** en vul de basisgegevens in.
 3. Kies de fase **Ingrediënten** voor mouten, suikers, hop en additieven.
 4. Open in **Overzicht → Voorspeld smaakprofiel** het smaakwiel, de radar of de ingrediëntrelaties om de indicaties van je recept te vergelijken.
 5. Controleer in **Brouwproces** het maischschema, water, de volumes en de uitklapbare brouwchecklist.
@@ -60,9 +60,9 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 
 > **Tip:** gebruik de fasechips of de knoppen **Vorige** en **Volgende** onderaan de editor. In **Overzicht** blijven de belangrijkste metrics bovenaan zichtbaar.
 
-## De zes tabbladen
+## De zes bestemmingen
 
-| Tabblad | Waarvoor gebruik je het? | Belangrijkste acties |
+| Bestemming | Waarvoor gebruik je het? | Belangrijkste acties |
 |---|---|---|
 | **Recepten** | Je brouwsels overzichtelijk houden | Nieuw brouwsel maken, openen, dupliceren en verwijderen |
 | **Bewerken** | Alles voor één brouwsel invoeren en verkennen in vier fasen | Overzicht, ingrediënten, brouwproces, afwerking en voorspellende visuals |
@@ -70,6 +70,10 @@ Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je v
 | **Brouwstaat** | Een compact werkdocument maken | Metrics controleren, details openen, via AirPrint printen en als tekst delen |
 | **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, categoriechips gebruiken, details bekijken en eigen ingrediënten beheren |
 | **Hulp** | Uitleg en gereedschappen vinden in drie onderdelen | Start, Tools en Gegevens |
+
+Op een compact scherm, zoals een iPhone of een smalle Split View, gebruik je de zes tabs onderaan. Op een regular-width scherm, zoals een brede iPad-weergave, verschijnen dezelfde zes bestemmingen in de zijbalk links. De selectie blijft zichtbaar wanneer je van bestemming wisselt.
+
+De app gebruikt de extra ruimte voor extra metric- en cataloguskolommen, checklistfasen naast elkaar, een tweekoloms brouwdagweergave wanneer de breedte dat toelaat en grotere smaakvisuals. Lange formulieren en receptlijsten blijven goed leesbaar in één kolom. Rotatie, Split View en Slide Over worden ondersteund; bij grote lettergroottes wordt het aantal kolommen verminderd en worden horizontale acties gestapeld.
 
 ## Een brouwsel van begin tot eind
 
@@ -226,7 +230,7 @@ De voortgang wordt automatisch en uitsluitend lokaal bij het geselecteerde recep
 ### De brouwdagmodus gebruiken
 
 1. Selecteer een recept en tik in **Bewerken** rechtsboven op **Brouwdag**.
-2. Lees de voortgang en de zes stappen in het full-screen overzicht.
+2. Lees de voortgang en de zes stappen in het overzicht. Op iPhone opent dit full-screen; op een brede iPad-weergave verschijnt een native sheet met tijdlijn en acties naast elkaar wanneer de breedte dat toelaat.
 3. Tik op **Markeer … als gedaan** voor de volgende stap, of tik rechtstreeks op een stap in de tijdlijn.
 4. Tik nogmaals op een voltooide stap om een foutieve markering ongedaan te maken.
 5. Gebruik **Open checklist** voor de 61 taken, **Open brouwstaat** voor het printbare overzicht of **Sluit** om terug te keren.
@@ -236,7 +240,7 @@ De voltooide stappen worden automatisch en uitsluitend lokaal bij dat recept bew
 ### Widgets op je beginscherm toevoegen
 
 1. Open de app en selecteer het recept dat je op je beginscherm wilt zien.
-2. Houd een leeg deel van je iPhone-beginscherm ingedrukt en tik linksboven op **+**.
+2. Houd een leeg deel van je iPhone- of iPad-beginscherm ingedrukt en tik linksboven op **+**.
 3. Zoek **Brouwplanner**, kies het kleine of medium widget en tik op **Voeg widget toe**.
 4. Tik buiten de bewerkmodus om te bewaren.
 
@@ -292,8 +296,8 @@ Open **Brouwstaat** met een geselecteerd recept. Je ziet eerst de acties en metr
 
 ### Print via AirPrint
 
-1. Zorg dat je iPhone en de AirPrint-printer op hetzelfde netwerk zijn.
-2. Tik op **Print via AirPrint**.
+1. Zorg dat je iPhone of iPad en de AirPrint-printer op hetzelfde netwerk zijn.
+2. Tik op **Print via AirPrint**. Op iPad verschijnen de printopties in een popover bij de knop.
 3. Kies de printer en controleer het voorbeeld.
 4. Start de printopdracht.
 
@@ -389,20 +393,20 @@ De app heeft **geen ingebouwde volledige export- of back-upknop**. Gebruik de no
 
 > **Belangrijk:** test af en toe of je back-up ook daadwerkelijk werkt. Een brouwstaat delen is handig voor documentatie, maar herstelt geen volledige receptdatabase.
 
-## De app op je iPhone zetten
+## De app op je iPhone of iPad zetten
 
 Deze repository publiceert niet zelf naar TestFlight of de App Store. Voor eigen gebruik kun je de app rechtstreeks vanuit Xcode installeren.
 
-1. Zorg voor een Mac met **Xcode 16 of nieuwer** en een iPhone met **iOS 17 of nieuwer**.
+1. Zorg voor een Mac met **Xcode 16 of nieuwer** en een iPhone of iPad met **iOS/iPadOS 17 of nieuwer**.
 2. Open `Brouwplanner.xcodeproj` in Xcode.
 3. Voeg je Apple ID toe via **Xcode → Settings → Accounts**.
-4. Verbind de iPhone via USB en vertrouw de computer.
+4. Verbind je iPhone of iPad via USB en vertrouw de computer.
 5. Selecteer bij **Brouwplanner → Signing & Capabilities** je eigen team en schakel automatisch ondertekenen in.
 6. Doe hetzelfde voor het target **BrouwplannerWidgets**. Controleer bij beide targets onder **App Groups** dat `group.nl.sepper337.brouwplanner` is ingeschakeld; deze groep is nodig voor de lokale widgetgegevens.
-7. Schakel op de iPhone **Developer Mode** in via **Instellingen → Privacy en beveiliging**.
-8. Kies de fysieke iPhone als bestemming en druk op **Cmd+R**.
+7. Schakel op je toestel **Developer Mode** in via **Instellingen → Privacy en beveiliging**.
+8. Kies de fysieke iPhone of iPad als bestemming en druk op **Cmd+R**. Kies voor een eerste lay-outcontrole ook een iPad-simulator en test portrait, landscape en Split View.
 
-Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7 dagen**. Je installeert de app dan opnieuw vanuit Xcode. Voor TestFlight of publicatie in de App Store is een betaald Apple Developer Program-lidmaatschap nodig.
+Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7 dagen**. Je installeert de app dan opnieuw vanuit Xcode. Voor TestFlight of publicatie in de App Store is een betaald Apple Developer Program-lidmaatschap nodig. Dezelfde installatie werkt voor iPhone en iPad; controleer na de installatie ook de zijbalk en multitasking op iPad.
 
 ## Probleemoplossing
 
@@ -419,16 +423,21 @@ Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7
 | De checklistvoortgang lijkt verkeerd | Is het juiste recept geselecteerd en is de taak al eerder afgevinkt? | Open het juiste recept en tik de taak opnieuw aan om de markering ongedaan te maken |
 | De widget blijft leeg of toont oude gegevens | Is een recept geselecteerd en staat de app group bij beide targets aan? | Open het recept in de app, controleer `group.nl.sepper337.brouwplanner` bij app en widget en bouw opnieuw |
 | De widgetactie opent niet de juiste bestemming | Werkt de app verder normaal en gebruik je de meest recente installatie? | Installeer opnieuw vanuit Xcode en controleer de acties **Bewerken**, **Brouwdag** en **Brouwstaat** |
-| AirPrint vindt geen printer | Staan iPhone en printer op hetzelfde wifi-netwerk? | Controleer de printer en kies anders **Deel brouwstaat** |
+| AirPrint vindt geen printer | Staan je iPhone of iPad en de printer op hetzelfde wifi-netwerk? | Controleer de printer en kies anders **Deel brouwstaat** |
+| De iPad-weergave blijft smal of de zijbalk ontbreekt | Gebruik je Split View of Slide Over en is de app volledig geopend? | Vergroot het venster en controleer of de app niet door een ouder profiel op full-screen is gezet |
 | Opslaan mislukt | Is er voldoende vrije opslagruimte? | Lees de melding onder **Opslag of gegevens**, maak ruimte en probeer opnieuw |
 | Een recept is per ongeluk verwijderd | Is er een recente apparaatback-up? | Herstellen is in de app niet mogelijk; gebruik een back-up |
-| De gratis installatie werkt niet meer | Is het ontwikkelaarsprofiel verlopen? | Verbind de iPhone en installeer opnieuw vanuit Xcode |
+| De gratis installatie werkt niet meer | Is het ontwikkelaarsprofiel verlopen? | Verbind je iPhone of iPad en installeer opnieuw vanuit Xcode |
 
 ## Veelgestelde vragen
 
 **Heb ik internet nodig?**
 
 Nee, voor recepten, berekeningen en de catalogus niet. AirPrint en delen kunnen wel een netwerk of een andere app gebruiken.
+
+**Werkt de app ook op iPad?**
+
+Ja. Op een breed scherm verschijnen de zes bestemmingen in een zijbalk en gebruiken grids en visuals meer ruimte. Je kunt portrait, landscape, Split View en Slide Over gebruiken. Dezelfde recepten, lokale opslag, checklist, widgets en deep links blijven beschikbaar.
 
 **Heb ik een apart bronbestand nog nodig?**
 

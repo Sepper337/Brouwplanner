@@ -6,8 +6,6 @@ struct RecipeListView: View {
     @State private var recipesPendingDeletion: [Recipe] = []
     @State private var recipePendingDeletion: Recipe?
 
-    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
-
     private var bulkDeleteTitle: String {
         recipesPendingDeletion.count == 1 ? "Dit brouwsel definitief verwijderen?" : "\(recipesPendingDeletion.count) brouwsels definitief verwijderen?"
     }
@@ -27,13 +25,14 @@ struct RecipeListView: View {
                         BrewEmptyState(
                             systemImage: "books.vertical.fill",
                             title: "Jouw eerste brouwsel begint hier",
-                            message: "Maak een recept en volg vier overzichtelijke fasen. Alles wordt lokaal op deze iPhone bewaard.",
+                            message: "Maak een recept en volg vier overzichtelijke fasen. Alles wordt lokaal op dit apparaat bewaard.",
                             actionTitle: "Maak een nieuw brouwsel",
                             action: { model.createRecipe() }
                         )
                         .padding()
                     }
                     .brewScrollBackground()
+                    .brewContentFrame(maxWidth: BrewLayout.readingContentWidth)
                 } else {
                     List {
                         Section {
@@ -49,7 +48,7 @@ struct RecipeListView: View {
                                     Text("\(model.sortedRecipes.count) recepten • \(model.customIngredients.count) eigen ingrediënten")
                                         .font(.subheadline)
                                         .foregroundStyle(BrewTheme.heroSecondary)
-                                    BrewInfoBadge("Alleen op deze iPhone", color: BrewTheme.heroSecondary)
+                                    BrewInfoBadge("Alleen op dit apparaat", color: BrewTheme.heroSecondary)
                                     Button {
                                         model.createRecipe()
                                     } label: {
@@ -104,7 +103,12 @@ struct RecipeListView: View {
                         }
 
                         Section {
-                            LazyVGrid(columns: columns, spacing: 12) {
+                            BrewAdaptiveGrid(
+                                minimumColumnWidth: 220,
+                                maximumColumnCount: 2,
+                                compactColumnCount: 2,
+                                spacing: 12
+                            ) {
                                 BrewMetricCard(
                                     title: "Recepten",
                                     value: "\(model.sortedRecipes.count)",
@@ -127,6 +131,7 @@ struct RecipeListView: View {
                     .listStyle(.plain)
                     .listRowSeparator(.hidden)
                     .brewScrollBackground()
+                    .brewContentFrame()
                     .scrollDismissesKeyboard(.interactively)
                     .keyboardDoneToolbar()
                 }
@@ -228,7 +233,7 @@ private struct RecipeDeleteConfirmationView: View {
             Text(message)
                 .font(.subheadline)
                 .foregroundStyle(BrewTheme.secondaryText)
-            HStack(spacing: 12) {
+            BrewAccessibilityStack(spacing: 12) {
                 Button("Annuleer", action: onCancel)
                     .buttonStyle(BrewButtonStyle(kind: .secondary))
                 Button("Verwijder", role: .destructive, action: onConfirm)
@@ -263,7 +268,7 @@ private struct BrewRecipeCard: View {
                         .font(.subheadline)
                         .foregroundStyle(BrewTheme.accent)
                         .lineLimit(1)
-                    HStack(spacing: 12) {
+                    BrewAccessibilityStack(spacing: 12) {
                         Label(volume, systemImage: "drop.fill")
                         Label(date, systemImage: "calendar")
                     }

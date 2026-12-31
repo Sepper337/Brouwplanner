@@ -49,11 +49,15 @@ struct GeneralSection: View {
 @MainActor
 struct PredictionSection: View {
     let model: AppModel
-    private let columns = [GridItem(.flexible()), GridItem(.flexible())]
 
     var body: some View {
         Section("Voorspelling") {
-            LazyVGrid(columns: columns, spacing: 10) {
+            BrewAdaptiveGrid(
+                minimumColumnWidth: 200,
+                maximumColumnCount: 4,
+                compactColumnCount: 2,
+                spacing: 10
+            ) {
                 MetricCard("Totale storting", CellKey.planner("D25"), model: model, unit: "kg", fractionDigits: 2)
                 MetricCard("Stamwort", CellKey.planner("E25"), model: model, unit: "°P")
                 MetricCard("Begin-SG", CellKey.planner("K12"), model: model, multiplier: 0.001, fractionDigits: 3)

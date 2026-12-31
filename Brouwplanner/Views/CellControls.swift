@@ -160,6 +160,8 @@ struct CellDatePicker: View {
                 DatePicker(title, selection: dateSelection, displayedComponents: .date)
                     .datePickerStyle(.graphical)
                     .labelsHidden()
+                    .frame(maxWidth: 420)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Button("Gereed", action: closeDatePicker)
                     .foregroundStyle(BrewTheme.accent)
                     .frame(maxWidth: .infinity, alignment: .trailing)

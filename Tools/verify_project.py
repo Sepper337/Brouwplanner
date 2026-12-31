@@ -69,6 +69,10 @@ def main():
         "CURRENT_PROJECT_VERSION = 1",
         "INFOPLIST_KEY_CFBundleURLTypes",
         "CFBundleURLSchemes = (brouwplanner)",
+        "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad",
+        "UIInterfaceOrientationPortraitUpsideDown",
+        "INFOPLIST_KEY_UIRequiresFullScreen = NO",
+        'TARGETED_DEVICE_FAMILY = "1,2"',
         "dstSubfolderSpec = 13",
         "Embed Foundation Extensions",
     ]:
@@ -150,6 +154,11 @@ def main():
         "overzicht-full.png": (4080, 1888),
     }
     design_document = (ROOT / "Design/DESIGN.md").read_text()
+    ipad_design_document = ROOT / "Design/IPAD-ONTWERP.md"
+    if not ipad_design_document.is_file():
+        errors.append("Design/IPAD-ONTWERP.md ontbreekt")
+    elif "](IPAD-ONTWERP.md)" not in design_document:
+        errors.append("DESIGN.md linkt niet naar het adaptieve iPad-ontwerp")
     for name, expected_size in design_files.items():
         path = ROOT / "Design" / name
         if not path.is_file():
@@ -198,6 +207,19 @@ def main():
     ]:
         if required not in widget_source:
             errors.append(f"Ontbrekende widgetfunctionaliteit: {required}")
+    content_view = (ROOT / "Brouwplanner/Views/ContentView.swift").read_text()
+    for required in ["TabView", "NavigationSplitView", "horizontalSizeClass", "BrewDayModeView"]:
+        if required not in content_view:
+            errors.append(f"Adaptieve navigatie ontbreekt in ContentView: {required}")
+    adaptive_layout = ROOT / "Brouwplanner/Views/BrewAdaptiveLayout.swift"
+    if not adaptive_layout.is_file():
+        errors.append("BrewAdaptiveLayout.swift ontbreekt")
+    else:
+        adaptive_source = adaptive_layout.read_text()
+        for required in ["BrewAdaptiveGrid", "dynamicTypeSize", "columnCount", "brewContentFrame"]:
+            if required not in adaptive_source:
+                errors.append(f"Adaptieve layoutcontrole ontbreekt: {required}")
+
     editor = (ROOT / "Brouwplanner/Views/RecipeEditorView.swift").read_text()
     for section in [
         "GeneralSection",

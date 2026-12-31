@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Brouwplanner
 
@@ -48,6 +49,39 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertFalse(help?.detail.isEmpty ?? true)
         XCTAssertNil(BrewMetricHelp.call(for: CellKey.planner("Z999")))
         XCTAssertNil(BrewMetricHelp.call(for: nil))
+    }
+
+    func testAdaptiveColumnCountUsesAvailableWidthAndCaps() {
+        XCTAssertEqual(BrewLayout.columnCount(width: 320, minimumColumnWidth: 280, maximumColumnCount: 3, spacing: 16), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: 640, minimumColumnWidth: 280, maximumColumnCount: 3, spacing: 16), 2)
+        XCTAssertEqual(BrewLayout.columnCount(width: 1200, minimumColumnWidth: 280, maximumColumnCount: 3, spacing: 16), 3)
+        XCTAssertEqual(BrewLayout.columnCount(width: 1200, minimumColumnWidth: 280, maximumColumnCount: 2, spacing: 16), 2)
+    }
+
+    func testAdaptiveColumnCountFailsClosedForInvalidValues() {
+        XCTAssertEqual(BrewLayout.columnCount(width: 0, minimumColumnWidth: 280, maximumColumnCount: 3), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: .infinity, minimumColumnWidth: 280, maximumColumnCount: 3), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: .nan, minimumColumnWidth: 280, maximumColumnCount: 3), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: 640, minimumColumnWidth: 0, maximumColumnCount: 3), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: 640, minimumColumnWidth: 280, maximumColumnCount: 0), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: 640, minimumColumnWidth: 280, maximumColumnCount: 3, spacing: -1), 1)
+        XCTAssertEqual(BrewLayout.columnCount(width: .greatestFiniteMagnitude, minimumColumnWidth: 0.001, maximumColumnCount: 3), 3)
+    }
+
+    func testDynamicTypeReducesAdaptiveColumns() {
+        XCTAssertFalse(BrewLayout.prefersSingleColumn(for: .large))
+        XCTAssertTrue(BrewLayout.prefersSingleColumn(for: .xxxLarge))
+        XCTAssertTrue(BrewLayout.prefersSingleColumn(for: .accessibility1))
+        XCTAssertEqual(BrewLayout.minimumColumnWidth(200, for: .large), 200)
+        XCTAssertEqual(BrewLayout.minimumColumnWidth(200, for: .xLarge), 230)
+    }
+
+    func testContentPaddingFollowsSizeClass() {
+        XCTAssertEqual(BrewLayout.contentPadding(for: .compact), BrewLayout.compactPagePadding)
+        XCTAssertEqual(BrewLayout.contentPadding(for: .regular), BrewLayout.regularPagePadding)
+        XCTAssertEqual(BrewLayout.contentPadding(for: nil), BrewLayout.compactPagePadding)
+        XCTAssertEqual(BrewLayout.visualWidth(for: .compact), BrewLayout.visualContentWidth)
+        XCTAssertEqual(BrewLayout.visualWidth(for: .regular), BrewLayout.wideVisualContentWidth)
     }
 
     func testCatalogCategoryIconsHaveStableMapping() {

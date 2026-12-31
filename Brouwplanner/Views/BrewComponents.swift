@@ -261,14 +261,14 @@ struct BrewMetricCard: View {
                 Text(title.uppercased())
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(BrewTheme.secondaryText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(value)
                     .font(.title2.weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(color)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.8)
+                    .multilineTextAlignment(.leading)
                 if let interpretation {
                     Text(interpretation)
                         .font(.caption)
@@ -307,9 +307,10 @@ private struct BrewMetricDetailView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(20)
+                .brewPagePadding()
             }
             .brewScrollBackground()
+            .brewContentFrame(maxWidth: BrewLayout.readingContentWidth)
             .navigationTitle("Uitleg")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -332,34 +333,56 @@ struct BrewPhaseItem: Identifiable, Hashable {
 struct BrewPhasePicker: View {
     let items: [BrewPhaseItem]
     @Binding var selection: String
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 10) {
+        if horizontalSizeClass == .regular || BrewLayout.prefersSingleColumn(for: dynamicTypeSize) {
+            BrewAdaptiveGrid(
+                minimumColumnWidth: 180,
+                maximumColumnCount: max(1, items.count),
+                compactColumnCount: 1,
+                spacing: 10
+            ) {
                 ForEach(items) { item in
-                    let selected = selection == item.id
-                    Button {
-                        selection = item.id
-                    } label: {
-                        Label(item.title, systemImage: item.systemImage)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(selected ? Color.white : BrewTheme.text)
-                            .padding(.horizontal, 14)
-                            .frame(minHeight: 44)
-                            .background(selected ? BrewTheme.accent : BrewTheme.surface)
-                            .clipShape(Capsule())
-                            .overlay(
-                                Capsule()
-                                    .stroke(selected ? BrewTheme.accent : BrewTheme.border, lineWidth: 1)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(item.title)
-                    .accessibilityValue(selected ? "Geselecteerd" : "Niet geselecteerd")
+                    phaseButton(for: item, selected: selection == item.id)
+                        .frame(maxWidth: .infinity)
                 }
             }
-            .padding(.horizontal, 2)
+        } else {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(items) { item in
+                        phaseButton(for: item, selected: selection == item.id)
+                    }
+                }
+                .padding(.horizontal, 2)
+            }
         }
+    }
+
+    private func phaseButton(for item: BrewPhaseItem, selected: Bool) -> some View {
+        Button {
+            selection = item.id
+        } label: {
+            Label(item.title, systemImage: item.systemImage)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(selected ? Color.white : BrewTheme.text)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 14)
+                .padding(.vertical, horizontalSizeClass == .regular ? 10 : 0)
+                .frame(minHeight: 44)
+                .background(selected ? BrewTheme.accent : BrewTheme.surface)
+                .clipShape(RoundedRectangle(cornerRadius: horizontalSizeClass == .regular ? 14 : 22, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: horizontalSizeClass == .regular ? 14 : 22, style: .continuous)
+                        .stroke(selected ? BrewTheme.accent : BrewTheme.border, lineWidth: 1)
+                )
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(item.title)
+        .accessibilityValue(selected ? "Geselecteerd" : "Niet geselecteerd")
     }
 }
 
@@ -382,6 +405,7 @@ private struct BrewButtonLabel: View {
     let configuration: ButtonStyle.Configuration
     let kind: BrewButtonKind
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     init(configuration: ButtonStyle.Configuration, kind: BrewButtonKind) {
         self.configuration = configuration
@@ -393,7 +417,7 @@ private struct BrewButtonLabel: View {
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(foreground)
             .padding(.horizontal, 18)
-            .frame(maxWidth: .infinity, minHeight: 48)
+            .frame(maxWidth: horizontalSizeClass == .regular ? 480 : .infinity, minHeight: 48)
             .background(background)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
@@ -488,6 +512,7 @@ struct BrewEmptyState: View {
                 .frame(maxWidth: 280)
         }
         .padding(24)
+        .frame(maxWidth: 600)
         .frame(maxWidth: .infinity)
     }
 }

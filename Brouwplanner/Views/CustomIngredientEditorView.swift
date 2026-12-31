@@ -76,6 +76,7 @@ struct CustomIngredientEditorView: View {
                 }
             }
             .brewScrollBackground()
+            .brewContentFrame(maxWidth: BrewLayout.formContentWidth)
             .scrollDismissesKeyboard(.interactively)
             .keyboardDoneToolbar()
             .navigationTitle(isEditing ? "Wijzig ingrediënt" : "Nieuw ingrediënt")

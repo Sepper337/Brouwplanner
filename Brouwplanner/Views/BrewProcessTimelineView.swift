@@ -153,6 +153,7 @@ struct BrewProcessTimelineView: View {
             }
         }
         .contentShape(Rectangle())
+        .frame(minHeight: 44, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(step.title), \(step.detail), \(completed ? "voltooid" : "niet voltooid")")
     }
@@ -162,62 +163,48 @@ struct BrewProcessTimelineView: View {
 struct BrewDayModeView: View {
     @ObservedObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         NavigationStack {
             Group {
                 if model.hasSelectedRecipe {
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 18) {
-                            BrewHeroCard {
-                                VStack(alignment: .leading, spacing: 10) {
-                                    Text(model.selectedRecipe?.name ?? "Brouwdag")
-                                        .font(.title2.weight(.bold))
-                                        .foregroundStyle(BrewTheme.onHero)
-                                    Text("\(completedCount) van \(steps.count) stappen voltooid")
-                                        .font(.subheadline)
-                                        .foregroundStyle(BrewTheme.heroSecondary)
-                                    ProgressView(value: progress)
-                                        .tint(BrewTheme.gold)
+                    GeometryReader { proxy in
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 18) {
+                                BrewHeroCard {
+                                    VStack(alignment: .leading, spacing: 10) {
+                                        Text(model.selectedRecipe?.name ?? "Brouwdag")
+                                            .font(.title2.weight(.bold))
+                                            .foregroundStyle(BrewTheme.onHero)
+                                        Text("\(completedCount) van \(steps.count) stappen voltooid")
+                                            .font(.subheadline)
+                                            .foregroundStyle(BrewTheme.heroSecondary)
+                                        ProgressView(value: progress)
+                                            .tint(BrewTheme.gold)
+                                    }
+                                }
+
+                                if usesSideBySideLayout(width: proxy.size.width) {
+                                    HStack(alignment: .top, spacing: 20) {
+                                        timelineCard
+                                            .frame(maxWidth: .infinity)
+                                        actionPanel(isSideBySide: true)
+                                            .frame(width: 320)
+                                    }
+                                } else {
+                                    VStack(alignment: .leading, spacing: 18) {
+                                        timelineCard
+                                        actionPanel(isSideBySide: false)
+                                    }
                                 }
                             }
-
-                            BrewProcessTimelineView(
-                                model: model,
-                                completedStepIDs: completedStepIDs,
-                                onToggle: model.toggleBrewDayStep
-                            )
-                                .padding()
-                                .background(BrewTheme.surface)
-                                .clipShape(RoundedRectangle(cornerRadius: BrewTheme.cornerRadius, style: .continuous))
-
-                            if let nextStep {
-                                Button("Markeer \(nextStep.title) als gedaan") {
-                                    model.toggleBrewDayStep(nextStep.id)
-                                }
-                                .buttonStyle(BrewButtonStyle(kind: .primary))
-                            } else {
-                                Label("Alle stappen zijn voltooid", systemImage: "checkmark.circle.fill")
-                                    .font(.headline)
-                                    .foregroundStyle(BrewTheme.green)
-                                    .frame(maxWidth: .infinity, alignment: .center)
-                            }
-
-                            Button("Open checklist") {
-                                model.selectedTab = .checklist
-                                dismiss()
-                            }
-                            .buttonStyle(BrewButtonStyle(kind: .secondary))
-
-                            Button("Open brouwstaat") {
-                                model.selectedTab = .brewSheet
-                                dismiss()
-                            }
-                            .buttonStyle(BrewButtonStyle(kind: .secondary))
+                            .brewPagePadding()
                         }
-                        .padding()
+                        .brewScrollBackground()
+                        .brewContentFrame()
                     }
-                    .brewScrollBackground()
                 } else {
                     BrewEmptyState(
                         systemImage: "flame.fill",
@@ -230,6 +217,7 @@ struct BrewDayModeView: View {
                         }
                     )
                     .padding()
+                    .brewContentFrame(maxWidth: BrewLayout.readingContentWidth)
                 }
             }
             .navigationTitle("Brouwdag")
@@ -242,6 +230,56 @@ struct BrewDayModeView: View {
                 }
             }
         }
+    }
+
+    private func usesSideBySideLayout(width: CGFloat) -> Bool {
+        return horizontalSizeClass == .regular
+            && width.isFinite
+            && width >= BrewLayout.sideBySideMinimumWidth
+            && !BrewLayout.prefersSingleColumn(for: dynamicTypeSize)
+    }
+
+    private var timelineCard: some View {
+        BrewProcessTimelineView(
+            model: model,
+            completedStepIDs: completedStepIDs,
+            onToggle: model.toggleBrewDayStep
+        )
+        .padding()
+        .background(BrewTheme.surface)
+        .clipShape(RoundedRectangle(cornerRadius: BrewTheme.cornerRadius, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func actionPanel(isSideBySide: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let nextStep {
+                Button("Markeer \(nextStep.title) als gedaan") {
+                    model.toggleBrewDayStep(nextStep.id)
+                }
+                .buttonStyle(BrewButtonStyle(kind: .primary))
+            } else {
+                Label("Alle stappen zijn voltooid", systemImage: "checkmark.circle.fill")
+                    .font(.headline)
+                    .foregroundStyle(BrewTheme.green)
+                    .frame(maxWidth: .infinity, alignment: .center)
+            }
+
+            Button("Open checklist") {
+                model.selectedTab = .checklist
+                dismiss()
+            }
+            .buttonStyle(BrewButtonStyle(kind: .secondary))
+
+            Button("Open brouwstaat") {
+                model.selectedTab = .brewSheet
+                dismiss()
+            }
+            .buttonStyle(BrewButtonStyle(kind: .secondary))
+        }
+        .padding(isSideBySide ? 16 : 0)
+        .background(isSideBySide ? BrewTheme.surface : Color.clear)
+        .clipShape(RoundedRectangle(cornerRadius: BrewTheme.cornerRadius, style: .continuous))
     }
 
     private var steps: [BrewProcessStep] {

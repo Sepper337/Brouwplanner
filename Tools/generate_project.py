@@ -223,6 +223,8 @@ def main():
                 "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
                 "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
                 "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone": "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+                "INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
+                "INFOPLIST_KEY_UIRequiresFullScreen": "NO",
                 "LD_RUNPATH_SEARCH_PATHS": "$(inherited) @executable_path/Frameworks",
                 "MARKETING_VERSION": "1.0",
                 "PRODUCT_BUNDLE_IDENTIFIER": "nl.sepper337.brouwplanner",
