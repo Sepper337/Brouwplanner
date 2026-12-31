@@ -73,7 +73,7 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertTrue(BrewLayout.prefersSingleColumn(for: .xxxLarge))
         XCTAssertTrue(BrewLayout.prefersSingleColumn(for: .accessibility1))
         XCTAssertEqual(BrewLayout.minimumColumnWidth(200, for: .large), 200)
-        XCTAssertEqual(BrewLayout.minimumColumnWidth(200, for: .xLarge), 230)
+        XCTAssertEqual(BrewLayout.minimumColumnWidth(200, for: .xLarge), 230, accuracy: 0.0001)
     }
 
     func testContentPaddingFollowsSizeClass() {
