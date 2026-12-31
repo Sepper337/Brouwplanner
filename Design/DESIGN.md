@@ -50,7 +50,11 @@ Afgeronde kaart met subtiele rand en schaduw, een optionele icoonbadge en consis
 
 ### BrewMetricCard
 
-Compacte kaart met categorie-icoon, klein label en grote tabulaire waarde. Gebruikt voor SG, stamwort, IBU, EBC, water en volumes.
+Compacte kaart met categorie-icoon, klein label, grote tabulaire waarde en optionele interpretatie. Kaarten met een info-icoon openen een detail-sheet met contextuele uitleg.
+
+### FermentationTrendView
+
+Native SwiftUI-grafiek voor lokale vergistingsmetingen. Toont SG of temperatuur, periodechips voor 7 dagen, 30 dagen of alles, een tekstuele delta en een lege staat bij minder dan twee metingen. Metingen worden per recept lokaal bewaard.
 
 ### BrewPhasePicker
 
@@ -58,7 +62,7 @@ Horizontaal scrollbare chips met icoon en label. De actieve fase heeft een koper
 
 ### BrewButtonStyle
 
-Een primaire koperen knop, secundaire omlijnde knop en stille tekstknop. Minimale hoogte 48 points, duidelijke pressed state en VoiceOver-label.
+Een primaire koperen knop, secundaire omlijnde knop en stille tekstknop. Minimale hoogte 48 points, duidelijke pressed state en VoiceOver-label. Animaties respecteren Reduce Motion.
 
 ### BrewEmptyState
 
@@ -75,7 +79,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Behoud van EditButton, contextmenu, swipe-acties en bevestigde verwijdering.
 - Aantrekkelijke lege staat met directe knop voor een nieuw brouwsel.
 
-### 2. Recept
+### 2. Bewerken
 
 ![Nieuwe recepteditor met fasen](02-recept.png)
 
@@ -86,7 +90,7 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 - Overzicht: algemene gegevens en voorspelling.
 - Ingrediënten: mouten, suikers, hop en additieven.
 - Brouwproces: maischschema en water/volumes.
-- Afwerking: vergistingslog, bottelen en notities.
+- Afwerking: vergistingstrend en lokaal meetlog, bottelen en notities.
 
 ### 3. Brouwstaat
 
@@ -116,13 +120,14 @@ Een vriendelijke lege staat met groot icoon, korte uitleg en één directe actie
 
 ## Navigatie en interactie
 
-De vijf bestaande bestemmingen blijven behouden: Recepten, Recept, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en bevestigingsdialogen blijven functioneel.
+De vijf bestaande bestemmingen blijven behouden: Recepten, Bewerken, Brouwstaat, Catalogus en Hulp. De actieve tab krijgt een koperen tint en een gevuld icoon. Bestaande keyboard-toolbar, Gereed-acties, sheets en bevestigingsdialogen blijven functioneel.
 
 ## Typografie en afstanden
 
 - Schermtitels: San Francisco Rounded, vet.
 - Body en formulieren: native San Francisco.
-- Metrics: grote waarden met `.monospacedDigit()`.
+- Metrics: grote waarden met `.monospacedDigit()` en een korte interpretatie.
+- Semantische kleuren: groen voor geldig, amber voor aandacht, rood voor fouten en blauw voor informatie.
 - Kaartradius: 20 points; chips: capsule.
 - Standaardmarge: 16–20 points; kaarttussenruimte: 12–16 points.
 - Acties: minimaal 44×44 points, primaire knoppen minimaal 48 points hoog.
@@ -130,6 +135,7 @@ De vijf bestaande bestemmingen blijven behouden: Recepten, Recept, Brouwstaat, C
 ## Toegankelijkheid
 
 - Dynamic Type en grote Nederlandse labels testen.
+- Bij Reduce Motion stoppen knopanimaties; grafieken hebben ook een tekstuele samenvatting.
 - Icon-only knoppen krijgen een VoiceOver-label.
 - Kleur wordt altijd gecombineerd met tekst, icoonvorm of statuslabel.
 - Focusvolgorde: hero, metrics, fasekeuze, inhoud, vorige/volgende, tabbalk.

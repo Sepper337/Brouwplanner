@@ -131,8 +131,79 @@ struct MeasurementSection: View {
 @MainActor
 struct FermentationLogSection: View {
     let model: AppModel
+    @State private var measurementDate = Date()
+    @State private var sgText = ""
+    @State private var temperatureText = ""
 
     var body: some View {
+        Section {
+            FermentationTrendView(measurements: measurements)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+        } header: {
+            BrewSectionHeader(
+                "Vergistingstrend",
+                subtitle: "Vergelijk SG en temperatuur over je metingen",
+                systemImage: "chart.line.uptrend.xyaxis",
+                color: BrewTheme.blue
+            )
+        }
+
+        Section {
+            DatePicker("Meetdatum", selection: $measurementDate, displayedComponents: .date)
+            TextField("SG (bijvoorbeeld 1.020)", text: $sgText)
+                .keyboardType(.decimalPad)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            TextField("Temperatuur in °C (optioneel)", text: $temperatureText)
+                .keyboardType(.decimalPad)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            Button("Meting toevoegen") {
+                if model.addFermentationMeasurement(
+                    date: measurementDate,
+                    sgText: sgText,
+                    temperatureText: temperatureText
+                ) {
+                    measurementDate = Date()
+                    sgText = ""
+                    temperatureText = ""
+                }
+            }
+            .buttonStyle(BrewButtonStyle(kind: .primary))
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+        } header: {
+            BrewSectionHeader("Meting toevoegen", systemImage: "plus.circle.fill", color: BrewTheme.accent)
+        }
+
+        if !measurements.isEmpty {
+            Section("Opgeslagen metingen") {
+                ForEach(measurements) { measurement in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(measurement.date.formatted(date: .abbreviated, time: .shortened))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(BrewTheme.text)
+                        Text("SG \(String(format: "%.3f", measurement.specificGravity))")
+                            .font(.caption)
+                            .foregroundStyle(BrewTheme.secondaryText)
+                        if let temperature = measurement.temperature {
+                            Text(String(format: "%.1f °C", temperature))
+                                .font(.caption)
+                                .foregroundStyle(BrewTheme.secondaryText)
+                        }
+                    }
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button(role: .destructive) {
+                            model.deleteFermentationMeasurement(measurement.id)
+                        } label: {
+                            Label("Verwijder", systemImage: "trash")
+                        }
+                    }
+                }
+            }
+        }
+
         Section("Brouwlogboek op de brouwstaat") {
             CellTextField("Datum giststarter", key: CellKey.brewTable("E11"), model: model)
             CellNumberField("Gistingstemperatuur 1 (°C)", key: CellKey.brewTable("K39"), model: model)
@@ -145,6 +216,10 @@ struct FermentationLogSection: View {
             CellValue("Berekende alcohol na gisting", key: CellKey.planner("G52"), model: model, unit: "%", multiplier: 100)
             CellValue("Berekende alcohol op fles", key: CellKey.planner("B56"), model: model, unit: "%", multiplier: 100)
         }
+    }
+
+    private var measurements: [FermentationMeasurement] {
+        model.selectedRecipe?.fermentationMeasurements.sorted { $0.date < $1.date } ?? []
     }
 }
 

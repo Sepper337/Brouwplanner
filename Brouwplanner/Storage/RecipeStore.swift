@@ -1,6 +1,10 @@
 import Foundation
 
 struct RecipeStore {
+    enum LoadError: Error {
+        case invalidFermentationMeasurements
+    }
+
     let fileURL: URL
     static let maximumBytes = 25 * 1024 * 1024
 
@@ -25,7 +29,14 @@ struct RecipeStore {
         decoder.dateDecodingStrategy = .custom { decoder in
             try StorageDateCoder.decode(from: decoder)
         }
-        return try decoder.decode([Recipe].self, from: data)
+        let recipes = try decoder.decode([Recipe].self, from: data)
+        guard recipes.allSatisfy({ recipe in
+            recipe.fermentationMeasurements.count <= Recipe.maximumFermentationMeasurements &&
+            recipe.fermentationMeasurements.allSatisfy(\.isValid)
+        }) else {
+            throw LoadError.invalidFermentationMeasurements
+        }
+        return recipes
     }
 
     func save(_ recipes: [Recipe]) throws {

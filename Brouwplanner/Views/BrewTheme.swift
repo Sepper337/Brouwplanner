@@ -18,12 +18,14 @@ enum BrewTheme {
     static let green = adaptive(light: 0x2E7D5B, dark: 0x65B891)
     static let greenSoft = adaptive(light: 0xE3F0E8, dark: 0x203D34)
     static let gold = adaptive(light: 0xD9A83E, dark: 0xE7BD5A)
+    static let warning = adaptive(light: 0x9A6200, dark: 0xE7BD5A)
+    static let warningSoft = adaptive(light: 0xFFF1D6, dark: 0x3D321F)
     static let blue = adaptive(light: 0x3E6B89, dark: 0x7FA8C4)
     static let purple = adaptive(light: 0x75558C, dark: 0xB49AC7)
     static let red = adaptive(light: 0xB84A4A, dark: 0xE07A7A)
     static let onHero = adaptive(light: 0xFFFFFF, dark: 0xF4F0E8)
     static let heroSecondary = adaptive(light: 0xD7E3EA, dark: 0xD7E3EA)
-    static let cardShadow = Color.black.opacity(0.08)
+    static let cardShadow = Color.black.opacity(0.05)
 
     static let heroGradient = LinearGradient(
         colors: [hero, heroLight],

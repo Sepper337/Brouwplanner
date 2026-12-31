@@ -16,7 +16,7 @@ struct BrewCard<Content: View>: View {
             .background(
                 RoundedRectangle(cornerRadius: BrewTheme.cornerRadius, style: .continuous)
                     .fill(fill)
-                    .shadow(color: BrewTheme.cardShadow, radius: 12, x: 0, y: 4)
+                    .shadow(color: BrewTheme.cardShadow, radius: 8, x: 0, y: 2)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: BrewTheme.cornerRadius, style: .continuous)
@@ -39,7 +39,7 @@ struct BrewHeroCard<Content: View>: View {
             .background(
                 RoundedRectangle(cornerRadius: BrewTheme.cornerRadius + 4, style: .continuous)
                     .fill(BrewTheme.heroGradient)
-                    .shadow(color: BrewTheme.cardShadow, radius: 16, x: 0, y: 6)
+                    .shadow(color: BrewTheme.cardShadow, radius: 12, x: 0, y: 4)
             )
     }
 }
@@ -154,16 +154,110 @@ struct BrewSectionHeader: View {
     }
 }
 
+struct BrewMetricHelp {
+    let interpretation: String
+    let detail: String
+
+    private static let entries: [String: BrewMetricHelp] = [
+        CellKey.planner("E25"): BrewMetricHelp(
+            interpretation: "De dichtheid van de wort in graden Plato.",
+            detail: "Stamwort geeft aan hoeveel opgeloste suikers in de wort zitten. Gebruik de waarde om je recept en het vergistingsverloop te volgen."
+        ),
+        CellKey.planner("K12"): BrewMetricHelp(
+            interpretation: "De verwachte soortelijke densiteit vóór vergisting.",
+            detail: "Begin-SG vergelijkt de dichtheid van de wort met water. Een hogere waarde betekent meestal meer suikers. Vergelijk deze meting later met de eind-SG."
+        ),
+        CellKey.planner("F26"): BrewMetricHelp(
+            interpretation: "De verwachte bierkleur in EBC.",
+            detail: "EBC beschrijft de kleurintensiteit. De berekening is een receptindicator; de uiteindelijke kleur kan door het brouwproces verschillen."
+        ),
+        CellKey.planner("F43"): BrewMetricHelp(
+            interpretation: "De berekende bitterheid in IBU.",
+            detail: "IBU schat de bittere bijdrage van hop. De ervaren bitterheid hangt ook van mout, gist, water en de overige receptkeuze af."
+        ),
+        CellKey.planner("B28"): BrewMetricHelp(
+            interpretation: "De berekende hoeveelheid water voor het maischen.",
+            detail: "Gebruik dit volume als startpunt voor je maisch. Je installatie, moutstorting en manier van werken kunnen een correctie vragen."
+        ),
+        CellKey.planner("E33"): BrewMetricHelp(
+            interpretation: "De berekende hoeveelheid spoelwater.",
+            detail: "Spoelwater helpt de suikers uit het moutbed te spoelen. Volg volume en SG om je brouwzaalrendement te begrijpen."
+        ),
+        CellKey.planner("D25"): BrewMetricHelp(
+            interpretation: "Het totale gewicht van de stortbare ingrediënten.",
+            detail: "De totale storting omvat de geselecteerde mouten en andere stortbare ingrediënten. Gebruik het gewicht om je recept en waterverhouding te controleren."
+        ),
+        CellKey.planner("I26"): BrewMetricHelp(
+            interpretation: "De verwachte soortelijke densiteit na vergisting.",
+            detail: "Dit is een voorspelling, geen meting. Vergelijk de verwachte eind-SG met je werkelijke metingen om het vergistingsverloop te beoordelen."
+        ),
+    ]
+
+    static func call(for key: String?) -> BrewMetricHelp? {
+        guard let key else {
+            return nil
+        }
+        return entries[key]
+    }
+}
+
 struct BrewMetricCard: View {
     let title: String
     let value: String
     let systemImage: String
     let color: Color
+    let interpretation: String?
+    let detail: String?
+    @State private var showsDetail = false
+
+    init(
+        title: String,
+        value: String,
+        systemImage: String,
+        color: Color,
+        cellKey: String? = nil,
+        interpretation: String? = nil,
+        detail: String? = nil
+    ) {
+        let help = BrewMetricHelp.call(for: cellKey)
+        self.title = title
+        self.value = value
+        self.systemImage = systemImage
+        self.color = color
+        self.interpretation = interpretation ?? help?.interpretation
+        self.detail = detail ?? help?.detail
+    }
 
     var body: some View {
+        Group {
+            if detail != nil {
+                Button {
+                    showsDetail = true
+                } label: {
+                    content
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Open uitleg bij deze waarde")
+                .sheet(isPresented: $showsDetail) {
+                    BrewMetricDetailView(title: title, value: value, detail: detail ?? "")
+                }
+            } else {
+                content
+            }
+        }
+    }
+
+    private var content: some View {
         BrewCard {
             VStack(alignment: .leading, spacing: 10) {
-                BrewIconBadge(systemImage, color: color, size: 34)
+                HStack {
+                    BrewIconBadge(systemImage, color: color, size: 34)
+                    Spacer()
+                    if detail != nil {
+                        Image(systemName: "info.circle")
+                            .foregroundStyle(BrewTheme.secondaryText)
+                    }
+                }
                 Text(title.uppercased())
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(BrewTheme.secondaryText)
@@ -175,8 +269,56 @@ struct BrewMetricCard: View {
                     .foregroundStyle(color)
                     .lineLimit(1)
                     .minimumScaleFactor(0.65)
+                if let interpretation {
+                    Text(interpretation)
+                        .font(.caption)
+                        .foregroundStyle(BrewTheme.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
-            .frame(maxWidth: .infinity, minHeight: 118, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: interpretation == nil ? 118 : 146, alignment: .leading)
+        }
+    }
+}
+
+private struct BrewMetricDetailView: View {
+    let title: String
+    let value: String
+    let detail: String
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(title)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BrewTheme.secondaryText)
+                    Text(value)
+                        .font(.largeTitle.weight(.bold))
+                        .monospacedDigit()
+                        .foregroundStyle(BrewTheme.accent)
+                    Text("Wat betekent dit?")
+                        .font(.headline)
+                        .foregroundStyle(BrewTheme.text)
+                    Text(detail)
+                        .font(.body)
+                        .foregroundStyle(BrewTheme.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
+            }
+            .brewScrollBackground()
+            .navigationTitle("Uitleg")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Gereed") {
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 }
@@ -232,6 +374,21 @@ struct BrewButtonStyle: ButtonStyle {
     let kind: BrewButtonKind
 
     func makeBody(configuration: Configuration) -> some View {
+        BrewButtonLabel(configuration: configuration, kind: kind)
+    }
+}
+
+private struct BrewButtonLabel: View {
+    let configuration: ButtonStyle.Configuration
+    let kind: BrewButtonKind
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    init(configuration: ButtonStyle.Configuration, kind: BrewButtonKind) {
+        self.configuration = configuration
+        self.kind = kind
+    }
+
+    var body: some View {
         configuration.label
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(foreground)
@@ -245,7 +402,7 @@ struct BrewButtonStyle: ButtonStyle {
             )
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)
-            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: configuration.isPressed)
     }
 
     private var foreground: Color {

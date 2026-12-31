@@ -16,7 +16,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .recipes:
             return "Recepten"
         case .recipe:
-            return "Recept"
+            return "Bewerken"
         case .brewSheet:
             return "Brouwstaat"
         case .catalog:
@@ -172,7 +172,14 @@ final class AppModel: ObservableObject {
         }
         var cells = recipe.cells
         cells[CellKey.planner("A1")] = .string("\(recipe.name) kopie")
-        let copy = Recipe(cells: cells)
+        let measurements = recipe.fermentationMeasurements.map {
+            FermentationMeasurement(
+                date: $0.date,
+                specificGravity: $0.specificGravity,
+                temperature: $0.temperature
+            )
+        }
+        let copy = Recipe(cells: cells, fermentationMeasurements: measurements)
         recipes.insert(copy, at: 0)
         selectRecipe(copy.id)
         persist()
@@ -189,6 +196,70 @@ final class AppModel: ObservableObject {
         }
         persist()
         objectWillChange.send()
+    }
+
+    @discardableResult
+    func addFermentationMeasurement(date: Date, sgText: String, temperatureText: String) -> Bool {
+        guard requireRecipeMutation(), let recipeID = selectedRecipeID else {
+            return false
+        }
+        let normalizedSG = sgText.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        guard let specificGravity = Double(normalizedSG),
+              specificGravity.isFinite,
+              (0.5...2.0).contains(specificGravity),
+              date.timeIntervalSince1970.isFinite else {
+            validationMessage = "Voer een geldige SG tussen 0,500 en 2,000 en een geldige meetdatum in."
+            return false
+        }
+
+        let normalizedTemperature = temperatureText.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        var temperature: Double?
+        if !normalizedTemperature.isEmpty {
+            guard let parsedTemperature = Double(normalizedTemperature),
+                  parsedTemperature.isFinite,
+                  (-20...80).contains(parsedTemperature) else {
+                validationMessage = "Voer een geldige temperatuur tussen -20 en 80 °C in, of laat het veld leeg."
+                return false
+            }
+            temperature = parsedTemperature
+        }
+
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == recipeID }) else {
+            return false
+        }
+        guard updatedRecipes[index].fermentationMeasurements.count < Recipe.maximumFermentationMeasurements else {
+            validationMessage = "Een recept kan maximaal \(Recipe.maximumFermentationMeasurements) vergistingsmetingen bevatten."
+            return false
+        }
+        updatedRecipes[index].fermentationMeasurements.append(
+            FermentationMeasurement(date: date, specificGravity: specificGravity, temperature: temperature)
+        )
+        updatedRecipes[index].fermentationMeasurements.sort { $0.date < $1.date }
+        updatedRecipes[index].updatedAt = Date()
+        recipes = updatedRecipes
+        validationMessage = nil
+        objectWillChange.send()
+        persist()
+        return true
+    }
+
+    func deleteFermentationMeasurement(_ id: FermentationMeasurement.ID) {
+        guard requireRecipeMutation(), let recipeID = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let recipeIndex = updatedRecipes.firstIndex(where: { $0.id == recipeID }),
+              let measurementIndex = updatedRecipes[recipeIndex].fermentationMeasurements.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+        updatedRecipes[recipeIndex].fermentationMeasurements.remove(at: measurementIndex)
+        updatedRecipes[recipeIndex].updatedAt = Date()
+        recipes = updatedRecipes
+        objectWillChange.send()
+        persist()
     }
 
     @discardableResult

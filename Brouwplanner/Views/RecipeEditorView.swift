@@ -57,25 +57,29 @@ struct RecipeEditorView: View {
                                         title: "Stamwort",
                                         value: metric(CellKey.planner("E25"), unit: "°P"),
                                         systemImage: "chart.bar.fill",
-                                        color: BrewTheme.accent
+                                        color: BrewTheme.accent,
+                                        cellKey: CellKey.planner("E25")
                                     )
                                     BrewMetricCard(
                                         title: "Begin-SG",
                                         value: metric(CellKey.planner("K12"), multiplier: 0.001, fractionDigits: 3),
                                         systemImage: "drop.fill",
-                                        color: BrewTheme.blue
+                                        color: BrewTheme.blue,
+                                        cellKey: CellKey.planner("K12")
                                     )
                                     BrewMetricCard(
                                         title: "Kookkleur",
                                         value: metric(CellKey.planner("F26"), unit: "EBC"),
                                         systemImage: "circle.fill",
-                                        color: BrewTheme.gold
+                                        color: BrewTheme.gold,
+                                        cellKey: CellKey.planner("F26")
                                     )
                                     BrewMetricCard(
                                         title: "Bitterheid",
                                         value: metric(CellKey.planner("F43"), unit: "IBU"),
                                         systemImage: "leaf.fill",
-                                        color: BrewTheme.green
+                                        color: BrewTheme.green,
+                                        cellKey: CellKey.planner("F43")
                                     )
                                 }
                                 .listRowBackground(Color.clear)

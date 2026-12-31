@@ -46,6 +46,55 @@ final class RecipeStoreTests: XCTestCase {
         XCTAssertEqual(loaded.first?.createdAt, Date(timeIntervalSince1970: 1_700_000_000))
         XCTAssertEqual(loaded.first?.updatedAt, Date(timeIntervalSince1970: 1_700_000_000))
         XCTAssertEqual(loaded.first?.name, "Testbier")
+        XCTAssertEqual(loaded.first?.fermentationMeasurements, [])
+    }
+
+    func testFermentationMeasurementsRoundTrip() throws {
+        let store = TestSupport.temporaryStore()
+        defer { try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent()) }
+        var recipe = Recipe(date: Date(timeIntervalSince1970: 1_700_000_000))
+        recipe.fermentationMeasurements = [
+            FermentationMeasurement(
+                date: Date(timeIntervalSince1970: 1_700_000_100),
+                specificGravity: 1.020,
+                temperature: 19.5
+            ),
+        ]
+
+        try store.save([recipe])
+        let loaded = try store.load()
+
+        XCTAssertEqual(loaded, [recipe])
+        XCTAssertEqual(loaded.first?.fermentationMeasurements.count, 1)
+        XCTAssertEqual(loaded.first?.fermentationMeasurements.first?.specificGravity, 1.020)
+        XCTAssertEqual(loaded.first?.fermentationMeasurements.first?.temperature, 19.5)
+    }
+
+    func testInvalidFermentationMeasurementFailsClosed() throws {
+        let store = TestSupport.temporaryStore()
+        defer { try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent()) }
+        try FileManager.default.createDirectory(at: store.fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let json = """
+        [{
+            "id": "00000000-0000-0000-0000-000000000001",
+            "createdAt": "2023-11-14T22:13:20Z",
+            "updatedAt": "2023-11-14T22:13:20Z",
+            "cells": {},
+            "fermentationMeasurements": [{
+                "id": "00000000-0000-0000-0000-000000000002",
+                "date": "2023-11-14T22:13:20Z",
+                "specificGravity": 99,
+                "temperature": 19
+            }]
+        }]
+        """
+        try Data(json.utf8).write(to: store.fileURL)
+
+        XCTAssertThrowsError(try store.load()) { error in
+            guard case RecipeStore.LoadError.invalidFermentationMeasurements = error else {
+                return XCTFail("Onverwachte fout: \(error)")
+            }
+        }
     }
 }
 
@@ -91,5 +140,29 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(model.selectedRecipe?.cells[key], .string(option.value))
         XCTAssertEqual(try store.load().first?.cells[key], .string(option.value))
         XCTAssertFalse(model.engine.value(forKey: CellKey.planner("B8")).isError)
+    }
+
+    func testFermentationMeasurementValidationPersistenceAndDuplicate() throws {
+        let store = TestSupport.temporaryStore()
+        let ingredientStore = TestSupport.temporaryIngredientStore()
+        defer {
+            try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+            try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
+        }
+        let model = AppModel(store: store, engine: try TestSupport.makeEngine(), ingredientStore: ingredientStore)
+        model.createRecipe()
+        let originalID = try XCTUnwrap(model.selectedRecipeID)
+        let date = Date(timeIntervalSince1970: 1_700_000_000)
+
+        XCTAssertTrue(model.addFermentationMeasurement(date: date, sgText: "1,020", temperatureText: "19,5"))
+        XCTAssertFalse(model.addFermentationMeasurement(date: date, sgText: "on geld ig", temperatureText: ""))
+        XCTAssertEqual(model.selectedRecipe?.fermentationMeasurements.count, 1)
+        XCTAssertEqual(try store.load().first?.fermentationMeasurements.count, 1)
+
+        model.duplicateRecipe(originalID)
+        XCTAssertEqual(model.selectedRecipe?.fermentationMeasurements.count, 1)
+        let measurementID = try XCTUnwrap(model.selectedRecipe?.fermentationMeasurements.first?.id)
+        model.deleteFermentationMeasurement(measurementID)
+        XCTAssertEqual(model.selectedRecipe?.fermentationMeasurements.count, 0)
     }
 }

@@ -207,7 +207,7 @@ struct CellDatePicker: View {
     }
 
     private var helperColor: Color {
-        validationMessage != nil || currentValueIsInvalid ? BrewTheme.red : BrewTheme.secondaryText
+        validationMessage != nil || currentValueIsInvalid ? BrewTheme.red : BrewTheme.warning
     }
 
     private func toggleDatePicker() {
@@ -341,7 +341,8 @@ struct MetricCard: View {
             title: title,
             value: value,
             systemImage: "chart.bar.fill",
-            color: color
+            color: color,
+            cellKey: key
         )
     }
 }

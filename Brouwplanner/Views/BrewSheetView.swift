@@ -60,25 +60,29 @@ struct BrewSheetView: View {
                                     title: "Maischwater",
                                     value: metric(CellKey.planner("B28"), unit: "L"),
                                     systemImage: "drop.fill",
-                                    color: BrewTheme.blue
+                                    color: BrewTheme.blue,
+                                    cellKey: CellKey.planner("B28")
                                 )
                                 BrewMetricCard(
                                     title: "Spoelwater",
                                     value: metric(CellKey.planner("E33"), unit: "L"),
                                     systemImage: "drop.fill",
-                                    color: BrewTheme.green
+                                    color: BrewTheme.green,
+                                    cellKey: CellKey.planner("E33")
                                 )
                                 BrewMetricCard(
                                     title: "Bitterheid",
                                     value: metric(CellKey.planner("F43"), unit: "IBU"),
                                     systemImage: "leaf.fill",
-                                    color: BrewTheme.accent
+                                    color: BrewTheme.accent,
+                                    cellKey: CellKey.planner("F43")
                                 )
                                 BrewMetricCard(
                                     title: "Kookkleur",
                                     value: metric(CellKey.planner("F26"), unit: "EBC"),
                                     systemImage: "circle.fill",
-                                    color: BrewTheme.gold
+                                    color: BrewTheme.gold,
+                                    cellKey: CellKey.planner("F26")
                                 )
                             }
                             .listRowBackground(Color.clear)

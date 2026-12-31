@@ -34,6 +34,22 @@ final class DesignSystemTests: XCTestCase {
         }
     }
 
+    func testTabTitlesAreDistinctAndClear() {
+        XCTAssertEqual(
+            AppTab.allCases.map(\.title),
+            ["Recepten", "Bewerken", "Brouwstaat", "Catalogus", "Hulp"]
+        )
+        XCTAssertEqual(Set(AppTab.allCases.map(\.title)).count, AppTab.allCases.count)
+    }
+
+    func testMetricHelpIsAvailableForKeyMetrics() {
+        let help = BrewMetricHelp.call(for: CellKey.planner("K12"))
+        XCTAssertFalse(help?.interpretation.isEmpty ?? true)
+        XCTAssertFalse(help?.detail.isEmpty ?? true)
+        XCTAssertNil(BrewMetricHelp.call(for: CellKey.planner("Z999")))
+        XCTAssertNil(BrewMetricHelp.call(for: nil))
+    }
+
     func testCatalogCategoryIconsHaveStableMapping() {
         XCTAssertEqual(BrewTheme.icon(for: "Hop"), "leaf.fill")
         XCTAssertEqual(BrewTheme.icon(for: "Gisten"), "drop.fill")

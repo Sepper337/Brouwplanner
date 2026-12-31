@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Appversie** | 1.2 |
+| **Appversie** | 1.3 |
 | **Systeemvereiste** | iOS 17 of nieuwer |
 | **Taal** | Nederlands |
 | **Gegevensopslag** | Automatisch en lokaal op je iPhone |
@@ -34,11 +34,11 @@
 
 ## Kort overzicht
 
-Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je voert je recept en metingen in; de app berekent onder meer waterbehoefte, stamwort, SG, kleur, bitterheid, alcohol en bottelsuiker. Daarna maak je een overzichtelijke brouwstaat om te printen of te delen.
+Brouwplanner is een native iPhone-app voor je recept- en brouwberekeningen. Je voert je recept en metingen in; de app berekent onder meer waterbehoefte, stamwort, SG, kleur, bitterheid, alcohol en bottelsuiker. Daarna maak je een overzichtelijke brouwstaat om te printen of te delen.
 
 | De app helpt je met | De app is geen vervanging voor |
 |---|---|
-| Recepten samenstellen en bewerken | Een algemene Excel-editor |
+| Recepten samenstellen en bewerken | Een algemene spreadsheet-editor |
 | Brouwberekeningen en eenheden omrekenen | Een brouwbesturing of sensoren |
 | Ingrediënten opzoeken en eigen ingrediënten beheren | Professioneel brouw- of veiligheidsadvies |
 | Metingen en het brouwlogboek bijhouden | Een cloudback-updienst |
@@ -49,21 +49,21 @@ Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je
 ## Snel starten
 
 1. Open **Recepten** en tik rechtsboven op **+**.
-2. Geef je brouwsel een naam in de fase **Overzicht** van het tabblad **Recept** en vul de basisgegevens in.
+2. Geef je brouwsel een naam in de fase **Overzicht** van het tabblad **Bewerken** en vul de basisgegevens in.
 3. Kies de fase **Ingrediënten** voor mouten, suikers, hop en additieven.
 4. Controleer in **Brouwproces** het maischschema, water en de volumes.
 5. Registreer in **Afwerking** de gisting, bottelgegevens en notities.
 6. Gebruik eventueel **Catalogus → +** om een eigen ingrediënt toe te voegen en kies het daarna in de fase **Ingrediënten**.
 7. Open **Brouwstaat** om het resultaat te controleren, te printen of te delen.
 
-> **Tip:** gebruik de fasechips of de knoppen **Vorige** en **Volgende** onderaan de editor. De belangrijkste metrics blijven bovenaan zichtbaar.
+> **Tip:** gebruik de fasechips of de knoppen **Vorige** en **Volgende** onderaan de editor. In **Overzicht** blijven de belangrijkste metrics bovenaan zichtbaar.
 
 ## De vijf tabbladen
 
 | Tabblad | Waarvoor gebruik je het? | Belangrijkste acties |
 |---|---|---|
 | **Recepten** | Je brouwsels overzichtelijk houden | Nieuw brouwsel maken, openen, dupliceren en verwijderen |
-| **Recept** | Alles voor één brouwsel invoeren in vier fasen | Overzicht, ingrediënten, brouwproces en afwerking |
+| **Bewerken** | Alles voor één brouwsel invoeren in vier fasen | Overzicht, ingrediënten, brouwproces en afwerking |
 | **Brouwstaat** | Een compact werkdocument maken | Metrics controleren, details openen, via AirPrint printen en als tekst delen |
 | **Catalogus** | Bieren, standaardingrediënten en eigen ingrediënten opzoeken | Zoeken, categoriechips gebruiken, details bekijken en eigen ingrediënten beheren |
 | **Hulp** | Uitleg en gereedschappen vinden in drie onderdelen | Start, Tools en Gegevens |
@@ -79,11 +79,11 @@ Brouwplanner is een native iPhone-app die de Excel-brouwplanner V7F vervangt. Je
 | **Brouwproces** | Maischschema, metingen na koelen, water en volumes |
 | **Afwerking** | Gistingslog, bottelen, flesvoorraad en notities |
 
-Tik op een fasechip of gebruik **Vorige** en **Volgende** onderaan. De hero en de vier metric-kaarten blijven bovenaan staan. Alle invoervelden uit de eerdere versie zijn behouden; ze worden alleen in kleinere groepen getoond.
+Tik op een fasechip of gebruik **Vorige** en **Volgende** onderaan. In **Overzicht** tonen de hero en de metric-kaarten de belangrijkste waarden. Alle invoervelden uit de eerdere versie zijn behouden; ze worden alleen in kleinere groepen getoond.
 
 ### 1. Basisgegevens invullen
 
-Open in **Recept** de fase **Overzicht** en daarna de sectie **Bier en brouwdata**. Vul hier onder andere in:
+Open in **Bewerken** de fase **Overzicht** en daarna de sectie **Bier en brouwdata**. Vul hier onder andere in:
 
 - naam en type bier;
 - thuisbrouwerij;
@@ -107,6 +107,8 @@ In de fase **Overzicht** toont de sectie **Voorspelling** onder andere:
 - een visuele indicatie van de voorspelde bierkleur.
 
 Open **Water, volumes en rendement** voor de gedetailleerde berekeningen, zoals maischwater, spoelwater, verdamping, verliezen en minimaal ketelvolume.
+
+Tik op een metric-kaart met een info-icoon voor een korte betekenis en verdere uitleg.
 
 > **Controleer eerst, brouw daarna:** een ontbrekende of onlogische invoer kan meerdere voorspellingen tegelijk beïnvloeden.
 
@@ -152,6 +154,9 @@ Open **Brouwproces** voor metingen na koelen en **Afwerking** voor gisting en bo
 - **Metingen na koelen:** meeteenheid, gemeten waarde, volumes en beginwaarden.
 - **Giststarter:** startervolume, benodigde gist en instructies.
 - **Metingen na hoofdgisting:** eindmeting, refractometergegevens, vergistingsgraad en alcohol.
+- **Vergistingstrend:** SG en temperatuur vergelijken over 7 dagen, 30 dagen of alle metingen.
+- **Meting toevoegen:** een datum, SG en optionele temperatuur lokaal bij het recept bewaren.
+- **Opgeslagen metingen:** afzonderlijke metingen bekijken of via vegen verwijderen.
 - **Brouwlogboek op de brouwstaat:** data en temperaturen van de gistingsstappen.
 
 De app berekent afhankelijke waarden opnieuw zodra je een meting wijzigt.
@@ -172,19 +177,19 @@ Gebruik daarna:
 
 | Actie | Zo doe je het | Resultaat |
 |---|---|---|
-| **Nieuw brouwsel** | Tik in **Recepten** of **Recept** op **+** | Een nieuw recept wordt gemaakt en geopend |
+| **Nieuw brouwsel** | Tik in **Recepten** op **+** of **Nieuw brouwsel** | Een nieuw recept wordt gemaakt en geopend |
 | **Openen** | Tik op een recept in de lijst | De recepteditor opent met dat brouwsel |
 | **Dupliceren** | Houd een recept ingedrukt en kies **Dupliceer**, of veeg naar links | Een kopie met “kopie” in de naam wordt gemaakt |
 | **Verwijderen via Wijzig** | Tik linksboven op **Wijzig**, gebruik het verwijdericoon en bevestig | Het recept wordt definitief verwijderd |
 | **Verwijderen via contextmenu of vegen** | Houd het recept ingedrukt of veeg naar links, kies **Verwijder** en bevestig | Het recept wordt definitief verwijderd |
-| **Terug naar de lijst** | Tik in **Recept** linksboven op **Recepten** of rechtsboven op **Gereed** | Je keert terug naar **Recepten** |
+| **Terug naar de lijst** | Tik in **Bewerken** linksboven op **Recepten** | Je keert terug naar **Recepten** |
 
 De lijst is gesorteerd op recent gewijzigde brouwsels. Wijzigingen worden automatisch bewaard; een aparte opslaanknop is niet nodig.
 
 ### Toetsenbord en bevestigingsknoppen
 
 - Tik op **Gereed** rechtsboven het toetsenbord om het toetsenbord te sluiten. Bij scrollbare invoerschermen kun je het toetsenbord ook weg scrollen.
-- **Recepten** en **Gereed** brengen je van de recepteditor terug naar het overzicht.
+- Met **‹ Recepten** linksboven in **Bewerken** ga je terug naar het overzicht. **Gereed** onder een kalender sluit alleen die kalender.
 - Een catalogusdetail heeft linksboven **Catalogus** om terug te gaan.
 - Een formulier in een sheet heeft **Annuleer** links en **Bewaar** rechts.
 - Een verwijdervraag heeft altijd **Annuleer** en een rode **Verwijder**-knop.
@@ -274,7 +279,7 @@ Gebruik een komma of punt voor decimalen. Bij gist mag de temperatuur ook een be
 
 ### Eigen ingrediënten gebruiken en beheren
 
-Open in **Recept** de bijbehorende ingrediëntrij en kies de naam met **(eigen)** erachter:
+Open in **Bewerken** de bijbehorende ingrediëntrij en kies de naam met **(eigen)** erachter:
 
 - Bij mout en suiker worden opbrengst, kleur en vergistingscorrectie of vergistbaarheid naar de berekening gekopieerd.
 - Bij hop worden alfazuur, vorm en eigenschappen overgenomen.
@@ -294,7 +299,7 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 | **Tools → Eenheden omrekenen** | °F naar °C, gallons naar liters, lbs naar kg en oz naar gram |
 | **Tools → Verstijfseltemperaturen** | Richtwaarden voor gerst, tarwe, rogge, haver, maïs en rijst |
 | **Gegevens → Rekenkern** | Aantallen cellen, formules en named ranges; diagnostiek bij problemen |
-| **Gegevens → Oorspronkelijke cel-toelichtingen** | De toelichting bij afzonderlijke Excel-cellen |
+| **Gegevens → Oorspronkelijke cel-toelichtingen** | De toelichting bij afzonderlijke werkmapcellen |
 | **Gegevens → Invoervalidaties** | Invoervoorschriften en foutmeldingen uit de bronwerkmap |
 
 ## Gegevens, privacy en back-ups
@@ -303,7 +308,7 @@ Tik in de catalogus op een eigen ingrediënt voor **Wijzig ingrediënt** of **Ve
 
 - Recepten, metingen en eigen ingrediënten worden automatisch in de lokale opslag van de app bewaard.
 - Je hebt geen account nodig. De app bevat geen analyse- of advertentiediensten en geen cloudsynchronisatie.
-- Het oorspronkelijke Excel-bestand is tijdens normaal gebruik niet nodig.
+- De benodigde werkmapgegevens zitten al in de app.
 - Delen en printen gebeurt alleen wanneer jij daarvoor kiest.
 
 ### Back-ups
@@ -349,7 +354,7 @@ Met een gratis Apple-ontwikkelaarsprofiel verloopt de installatie meestal na **7
 
 Nee, voor recepten, berekeningen en de catalogus niet. AirPrint en delen kunnen wel een netwerk of een andere app gebruiken.
 
-**Heb ik het originele Excel-bestand nog nodig?**
+**Heb ik een apart bronbestand nog nodig?**
 
 Nee. De benodigde cellen, formules, tabellen en toelichtingen zitten in de app.
 
@@ -373,7 +378,7 @@ Alleen waar de app dat toestaat. Gebruik **Herstel formule of standaard** om een
 
 Nee. De app rekent en documenteert; hij leest geen sensoren uit en bestuurt geen apparaten.
 
-**Is dit een algemene Excel-vervanger?**
+**Is dit een algemene spreadsheet-vervanger?**
 
 Nee. De rekenkern is specifiek voor de meegeleverde brouwplanner V7F.
 
