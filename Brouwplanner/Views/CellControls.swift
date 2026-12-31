@@ -323,10 +323,12 @@ struct MetricCard: View {
     let title: String
     let value: String
     let color: Color
+    let cellKey: String
 
     init(_ title: String, _ key: String, model: AppModel, unit: String = "", multiplier: Double = 1, fractionDigits: Int = 1, color: Color = .accentColor) {
         self.title = title
         self.color = color
+        self.cellKey = key
         let value = model.engine.value(forKey: key)
         if case .number(let number) = value {
             let formatted = String(format: "%.\(fractionDigits)f", number * multiplier)
@@ -342,7 +344,7 @@ struct MetricCard: View {
             value: value,
             systemImage: "chart.bar.fill",
             color: color,
-            cellKey: key
+            cellKey: cellKey
         )
     }
 }
