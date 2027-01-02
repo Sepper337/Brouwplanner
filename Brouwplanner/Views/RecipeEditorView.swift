@@ -141,7 +141,7 @@ struct RecipeEditorView: View {
                         }
                     }
                     .brewScrollBackground()
-                    .brewContentFrame(maxWidth: BrewLayout.formContentWidth)
+                    .brewContentFrame(maxWidth: BrewLayout.editorContentWidth)
                     .scrollDismissesKeyboard(.interactively)
                     .keyboardDoneToolbar()
                     .id(selectedPhaseID)

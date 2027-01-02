@@ -80,7 +80,7 @@ Native WidgetKit-widgets in kleine en medium formaat met de receptnaam, bierstij
 
 ### BrewPhasePicker
 
-Horizontaal scrollbare chips met icoon en label. De actieve fase heeft een koperen vulling én een contrasterend label; kleur is niet de enige statusindicator.
+Op compact width horizontaal scrollbare chips met icoon en label; op regular width een adaptieve grid met dezelfde vier fasen. De actieve fase heeft een koperen vulling én een contrasterend label; kleur is niet de enige statusindicator.
 
 ### BrewButtonStyle
 
@@ -161,7 +161,7 @@ De app heeft zes bestemmingen: Recepten, Bewerken, **Checklist**, Brouwstaat, Ca
 - Semantische kleuren: groen voor geldig, amber voor aandacht, rood voor fouten en blauw voor informatie.
 - Kaartradius: 20 points; chips: capsule.
 - Standaardmarge: 16 points op compact width en 24 points op regular width; kaarttussenruimte: 12–16 points.
-- Content is gecentreerd en begrensd tot 1120 points; formulieren tot 960 points en leesbare tekst tot 760 points. Grids voegen alleen kolommen toe wanneer de gemeten breedte dat toelaat.
+- Content is gecentreerd en begrensd tot 1120 points; formulieren tot 960 points, de recepteditor tot 1120 points en leesbare tekst tot 760 points. Native adaptive grids voegen alleen kolommen toe wanneer de beschikbare breedte dat toelaat en begrenzen het maximum net vóór een extra kolom.
 - Acties: minimaal 44×44 points, primaire knoppen minimaal 48 points hoog.
 
 ## Toegankelijkheid

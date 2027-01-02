@@ -3,6 +3,7 @@ import SwiftUI
 enum BrewLayout {
     static let maximumContentWidth: CGFloat = 1120
     static let formContentWidth: CGFloat = 960
+    static let editorContentWidth: CGFloat = 1120
     static let readingContentWidth: CGFloat = 760
     static let visualContentWidth: CGFloat = 760
     static let wideVisualContentWidth: CGFloat = 900
@@ -56,13 +57,14 @@ enum BrewLayout {
         }
         return min(max(Int(floor(fittingColumns)), 1), maximumColumnCount)
     }
-}
 
-private struct BrewWidthPreferenceKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
+    static func maximumGridWidth(
+        minimumColumnWidth: CGFloat,
+        maximumColumnCount: Int,
+        spacing: CGFloat = gridSpacing
+    ) -> CGFloat {
+        let count = max(1, maximumColumnCount)
+        return CGFloat(count + 1) * minimumColumnWidth + CGFloat(count) * spacing - 1
     }
 }
 
@@ -75,7 +77,6 @@ struct BrewAdaptiveGrid<Content: View>: View {
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var availableWidth: CGFloat = 0
 
     init(
         minimumColumnWidth: CGFloat,
@@ -92,38 +93,80 @@ struct BrewAdaptiveGrid<Content: View>: View {
     }
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: spacing) {
-            content
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            GeometryReader { proxy in
-                Color.clear.preference(key: BrewWidthPreferenceKey.self, value: proxy.size.width)
+        if usesAdaptiveColumns {
+            LazyVGrid(columns: adaptiveColumns, spacing: spacing) {
+                content
             }
-        }
-        .onPreferenceChange(BrewWidthPreferenceKey.self) { width in
-            availableWidth = width
+            .frame(maxWidth: maximumWidth)
+            .frame(maxWidth: .infinity, alignment: .center)
+        } else {
+            LazyVGrid(columns: fixedColumns, spacing: spacing) {
+                content
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    private var columns: [GridItem] {
-        if BrewLayout.prefersSingleColumn(for: dynamicTypeSize) {
-            return [GridItem(.flexible())]
-        }
-        if horizontalSizeClass == .compact {
-            return Array(
-                repeating: GridItem(.flexible(), spacing: spacing),
-                count: max(1, compactColumnCount)
-            )
-        }
-        let adjustedMinimum = BrewLayout.minimumColumnWidth(minimumColumnWidth, for: dynamicTypeSize)
-        let count = BrewLayout.columnCount(
-            width: availableWidth,
+    private var usesAdaptiveColumns: Bool {
+        horizontalSizeClass == .regular && !BrewLayout.prefersSingleColumn(for: dynamicTypeSize)
+    }
+
+    private var adjustedMinimum: CGFloat {
+        BrewLayout.minimumColumnWidth(minimumColumnWidth, for: dynamicTypeSize)
+    }
+
+    private var maximumWidth: CGFloat {
+        BrewLayout.maximumGridWidth(
             minimumColumnWidth: adjustedMinimum,
-            maximumColumnCount: max(1, maximumColumnCount),
+            maximumColumnCount: maximumColumnCount,
             spacing: spacing
         )
+    }
+
+    private var adaptiveColumns: [GridItem] {
+        [GridItem(.adaptive(minimum: adjustedMinimum), spacing: spacing)]
+    }
+
+    private var fixedColumns: [GridItem] {
+        let count = BrewLayout.prefersSingleColumn(for: dynamicTypeSize) ? 1 : max(1, compactColumnCount)
         return Array(repeating: GridItem(.flexible(), spacing: spacing), count: count)
+    }
+}
+
+struct BrewFormGrid<Content: View>: View {
+    let minimumColumnWidth: CGFloat
+    let maximumColumnCount: Int
+    let spacing: CGFloat
+    let content: Content
+
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    init(
+        minimumColumnWidth: CGFloat = 320,
+        maximumColumnCount: Int = 2,
+        spacing: CGFloat = 12,
+        @ViewBuilder content: () -> Content
+    ) {
+        self.minimumColumnWidth = minimumColumnWidth
+        self.maximumColumnCount = maximumColumnCount
+        self.spacing = spacing
+        self.content = content()
+    }
+
+    var body: some View {
+        if horizontalSizeClass == .regular && !BrewLayout.prefersSingleColumn(for: dynamicTypeSize) {
+            BrewAdaptiveGrid(
+                minimumColumnWidth: minimumColumnWidth,
+                maximumColumnCount: maximumColumnCount,
+                compactColumnCount: 1,
+                spacing: spacing
+            ) {
+                content
+            }
+        } else {
+            content
+        }
     }
 }
 

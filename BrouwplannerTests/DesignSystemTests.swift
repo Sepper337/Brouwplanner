@@ -56,6 +56,10 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertEqual(BrewLayout.columnCount(width: 640, minimumColumnWidth: 280, maximumColumnCount: 3, spacing: 16), 2)
         XCTAssertEqual(BrewLayout.columnCount(width: 1200, minimumColumnWidth: 280, maximumColumnCount: 3, spacing: 16), 3)
         XCTAssertEqual(BrewLayout.columnCount(width: 1200, minimumColumnWidth: 280, maximumColumnCount: 2, spacing: 16), 2)
+        let cappedWidth = BrewLayout.maximumGridWidth(minimumColumnWidth: 280, maximumColumnCount: 3, spacing: 16)
+        XCTAssertEqual(cappedWidth, 1167, accuracy: 0.0001)
+        XCTAssertEqual(BrewLayout.columnCount(width: cappedWidth, minimumColumnWidth: 280, maximumColumnCount: 10, spacing: 16), 3)
+        XCTAssertEqual(BrewLayout.columnCount(width: cappedWidth + 1, minimumColumnWidth: 280, maximumColumnCount: 10, spacing: 16), 4)
     }
 
     func testAdaptiveColumnCountFailsClosedForInvalidValues() {

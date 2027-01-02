@@ -20,14 +20,17 @@ De layout volgt Apple’s richtlijn om **size classes en beschikbare ruimte** te
 | Pagina-padding | 16 pt | 24 pt |
 | Maximale algemene contentbreedte | 1120 pt | 1120 pt |
 | Maximale formulierbreedte | 960 pt | 960 pt |
+| Maximale editorbreedte | 1120 pt | 1120 pt |
 | Maximale leesbreedte | 760 pt | 760 pt |
 | Maximale visualbreedte | 760 pt | 900 pt |
 
-`BrewAdaptiveGrid` meet de beschikbare breedte en kiest daarna het aantal kolommen. De minimale kolombreedte en het maximum verschillen per inhoud: metric-kaarten, cataloguskaarten, checklistfasen, acties en omrekeners krijgen alleen extra kolommen wanneer ze voldoende ruimte hebben. Op compact width blijft de bestaande compacte presentatie behouden; waar twee metric-kaarten naast elkaar passen, blijven dat er twee.
+`BrewAdaptiveGrid` gebruikt native `.adaptive`-gridtracks voor de werkelijk beschikbare breedte. Een breedtecap net vóór de drempel voor een extra kolom begrenst het maximum, terwijl bestaande kolommen mogen verbreden. Er is geen meetstate of preference-feedback meer nodig. De minimale kolombreedte en het maximum verschillen per inhoud: metric-kaarten, cataloguskaarten, checklistfasen, acties en omrekeners krijgen alleen extra kolommen wanneer ze voldoende ruimte hebben. Op compact width blijft de bestaande compacte presentatie behouden; waar twee metric-kaarten naast elkaar passen, blijven dat er twee.
 
-Bij grote Dynamic Type-stappen worden kolommen bewust verminderd. Vanaf `.xxxLarge` en bij accessibility-groottes gebruikt de grid één kolom. `BrewAccessibilityStack` wisselt horizontale acties en converterrijen naar een verticale stapel. De visuals krijgen op regular width meer breedte en hoogte, maar behouden hun tekstuele alternatieven en exacte waarden. De brouwdag gebruikt tijdlijn en acties alleen naast elkaar vanaf 760 points beschikbare breedte; smallere regular-width vensters stapelen ze."
+`BrewFormGrid` zet korte invoervelden, berekende waarden en disclosure-groepen op regular width in maximaal twee kolommen. Lange tekstblokken, notities en smaakvisuals behouden de volle breedte. De editor mag daarmee 1120 points breed worden; andere formulieren blijven begrensd tot 960 points. Checklistfasen gebruiken afhankelijk van de breedte twee of drie kolommen.
 
-Receptlijsten en lange formulieren blijven bewust overwegend één kolom: dat behoudt de bestaande veeg- en bewerkacties, veldvolgorde en invoervelden. De extra ruimte wordt gebruikt voor de zijbalk, metric- en catalogusgrids, checklistfasen, brouwdagacties, omrekeners en grotere visuals, niet voor onleesbaar brede tekstregels.
+Bij grote Dynamic Type-stappen worden kolommen bewust verminderd. Vanaf `.xxxLarge` en bij accessibility-groottes gebruikt de grid één kolom. `BrewAccessibilityStack` wisselt horizontale acties en converterrijen naar een verticale stapel. De visuals krijgen op regular width meer breedte en hoogte, maar behouden hun tekstuele alternatieven en exacte waarden. De brouwdag gebruikt tijdlijn en acties alleen naast elkaar vanaf 760 points beschikbare breedte; smallere regular-width vensters stapelen ze.
+
+Receptkaarten behouden hun lijstpresentatie voor veeg- en bewerkacties. Lange editorsecties gebruiken de extra ruimte juist voor korte velden en disclosure-groepen naast elkaar, zonder lange tekstregels onleesbaar breed te maken. De extra ruimte wordt verder gebruikt voor de zijbalk, metric- en catalogusgrids, checklistfasen, brouwdagacties, omrekeners en grotere visuals.
 
 ## Navigatie en systeemintegratie
 
@@ -63,4 +66,4 @@ De bestaande semantische kleuren, lichte/donkere modus, Reduce Motion-afhandelin
 - [Typography — Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/typography)
 - [NavigationSplitView — Apple Developer Documentation](https://developer.apple.com/documentation/swiftui/navigationsplitview)
 
-De definitieve acceptatie vereist nog een Xcode-build en visuele validatie op zowel een iPhone- als een iPad-bestemming.
+Head `1b8b857` is op de Mac met 61 geslaagde tests op zowel iPhone als iPad gevalideerd. De daaropvolgende ruimteoptimalisatie voor grids, editorvelden en checklistfasen vereist een nieuwe build en visuele validatie op beide bestemmingen.

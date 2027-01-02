@@ -12,7 +12,7 @@ Bekijk de [nieuwe designmock-ups en het designsysteem](Design/DESIGN.md), het [a
 
 - Meerdere recepten met automatisch lokale opslag, dupliceren en zichtbaar verwijderen via Wijzig, een contextmenu of veegacties.
 - Een koperen en marineblauwe interface met lichte/donkere modus, hero-metrics en vier receptfasen om lange formulieren op te delen.
-- Adaptieve navigatie volgens size classes: zes tabs op compact width en een native zijbalk op regular width. Brede schermen gebruiken responsieve grids, grotere visuals en multitasking zonder functionaliteit te verlieren.
+- Adaptieve navigatie volgens size classes: zes tabs op compact width en een native zijbalk op regular width. Brede schermen gebruiken responsieve grids, korte editorvelden en checklistfasen in kolommen, grotere visuals en multitasking zonder functionaliteit te verliezen.
 - Een procestijdlijn van maischen tot bottelen en een adaptieve brouwdagmodus met corrigeerbare, lokaal bewaarde stapvoortgang per recept.
 - Een aparte tab **Checklist** en een uitklapbare checklist in **Brouwproces** met 61 brouwtaken in zes fasen, vijf werkkolommen en lokale voortgang per recept.
 - Native kleine en medium beginschermwidgets met lokale app-group-gegevens en deep links naar Bewerken, Brouwdag en Brouwstaat.

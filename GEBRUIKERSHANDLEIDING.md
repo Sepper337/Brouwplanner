@@ -73,7 +73,7 @@ Brouwplanner is een native iPhone- en iPad-app voor je recept- en brouwberekenin
 
 Op een compact scherm, zoals een iPhone of een smalle Split View, gebruik je de zes tabs onderaan. Op een regular-width scherm, zoals een brede iPad-weergave, verschijnen dezelfde zes bestemmingen in de zijbalk links. De selectie blijft zichtbaar wanneer je van bestemming wisselt.
 
-De app gebruikt de extra ruimte voor extra metric- en cataloguskolommen, checklistfasen naast elkaar, een tweekoloms brouwdagweergave wanneer de breedte dat toelaat en grotere smaakvisuals. Lange formulieren en receptlijsten blijven goed leesbaar in één kolom. Rotatie, Split View en Slide Over worden ondersteund; bij grote lettergroottes wordt het aantal kolommen verminderd en worden horizontale acties gestapeld.
+De app gebruikt de extra ruimte voor extra metric- en cataloguskolommen, checklistfasen naast elkaar, korte editorvelden en disclosure-groepen in kolommen, een tweekoloms brouwdagweergave wanneer de breedte dat toelaat en grotere smaakvisuals. Lange tekstblokken, notities en receptlijsten blijven goed leesbaar over de volle breedte of in één kolom. Rotatie, Split View en Slide Over worden ondersteund; bij grote lettergroottes wordt het aantal kolommen verminderd en worden horizontale acties gestapeld.
 
 ## Een brouwsel van begin tot eind
 

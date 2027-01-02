@@ -44,7 +44,7 @@ struct BrewChecklistContent: View {
     var body: some View {
         BrewAdaptiveGrid(
             minimumColumnWidth: 360,
-            maximumColumnCount: 2,
+            maximumColumnCount: 3,
             compactColumnCount: 1
         ) {
             ForEach(BrewChecklistPhase.allCases) { phase in
