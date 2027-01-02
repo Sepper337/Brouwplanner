@@ -1,6 +1,12 @@
 import Foundation
 
 struct RecipeStore {
+    enum LoadError: Error {
+        case invalidFermentationMeasurements
+        case invalidBrewDayProgress
+        case invalidBrewChecklistProgress
+    }
+
     let fileURL: URL
     static let maximumBytes = 25 * 1024 * 1024
 
@@ -25,7 +31,27 @@ struct RecipeStore {
         decoder.dateDecodingStrategy = .custom { decoder in
             try StorageDateCoder.decode(from: decoder)
         }
-        return try decoder.decode([Recipe].self, from: data)
+        let recipes = try decoder.decode([Recipe].self, from: data)
+        guard recipes.allSatisfy({ recipe in
+            recipe.fermentationMeasurements.count <= Recipe.maximumFermentationMeasurements &&
+            recipe.fermentationMeasurements.allSatisfy(\.isValid)
+        }) else {
+            throw LoadError.invalidFermentationMeasurements
+        }
+        guard recipes.allSatisfy({ recipe in
+            recipe.completedBrewDayStepIDs.count <= Recipe.maximumBrewDaySteps &&
+            recipe.completedBrewDayStepIDs.allSatisfy { !$0.isEmpty }
+        }) else {
+            throw LoadError.invalidBrewDayProgress
+        }
+        guard recipes.allSatisfy({ recipe in
+            recipe.completedBrewChecklistItemIDs.count <= Recipe.maximumBrewChecklistItems &&
+            Set(recipe.completedBrewChecklistItemIDs).count == recipe.completedBrewChecklistItemIDs.count &&
+            recipe.completedBrewChecklistItemIDs.allSatisfy { BrewChecklistCatalog.itemIDs.contains($0) }
+        }) else {
+            throw LoadError.invalidBrewChecklistProgress
+        }
+        return recipes
     }
 
     func save(_ recipes: [Recipe]) throws {

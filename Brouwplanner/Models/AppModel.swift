@@ -1,8 +1,55 @@
 import SwiftUI
 
+enum DecimalInput {
+    static func normalized(_ text: String) -> String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+    }
+
+    static func number(_ text: String) -> Double? {
+        var value = normalized(text)
+        guard value.contains(where: { $0.isNumber }) else {
+            return nil
+        }
+        if value.hasPrefix("-.") {
+            value = "-0" + String(value.dropFirst())
+        } else if value.hasPrefix("+.") {
+            value = "+0" + String(value.dropFirst())
+        } else if value.hasPrefix(".") {
+            value = "0" + value
+        }
+        if value.hasSuffix(".") {
+            value += "0"
+        }
+        guard let number = Double(value), number.isFinite else {
+            return nil
+        }
+        return number
+    }
+
+    static func isIncomplete(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed == "-" || trimmed == "+" {
+            return true
+        }
+        guard let last = trimmed.last, last == "." || last == "," else {
+            return false
+        }
+        let prefix = String(trimmed.dropLast())
+        if prefix.isEmpty || prefix == "-" || prefix == "+" {
+            return true
+        }
+        guard !prefix.contains(".") && !prefix.contains(",") else {
+            return false
+        }
+        return number(prefix) != nil
+    }
+}
+
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case recipes
     case recipe
+    case checklist
     case brewSheet
     case catalog
     case help
@@ -16,7 +63,9 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .recipes:
             return "Recepten"
         case .recipe:
-            return "Recept"
+            return "Bewerken"
+        case .checklist:
+            return "Checklist"
         case .brewSheet:
             return "Brouwstaat"
         case .catalog:
@@ -32,6 +81,8 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
             return "books.vertical"
         case .recipe:
             return "slider.horizontal.3"
+        case .checklist:
+            return "checklist"
         case .brewSheet:
             return "printer"
         case .catalog:
@@ -49,6 +100,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var catalog: IngredientCatalog
     @Published var selectedRecipeID: Recipe.ID? = nil
     @Published var selectedTab: AppTab = .recipes
+    @Published var isBrewDayModePresented = false
     @Published private(set) var saveError: String? = nil
     @Published private(set) var loadError: String? = nil
     @Published var validationMessage: String? = nil
@@ -56,8 +108,10 @@ final class AppModel: ObservableObject {
     let engine: WorkbookEngine
     private let store: RecipeStore
     private let ingredientStore: CustomIngredientStore
+    private let widgetSnapshotStore: WidgetSnapshotStore?
     private var canModifyRecipes = false
     private var canModifyIngredients = false
+    private var decimalDrafts: [String: String] = [:]
 
     var maltOptions: [PickerOption] {
         ingredientOptions(for: .malt)
@@ -91,13 +145,30 @@ final class AppModel: ObservableObject {
         selectedRecipe != nil
     }
 
+    var completedBrewChecklistItemIDs: Set<String> {
+        Set(selectedRecipe?.completedBrewChecklistItemIDs ?? [])
+    }
+
+    var brewChecklistCompletedCount: Int {
+        BrewChecklistCatalog.completedCount(completedIDs: completedBrewChecklistItemIDs)
+    }
+
+    var brewChecklistProgress: Double {
+        guard !BrewChecklistCatalog.items.isEmpty else {
+            return 0
+        }
+        return Double(brewChecklistCompletedCount) / Double(BrewChecklistCatalog.items.count)
+    }
+
     init(
         store: RecipeStore = RecipeStore(),
         engine: WorkbookEngine? = nil,
-        ingredientStore: CustomIngredientStore = CustomIngredientStore()
+        ingredientStore: CustomIngredientStore = CustomIngredientStore(),
+        widgetSnapshotStore: WidgetSnapshotStore? = nil
     ) {
         self.store = store
         self.ingredientStore = ingredientStore
+        self.widgetSnapshotStore = widgetSnapshotStore
         var initialLoadError: String?
         let resolvedEngine: WorkbookEngine
         if let engine {
@@ -137,26 +208,33 @@ final class AppModel: ObservableObject {
         loadError = initialLoadError
         catalog = IngredientCatalog(engine: resolvedEngine, customIngredients: loadedIngredients)
         resolvedEngine.reset(with: loadedRecipes.first?.cells ?? [:])
+        saveWidgetSnapshot()
     }
 
     func createRecipe() {
         guard requireRecipeMutation() else {
             return
         }
-        let recipe = Recipe(cells: [CellKey.planner("A1"): .string("Nieuw brouwsel")])
+        let recipe = Recipe(cells: [
+            CellKey.planner("A1"): .string("Nieuw brouwsel"),
+            CellKey.brewTable("B2"): .string("Purple Hops"),
+        ])
         recipes.insert(recipe, at: 0)
         selectRecipe(recipe.id)
         persist()
     }
 
     func selectRecipe(_ id: Recipe.ID, showEditor: Bool = true) {
+        let recipe = recipes.first { $0.id == id }
+        decimalDrafts.removeAll()
+        engine.reset(with: recipe?.cells ?? [:])
         selectedRecipeID = id
-        engine.reset(with: selectedRecipe?.cells ?? [:])
         validationMessage = nil
         if showEditor {
             selectedTab = .recipe
         }
         objectWillChange.send()
+        saveWidgetSnapshot()
     }
 
     func duplicateRecipe(_ id: Recipe.ID) {
@@ -168,7 +246,14 @@ final class AppModel: ObservableObject {
         }
         var cells = recipe.cells
         cells[CellKey.planner("A1")] = .string("\(recipe.name) kopie")
-        let copy = Recipe(cells: cells)
+        let measurements = recipe.fermentationMeasurements.map {
+            FermentationMeasurement(
+                date: $0.date,
+                specificGravity: $0.specificGravity,
+                temperature: $0.temperature
+            )
+        }
+        let copy = Recipe(cells: cells, fermentationMeasurements: measurements)
         recipes.insert(copy, at: 0)
         selectRecipe(copy.id)
         persist()
@@ -181,10 +266,148 @@ final class AppModel: ObservableObject {
         recipes.removeAll { $0.id == id }
         if selectedRecipeID == id {
             selectedRecipeID = recipes.first?.id
+            decimalDrafts.removeAll()
             engine.reset(with: selectedRecipe?.cells ?? [:])
         }
         persist()
         objectWillChange.send()
+    }
+
+    func showBrewDayMode() {
+        guard hasSelectedRecipe else {
+            selectedTab = .recipes
+            return
+        }
+        isBrewDayModePresented = true
+    }
+
+    func toggleBrewDayStep(_ id: String) {
+        guard requireRecipeMutation(), !id.isEmpty, let recipeID = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == recipeID }) else {
+            return
+        }
+        if updatedRecipes[index].completedBrewDayStepIDs.contains(id) {
+            updatedRecipes[index].completedBrewDayStepIDs.removeAll { $0 == id }
+        } else {
+            guard updatedRecipes[index].completedBrewDayStepIDs.count < Recipe.maximumBrewDaySteps else {
+                validationMessage = "De brouwdagvoortgang is te groot om op te slaan."
+                return
+            }
+            updatedRecipes[index].completedBrewDayStepIDs.append(id)
+        }
+        updatedRecipes[index].updatedAt = Date()
+        recipes = updatedRecipes
+        objectWillChange.send()
+        persist()
+    }
+
+    func toggleBrewChecklistItem(_ id: String) {
+        guard requireRecipeMutation(), BrewChecklistCatalog.itemIDs.contains(id), let recipeID = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == recipeID }) else {
+            return
+        }
+        if updatedRecipes[index].completedBrewChecklistItemIDs.contains(id) {
+            updatedRecipes[index].completedBrewChecklistItemIDs.removeAll { $0 == id }
+        } else {
+            guard updatedRecipes[index].completedBrewChecklistItemIDs.count < Recipe.maximumBrewChecklistItems else {
+                validationMessage = "De brouwchecklist is te groot om op te slaan."
+                return
+            }
+            updatedRecipes[index].completedBrewChecklistItemIDs.append(id)
+        }
+        updatedRecipes[index].updatedAt = Date()
+        recipes = updatedRecipes
+        objectWillChange.send()
+        persist()
+    }
+
+    func open(url: URL) {
+        guard url.scheme == "brouwplanner" else {
+            return
+        }
+        switch url.host {
+        case "brouwdag":
+            showBrewDayMode()
+        case "brouwstaat":
+            selectedTab = .brewSheet
+        case "bewerken":
+            selectedTab = hasSelectedRecipe ? .recipe : .recipes
+        case "checklist":
+            selectedTab = .checklist
+        default:
+            selectedTab = .recipes
+        }
+        objectWillChange.send()
+    }
+
+    @discardableResult
+    func addFermentationMeasurement(date: Date, sgText: String, temperatureText: String) -> Bool {
+        guard requireRecipeMutation(), let recipeID = selectedRecipeID else {
+            return false
+        }
+        let normalizedSG = sgText.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        guard let specificGravity = Double(normalizedSG),
+              specificGravity.isFinite,
+              (0.5...2.0).contains(specificGravity),
+              date.timeIntervalSince1970.isFinite else {
+            validationMessage = "Voer een geldige SG tussen 0,500 en 2,000 en een geldige meetdatum in."
+            return false
+        }
+
+        let normalizedTemperature = temperatureText.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+        var temperature: Double?
+        if !normalizedTemperature.isEmpty {
+            guard let parsedTemperature = Double(normalizedTemperature),
+                  parsedTemperature.isFinite,
+                  (-20...80).contains(parsedTemperature) else {
+                validationMessage = "Voer een geldige temperatuur tussen -20 en 80 °C in, of laat het veld leeg."
+                return false
+            }
+            temperature = parsedTemperature
+        }
+
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == recipeID }) else {
+            return false
+        }
+        guard updatedRecipes[index].fermentationMeasurements.count < Recipe.maximumFermentationMeasurements else {
+            validationMessage = "Een recept kan maximaal \(Recipe.maximumFermentationMeasurements) vergistingsmetingen bevatten."
+            return false
+        }
+        updatedRecipes[index].fermentationMeasurements.append(
+            FermentationMeasurement(date: date, specificGravity: specificGravity, temperature: temperature)
+        )
+        updatedRecipes[index].fermentationMeasurements.sort { $0.date < $1.date }
+        updatedRecipes[index].updatedAt = Date()
+        recipes = updatedRecipes
+        validationMessage = nil
+        objectWillChange.send()
+        persist()
+        return true
+    }
+
+    func deleteFermentationMeasurement(_ id: FermentationMeasurement.ID) {
+        guard requireRecipeMutation(), let recipeID = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let recipeIndex = updatedRecipes.firstIndex(where: { $0.id == recipeID }),
+              let measurementIndex = updatedRecipes[recipeIndex].fermentationMeasurements.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+        updatedRecipes[recipeIndex].fermentationMeasurements.remove(at: measurementIndex)
+        updatedRecipes[recipeIndex].updatedAt = Date()
+        recipes = updatedRecipes
+        objectWillChange.send()
+        persist()
     }
 
     @discardableResult
@@ -256,6 +479,10 @@ final class AppModel: ObservableObject {
         updateCells([(key, value)])
     }
 
+    private func updateDecimalCell(_ key: String, _ value: StoredValue?, text: String) {
+        updateCells([(key, value)], draftKey: key, draftText: text)
+    }
+
     func resetCell(_ key: String) {
         if isCustomIngredientProperty(key), let nameKey = ingredientNameKey(forPropertyKey: key) {
             selectIngredient(named: engine.value(forKey: nameKey).textValue, forKey: nameKey)
@@ -282,21 +509,25 @@ final class AppModel: ObservableObject {
 
     func numberBinding(forKey key: String) -> Binding<String> {
         Binding(
-            get: { self.engine.displayString(forKey: key) },
+            get: { self.decimalDrafts[key] ?? self.engine.displayString(forKey: key) },
             set: { text in
                 let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if trimmed.isEmpty {
                     self.validationMessage = nil
-                    self.updateCell(key, .empty)
+                    self.updateDecimalCell(key, .empty, text: text)
                     return
                 }
-                let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                if let number = Double(normalized), number.isFinite {
+                if DecimalInput.isIncomplete(trimmed) {
                     self.validationMessage = nil
-                    self.updateCell(key, .number(number))
+                    self.updateDecimalCell(key, .string(text), text: text)
+                    return
+                }
+                if let number = DecimalInput.number(trimmed) {
+                    self.validationMessage = nil
+                    self.updateDecimalCell(key, .number(number), text: text)
                 } else {
                     self.validationMessage = "Voer een geldig getal in voor \(key)."
-                    self.updateCell(key, .string(text))
+                    self.updateDecimalCell(key, .string(text), text: text)
                 }
             }
         )
@@ -304,18 +535,21 @@ final class AppModel: ObservableObject {
 
     func flexibleBinding(forKey key: String) -> Binding<String> {
         Binding(
-            get: { self.engine.displayString(forKey: key) },
+            get: { self.decimalDrafts[key] ?? self.engine.displayString(forKey: key) },
             set: { text in
                 let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if trimmed.isEmpty {
-                    self.updateCell(key, .empty)
+                    self.updateDecimalCell(key, .empty, text: text)
                     return
                 }
-                let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                if let number = Double(normalized), number.isFinite {
-                    self.updateCell(key, .number(number))
+                if DecimalInput.isIncomplete(trimmed) {
+                    self.updateDecimalCell(key, .string(text), text: text)
+                    return
+                }
+                if let number = DecimalInput.number(trimmed) {
+                    self.updateDecimalCell(key, .number(number), text: text)
                 } else {
-                    self.updateCell(key, .string(text))
+                    self.updateDecimalCell(key, .string(text), text: text)
                 }
             }
         )
@@ -324,24 +558,35 @@ final class AppModel: ObservableObject {
     func percentageBinding(forKey key: String) -> Binding<String> {
         Binding(
             get: {
+                if let draft = self.decimalDrafts[key] {
+                    return draft
+                }
+                let displayed = self.engine.displayString(forKey: key)
+                if DecimalInput.isIncomplete(displayed) {
+                    return displayed
+                }
                 guard let number = self.engine.double(forKey: key) else {
-                    return self.engine.displayString(forKey: key)
+                    return displayed
                 }
                 return ExcelValue.formatNumber(number * 100)
             },
             set: { text in
                 let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if trimmed.isEmpty {
-                    self.updateCell(key, .empty)
+                    self.updateDecimalCell(key, .empty, text: text)
                     return
                 }
-                let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                guard let number = Double(normalized), number.isFinite else {
+                if DecimalInput.isIncomplete(trimmed) {
+                    self.validationMessage = nil
+                    self.updateDecimalCell(key, .string(text), text: text)
+                    return
+                }
+                guard let number = DecimalInput.number(trimmed) else {
                     self.validationMessage = "Voer een geldig percentage in voor \(key)."
                     return
                 }
                 self.validationMessage = nil
-                self.updateCell(key, .number(number / 100))
+                self.updateDecimalCell(key, .number(number / 100), text: text)
             }
         )
     }
@@ -356,12 +601,17 @@ final class AppModel: ObservableObject {
     func dateBinding(forKey key: String) -> Binding<Date> {
         Binding(
             get: { self.date(forKey: key) ?? Date() },
-            set: { self.updateCell(key, .number(Self.excelSerial(for: $0))) }
+            set: {
+                let day = Calendar.current.startOfDay(for: $0)
+                self.updateCell(key, .number(Self.excelSerial(for: day)))
+            }
         )
     }
 
     func date(forKey key: String) -> Date? {
-        guard let serial = engine.double(forKey: key) else {
+        let value = engine.value(forKey: key)
+        guard !value.textValue.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              let serial = value.doubleValue else {
             return nil
         }
         return Date(timeInterval: serial * 86_400, since: Self.excelEpoch)
@@ -570,17 +820,32 @@ final class AppModel: ObservableObject {
         return true
     }
 
-    private func updateCells(_ updates: [(String, StoredValue?)]) {
+    private func updateCells(
+        _ updates: [(String, StoredValue?)],
+        draftKey: String? = nil,
+        draftText: String? = nil
+    ) {
         guard requireRecipeMutation() else {
             return
         }
-        guard let id = selectedRecipeID, let index = recipes.firstIndex(where: { $0.id == id }) else {
+        guard let id = selectedRecipeID else {
+            return
+        }
+        var updatedRecipes = recipes
+        guard let index = updatedRecipes.firstIndex(where: { $0.id == id }) else {
             return
         }
         for (key, value) in updates {
-            recipes[index].set(value, forKey: key)
+            updatedRecipes[index].set(value, forKey: key)
+            if key != draftKey {
+                decimalDrafts.removeValue(forKey: key)
+            }
         }
-        engine.reset(with: recipes[index].cells)
+        if let draftKey, let draftText {
+            decimalDrafts[draftKey] = draftText
+        }
+        engine.reset(with: updatedRecipes[index].cells)
+        recipes = updatedRecipes
         objectWillChange.send()
         persist()
     }
@@ -595,6 +860,44 @@ final class AppModel: ObservableObject {
         } catch {
             saveError = "Opslaan is mislukt: \(error.localizedDescription)"
         }
+        saveWidgetSnapshot()
+    }
+
+    private func saveWidgetSnapshot() {
+        guard let widgetSnapshotStore else {
+            return
+        }
+        guard let recipe = selectedRecipe else {
+            widgetSnapshotStore.clear()
+            return
+        }
+        let style = engine.displayString(forKey: CellKey.planner("A2"))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        let snapshot = WidgetSnapshot(
+            recipeName: recipe.name,
+            style: style.isEmpty ? "Eigen recept" : style,
+            volume: widgetMetric(CellKey.planner("B3"), unit: "L"),
+            beginSG: widgetMetric(CellKey.planner("K12"), multiplier: 0.001, digits: 3),
+            bitterness: widgetMetric(CellKey.planner("F43"), unit: "IBU"),
+            color: widgetMetric(CellKey.planner("F26"), unit: "EBC"),
+            updatedAt: recipe.updatedAt
+        )
+        try? widgetSnapshotStore.save(snapshot)
+    }
+
+    private func widgetMetric(
+        _ key: String,
+        multiplier: Double = 1,
+        digits: Int = 1,
+        unit: String = ""
+    ) -> String {
+        let value = engine.value(forKey: key)
+        if case .number(let number) = value, number.isFinite {
+            let formatted = String(format: "%.\(digits)f", number * multiplier)
+            return unit.isEmpty ? formatted : "\(formatted) \(unit)"
+        }
+        let text = value.displayText
+        return unit.isEmpty || text.isEmpty ? text : "\(text) \(unit)"
     }
 
     private static let hopPropertyCells = [

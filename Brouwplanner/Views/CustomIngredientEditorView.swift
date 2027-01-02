@@ -28,14 +28,28 @@ struct CustomIngredientEditorView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    BrewCard {
+                        BrewSectionHeader(
+                            isEditing ? "Wijzig je ingrediënt" : "Nieuw eigen ingrediënt",
+                            subtitle: "Eigenschappen worden lokaal bewaard",
+                            systemImage: "leaf.fill",
+                            color: BrewTheme.green
+                        )
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                }
+
                 Section("Ingrediënt") {
                     TextField("Naam", text: $name)
-                        .textInputAutocapitalization(.words)
+                        .textInputAutocapitalization(.sentences)
                     Picker("Categorie", selection: categoryBinding) {
                         ForEach(CustomIngredientCategory.allCases) { category in
                             Text(category.title).tag(category)
                         }
                     }
+                    .pickerStyle(.menu)
                 }
 
                 Section {
@@ -61,6 +75,8 @@ struct CustomIngredientEditorView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+            .brewScrollBackground()
+            .brewContentFrame(maxWidth: BrewLayout.formContentWidth)
             .scrollDismissesKeyboard(.interactively)
             .keyboardDoneToolbar()
             .navigationTitle(isEditing ? "Wijzig ingrediënt" : "Nieuw ingrediënt")
@@ -133,6 +149,7 @@ struct CustomIngredientEditorView: View {
                     Text(option.title).tag(option.value)
                 }
             }
+            .pickerStyle(.menu)
         } else if key.isMultiline {
             VStack(alignment: .leading, spacing: 6) {
                 Text(label(for: key))
@@ -140,13 +157,15 @@ struct CustomIngredientEditorView: View {
                     .foregroundStyle(.secondary)
                 TextField(key.placeholder, text: valueBinding(for: key), axis: .vertical)
                     .lineLimit(3...6)
+                    .textInputAutocapitalization(.sentences)
             }
         } else {
             LabeledContent(label(for: key)) {
                 TextField(key.placeholder, text: valueBinding(for: key))
-                    .keyboardType(key.isNumeric ? .decimalPad : .default)
+                    .keyboardType(key.isNumeric ? .numbersAndPunctuation : .default)
                     .multilineTextAlignment(.trailing)
                     .autocorrectionDisabled()
+                    .textInputAutocapitalization(key.isNumeric ? .never : .sentences)
                     .frame(minWidth: 120)
             }
         }

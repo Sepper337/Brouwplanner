@@ -5,6 +5,9 @@
          <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
             <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "3CF92D32E5C5A22CDC3CB9A1" BuildableName = "Brouwplanner.app" BlueprintName = "Brouwplanner" ReferencedContainer = "container:Brouwplanner.xcodeproj"/>
          </BuildActionEntry>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "84BA07F25CCD0B55B0A773A8" BuildableName = "BrouwplannerWidgets.appex" BlueprintName = "BrouwplannerWidgets" ReferencedContainer = "container:Brouwplanner.xcodeproj"/>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">

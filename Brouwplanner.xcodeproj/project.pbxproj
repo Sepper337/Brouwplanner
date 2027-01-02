@@ -14,6 +14,9 @@
 		126D277C39058E67617D6E95 = {isa = PBXBuildFile; fileRef = FF92A997ACE6EC3C2B7D8FB0; };
 		9209F381D55F69DC67D19B1E = {isa = PBXBuildFile; fileRef = 3A4710FAD3FD6FDF49423100; };
 		C60FF2B7C7A29801944E059D = {isa = PBXBuildFile; fileRef = D23A21584ABC57BEC27FECD9; };
+		BF8E40FEE6AF26EE9A1686F7 = {isa = PBXBuildFile; fileRef = 6A2E99B7C8DCF05671176CE8; };
+		B6CDC7AA45BEACF76EA3BF6B = {isa = PBXBuildFile; fileRef = 87E15145342128ADE7E40589; };
+		AAC1804191B1770FE4AFA7FD = {isa = PBXBuildFile; fileRef = 2BFE326508DADF33B321DE28; };
 		FC8F1ACF892AEB84445AFD70 = {isa = PBXBuildFile; fileRef = 09FA7DAA7CDEF3ED0339B8CB; };
 		5A5D1B557FB469A33CB100DB = {isa = PBXBuildFile; fileRef = C7A2528DE5DDDC62E7117995; };
 		A14C93EEB14493776551AD9A = {isa = PBXBuildFile; fileRef = 6CC89804F59B9602E35C5765; };
@@ -24,30 +27,48 @@
 		A02F2E1ADAB51FADD6B9BA64 = {isa = PBXBuildFile; fileRef = 1E7598BB490C15B2F060A178; };
 		AB3468B2186C715D4967F5A8 = {isa = PBXBuildFile; fileRef = B09BF78A379F644EF4EE7FBC; };
 		5B68CFC642C7A47E60BE4F67 = {isa = PBXBuildFile; fileRef = CCABED73E0684DBF0B973E86; };
+		968C338807A3F94678CDC2D3 = {isa = PBXBuildFile; fileRef = 6FFDC6F9002A0767D88A325C; };
+		EA6308A516405C292A8A7C71 = {isa = PBXBuildFile; fileRef = C598E88D72F515A6BF8CEF1E; };
+		0EFB3D092EDC4BA424EF2568 = {isa = PBXBuildFile; fileRef = 126962CF43A762DED4BFC14F; };
+		01395B2FFA387DB465C81CA6 = {isa = PBXBuildFile; fileRef = 27B7098C5CBB49CEEABEE21E; };
+		8D76F26C463827252BBEB729 = {isa = PBXBuildFile; fileRef = 903967CFF7CDA84FCF611943; };
+		355251F31CC1A75A76DEA3ED = {isa = PBXBuildFile; fileRef = 310DF0112DEA1F9126577456; };
 		7B35994AE5DC133BEC6C4CA1 = {isa = PBXBuildFile; fileRef = 370945FAB552ECECA9261985; };
+		6D82EA3DA519A26C740C67DF = {isa = PBXBuildFile; fileRef = 170C7ED4A3907A85282328E7; };
 		6408DE9F0B7A2B7FC0A80FC6 = {isa = PBXBuildFile; fileRef = 595844670D6C2E6BB81B5126; };
 		97EDCFFD1346302EC0F5ABB2 = {isa = PBXBuildFile; fileRef = 4E6FA4EA3D0E7A41BAA961FA; };
 		548910587AC3041BA51B3575 = {isa = PBXBuildFile; fileRef = BDD1E820B5DF1F3128F2EC56; };
 		8911B45313C250E1010DE8C7 = {isa = PBXBuildFile; fileRef = 4071392D6424216C025B7676; };
+		304FA75DCFD09F9F5FCF1EE7 = {isa = PBXBuildFile; fileRef = 2FB8B45E7272E0B5BC9CDA94; };
 		FCC7EF7FD803162902DAD62D = {isa = PBXBuildFile; fileRef = 3C0AB5A3206C9D01C1EF07A7; };
 		36B05E384DC94234E45BE394 = {isa = PBXBuildFile; fileRef = CE200C8DC71690CE05FACC79; };
 		F63FDBCC2F371E9DE25CA0BA = {isa = PBXBuildFile; fileRef = 4543E4A31917F0E7695148F3; };
+		3B9BBCE153A1AF517B2920F8 = {isa = PBXBuildFile; fileRef = CC0F1C587900879B4236839A; };
 		11EEB4C6F0C855DA13124392 = {isa = PBXBuildFile; fileRef = 0C63419FEA9D92A882B2241C; };
 		6669615577729E50F7AF1B1A = {isa = PBXBuildFile; fileRef = 22AC9299F275F98BCA907AFC; };
 		F4659E52CE51AC8E52091D7D = {isa = PBXBuildFile; fileRef = BAEEBFE696199F44373971AE; };
 		6CB3022ECDE5151248637626 = {isa = PBXBuildFile; fileRef = B9ED8E48DCE21EB4C43B517A; };
 		762955CA5AA0FB9648D12DC8 = {isa = PBXBuildFile; fileRef = 2F7757257C169316D7225468; };
+		DEC3C0B7EA132844FB0A36F4 = {isa = PBXBuildFile; fileRef = 06CBAA5F157050BDAD1DAC17; };
+		CE4398E375A0921487735C6D = {isa = PBXBuildFile; fileRef = 148DD6EE81D0813D9864FAB0; };
 		80091952F4D6C09419D3E737 = {isa = PBXBuildFile; fileRef = 2125E0932BACA61D089AC6F5; };
+		BC445F7C7A3E4F97C5F331B7 = {isa = PBXBuildFile; fileRef = 1E78F74D93015A66ECA45743; };
 		0B0D91EC7C034AB27B9F93C0 = {isa = PBXBuildFile; fileRef = D580AFF6DA39D040B8BCA4D9; };
+		9AF5B14115B1CDAA41538156 = {isa = PBXBuildFile; fileRef = 164C1A86A03EC94FC1E2F47A; };
 		0EF04E41150586625BAE661D = {isa = PBXBuildFile; fileRef = D6C006856472EB08547B6AF5; };
 		4E5D8161E66B5A1ED429CD47 = {isa = PBXBuildFile; fileRef = 0E317FDC6546B45CFD1A0116; };
 		42B123550F0946E917EF3B84 = {isa = PBXBuildFile; fileRef = 81CC223949353E48C34E3C7E; };
 		276C418BF8701DDAF7C58534 = {isa = PBXBuildFile; fileRef = 2161F2BEEF040217979422B9; };
+		783A71458094440E8D4127F7 = {isa = PBXBuildFile; fileRef = FFF95E2FC41987C44E952EAD; };
+		8DE3AF6A64953AD88DE315F2 = {isa = PBXBuildFile; fileRef = 6FFDC6F9002A0767D88A325C; };
+		E3ECF50D2725B0767BD3214B = {isa = PBXBuildFile; fileRef = CCABED73E0684DBF0B973E86; };
+		23B1097BFE2523F658E614ED = {isa = PBXBuildFile; fileRef = 19394744102981ED7CB780F7; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B4C51A02A437B6BCAB1DD058 = {isa = PBXBuildFile; fileRef = 571CD3829D85311D5626CD79; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		423748177F73D3C6D119F5C3 = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = 3CF92D32E5C5A22CDC3CB9A1; remoteInfo = Brouwplanner; };
+		29818483B84B4DA477386676 = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595; proxyType = 1; remoteGlobalIDString = 84BA07F25CCD0B55B0A773A8; remoteInfo = BrouwplannerWidgets; };
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -58,6 +79,9 @@
 		FF92A997ACE6EC3C2B7D8FB0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkbookEngine.swift"; sourceTree = "<group>"; };
 		3A4710FAD3FD6FDF49423100 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel.swift"; sourceTree = "<group>"; };
 		D23A21584ABC57BEC27FECD9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BeerColor.swift"; sourceTree = "<group>"; };
+		6A2E99B7C8DCF05671176CE8 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistCatalog.swift"; sourceTree = "<group>"; };
+		87E15145342128ADE7E40589 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewDateRules.swift"; sourceTree = "<group>"; };
+		2BFE326508DADF33B321DE28 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewPredictiveProfile.swift"; sourceTree = "<group>"; };
 		09FA7DAA7CDEF3ED0339B8CB = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetText.swift"; sourceTree = "<group>"; };
 		C7A2528DE5DDDC62E7117995 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredient.swift"; sourceTree = "<group>"; };
 		6CC89804F59B9602E35C5765 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IngredientCatalog.swift"; sourceTree = "<group>"; };
@@ -68,19 +92,32 @@
 		1E7598BB490C15B2F060A178 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredientStore.swift"; sourceTree = "<group>"; };
 		B09BF78A379F644EF4EE7FBC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStore.swift"; sourceTree = "<group>"; };
 		CCABED73E0684DBF0B973E86 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SecureJSONFile.swift"; sourceTree = "<group>"; };
+		6FFDC6F9002A0767D88A325C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WidgetSnapshotStore.swift"; sourceTree = "<group>"; };
+		C598E88D72F515A6BF8CEF1E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewAdaptiveLayout.swift"; sourceTree = "<group>"; };
+		126962CF43A762DED4BFC14F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistView.swift"; sourceTree = "<group>"; };
+		27B7098C5CBB49CEEABEE21E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewComponents.swift"; sourceTree = "<group>"; };
+		903967CFF7CDA84FCF611943 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewPredictiveVisualsView.swift"; sourceTree = "<group>"; };
+		310DF0112DEA1F9126577456 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewProcessTimelineView.swift"; sourceTree = "<group>"; };
 		370945FAB552ECECA9261985 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewSheetView.swift"; sourceTree = "<group>"; };
+		170C7ED4A3907A85282328E7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewTheme.swift"; sourceTree = "<group>"; };
 		595844670D6C2E6BB81B5126 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CatalogView.swift"; sourceTree = "<group>"; };
 		4E6FA4EA3D0E7A41BAA961FA = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CellControls.swift"; sourceTree = "<group>"; };
 		BDD1E820B5DF1F3128F2EC56 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ContentView.swift"; sourceTree = "<group>"; };
 		4071392D6424216C025B7676 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredientEditorView.swift"; sourceTree = "<group>"; };
+		2FB8B45E7272E0B5BC9CDA94 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FermentationTrendView.swift"; sourceTree = "<group>"; };
 		3C0AB5A3206C9D01C1EF07A7 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HelpView.swift"; sourceTree = "<group>"; };
 		CE200C8DC71690CE05FACC79 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "KeyboardDoneToolbar.swift"; sourceTree = "<group>"; };
 		4543E4A31917F0E7695148F3 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProcessSections.swift"; sourceTree = "<group>"; };
+		CC0F1C587900879B4236839A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeEditorPhase.swift"; sourceTree = "<group>"; };
 		0C63419FEA9D92A882B2241C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeEditorView.swift"; sourceTree = "<group>"; };
 		22AC9299F275F98BCA907AFC = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeListView.swift"; sourceTree = "<group>"; };
 		BAEEBFE696199F44373971AE = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeSections.swift"; sourceTree = "<group>"; };
+		06CBAA5F157050BDAD1DAC17 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewChecklistTests.swift"; sourceTree = "<group>"; };
+		148DD6EE81D0813D9864FAB0 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrewPredictiveProfileTests.swift"; sourceTree = "<group>"; };
 		2125E0932BACA61D089AC6F5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CustomIngredientTests.swift"; sourceTree = "<group>"; };
+		1E78F74D93015A66ECA45743 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DesignSystemTests.swift"; sourceTree = "<group>"; };
 		D580AFF6DA39D040B8BCA4D9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FormulaParserTests.swift"; sourceTree = "<group>"; };
+		164C1A86A03EC94FC1E2F47A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PickerTests.swift"; sourceTree = "<group>"; };
 		D6C006856472EB08547B6AF5 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeStoreTests.swift"; sourceTree = "<group>"; };
 		0E317FDC6546B45CFD1A0116 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "StorageSecurityTests.swift"; sourceTree = "<group>"; };
 		81CC223949353E48C34E3C7E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "TestSupport.swift"; sourceTree = "<group>"; };
@@ -94,9 +131,13 @@
 		87FAE92849398C5B361976D6 = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = "verify_workbook.py"; sourceTree = "<group>"; };
 		B9ED8E48DCE21EB4C43B517A = {isa = PBXFileReference; lastKnownFileType = text.json; path = "workbook.json"; sourceTree = "<group>"; };
 		2F7757257C169316D7225468 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		FFF95E2FC41987C44E952EAD = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BrouwplannerWidgets.swift"; sourceTree = "<group>"; };
+		1C05CDD0A826AC4B9D5AD06C = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "Brouwplanner.entitlements"; sourceTree = "<group>"; };
+		B7E8531DBE5C4C116B8914D3 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info.plist"; sourceTree = "<group>"; };
 		3FD22BA0EA7FF1F51D87A021 = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "README.md"; sourceTree = "<group>"; };
 		571CD3829D85311D5626CD79 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Brouwplanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BE96C569CF148F6020319A8D = {isa = PBXFileReference; explicitFileType = wrapper.cocoa-touch-unit-test; includeInIndex = 0; path = BrouwplannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		19394744102981ED7CB780F7 = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = BrouwplannerWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,12 +146,15 @@
 		C0A08F0B2127DB9EFBF36B10 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
 			B4C51A02A437B6BCAB1DD058,
 		); runOnlyForDeploymentPostprocessing = 0; };
+		7C7EC41D155DB0380280E8E9 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
+		); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		956934E60556FDCE0710C957 = {isa = PBXGroup; children = (
 			56A1B566039BA486F2D6DC66,
 			092DEE1B9E766B1416E25C03,
+			E03FD3E766A40E8ED7758C74,
 			75FBBBA9798CC24E7D28C780,
 			3FD22BA0EA7FF1F51D87A021,
 			CC0F68FE2D81F9614883F277,
@@ -118,10 +162,12 @@
 		CC0F68FE2D81F9614883F277 = {isa = PBXGroup; children = (
 			571CD3829D85311D5626CD79,
 			BE96C569CF148F6020319A8D,
+			19394744102981ED7CB780F7,
 		); name = Products; sourceTree = "<group>"; };
 		56A1B566039BA486F2D6DC66 = {isa = PBXGroup; path = Brouwplanner; sourceTree = "<group>"; children = (
 			0B46867172D6D02F04ADCB39,
 			2F7757257C169316D7225468,
+			1C05CDD0A826AC4B9D5AD06C,
 			F526AAAD9C2FEBCC950ED535,
 			96A524F404E6B5A67BDD5364,
 			0C289804BCCAA60E950275B5,
@@ -131,6 +177,9 @@
 		F526AAAD9C2FEBCC950ED535 = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (
 			3A4710FAD3FD6FDF49423100,
 			D23A21584ABC57BEC27FECD9,
+			6A2E99B7C8DCF05671176CE8,
+			87E15145342128ADE7E40589,
+			2BFE326508DADF33B321DE28,
 			09FA7DAA7CDEF3ED0339B8CB,
 			C7A2528DE5DDDC62E7117995,
 			6CC89804F59B9602E35C5765,
@@ -149,14 +198,22 @@
 			B9ED8E48DCE21EB4C43B517A,
 		); };
 		9D627FDA59C3F7CC6A0AC4FA = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (
+			C598E88D72F515A6BF8CEF1E,
+			126962CF43A762DED4BFC14F,
+			27B7098C5CBB49CEEABEE21E,
+			903967CFF7CDA84FCF611943,
+			310DF0112DEA1F9126577456,
 			370945FAB552ECECA9261985,
+			170C7ED4A3907A85282328E7,
 			595844670D6C2E6BB81B5126,
 			4E6FA4EA3D0E7A41BAA961FA,
 			BDD1E820B5DF1F3128F2EC56,
 			4071392D6424216C025B7676,
+			2FB8B45E7272E0B5BC9CDA94,
 			3C0AB5A3206C9D01C1EF07A7,
 			CE200C8DC71690CE05FACC79,
 			4543E4A31917F0E7695148F3,
+			CC0F1C587900879B4236839A,
 			0C63419FEA9D92A882B2241C,
 			22AC9299F275F98BCA907AFC,
 			BAEEBFE696199F44373971AE,
@@ -165,14 +222,23 @@
 			1E7598BB490C15B2F060A178,
 			B09BF78A379F644EF4EE7FBC,
 			CCABED73E0684DBF0B973E86,
+			6FFDC6F9002A0767D88A325C,
 		); };
 		092DEE1B9E766B1416E25C03 = {isa = PBXGroup; path = BrouwplannerTests; sourceTree = "<group>"; children = (
+			06CBAA5F157050BDAD1DAC17,
+			148DD6EE81D0813D9864FAB0,
 			2125E0932BACA61D089AC6F5,
+			1E78F74D93015A66ECA45743,
 			D580AFF6DA39D040B8BCA4D9,
+			164C1A86A03EC94FC1E2F47A,
 			D6C006856472EB08547B6AF5,
 			0E317FDC6546B45CFD1A0116,
 			81CC223949353E48C34E3C7E,
 			2161F2BEEF040217979422B9,
+		); };
+		E03FD3E766A40E8ED7758C74 = {isa = PBXGroup; path = BrouwplannerWidgets; sourceTree = "<group>"; children = (
+			FFF95E2FC41987C44E952EAD,
+			B7E8531DBE5C4C116B8914D3,
 		); };
 		75FBBBA9798CC24E7D28C780 = {isa = PBXGroup; path = Tools; sourceTree = "<group>"; children = (
 			0FBFE975469992B665D863B9,
@@ -190,7 +256,9 @@
 			6F2AC85242E106CDBA05FA27,
 			1C0BD0E8D32FBBB7D9A267A4,
 			F78B3D85826E089D77514644,
+			2874325770F8CF6439CD28EB,
 		); buildRules = (); dependencies = (
+			DBEBCC19791E916B7B9D10A7,
 		); name = Brouwplanner; productName = Brouwplanner; productReference = 571CD3829D85311D5626CD79; productType = "com.apple.product-type.application"; };
 		956A38893B0ADC988E591F95 = {isa = PBXNativeTarget; buildConfigurationList = DD5E963B9723E1BE133CBFC9; buildPhases = (
 			846A64CD9838DB7DA8B7EDB2,
@@ -199,10 +267,15 @@
 		); buildRules = (); dependencies = (
 			8CFBA420312FFF96387C788A,
 		); name = BrouwplannerTests; productName = BrouwplannerTests; productReference = BE96C569CF148F6020319A8D; productType = "com.apple.product-type.bundle.unit-test"; };
+		84BA07F25CCD0B55B0A773A8 = {isa = PBXNativeTarget; buildConfigurationList = BD03522DF242C67D33AD61E1; buildPhases = (
+			61405BB3A23B91A6C2578EA2,
+			7C7EC41D155DB0380280E8E9,
+			E9043A46DEFA68414A758224,
+		); buildRules = (); dependencies = (); name = BrouwplannerWidgets; productName = BrouwplannerWidgets; productReference = 19394744102981ED7CB780F7; productType = "com.apple.product-type.app-extension"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		46F86FAA6BBF9AC94A7E4595 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { 956A38893B0ADC988E591F95 = { TestTargetID = 3CF92D32E5C5A22CDC3CB9A1; }; }; }; buildConfigurationList = E748BDC574E0A41FEE5F8131; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; hasScannedForEncodings = 0; knownRegions = (nl, Base, en, ); mainGroup = 956934E60556FDCE0710C957; productRefGroup = CC0F68FE2D81F9614883F277; projectDirPath = ""; projectRoot = ""; targets = (3CF92D32E5C5A22CDC3CB9A1, 956A38893B0ADC988E591F95, ); };
+		46F86FAA6BBF9AC94A7E4595 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { 956A38893B0ADC988E591F95 = { TestTargetID = 3CF92D32E5C5A22CDC3CB9A1; }; }; }; buildConfigurationList = E748BDC574E0A41FEE5F8131; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; hasScannedForEncodings = 0; knownRegions = (nl, Base, en, ); mainGroup = 956934E60556FDCE0710C957; productRefGroup = CC0F68FE2D81F9614883F277; projectDirPath = ""; projectRoot = ""; targets = (3CF92D32E5C5A22CDC3CB9A1, 84BA07F25CCD0B55B0A773A8, 956A38893B0ADC988E591F95, ); };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -212,7 +285,15 @@
 		); runOnlyForDeploymentPostprocessing = 0; };
 		80D7317E9D761700D55FDA7E = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
 		); runOnlyForDeploymentPostprocessing = 0; };
+		E9043A46DEFA68414A758224 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+		); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2874325770F8CF6439CD28EB = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (
+			23B1097BFE2523F658E614ED,
+		); name = "Embed Foundation Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		6F2AC85242E106CDBA05FA27 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
@@ -223,6 +304,9 @@
 			126D277C39058E67617D6E95,
 			9209F381D55F69DC67D19B1E,
 			C60FF2B7C7A29801944E059D,
+			BF8E40FEE6AF26EE9A1686F7,
+			B6CDC7AA45BEACF76EA3BF6B,
+			AAC1804191B1770FE4AFA7FD,
 			FC8F1ACF892AEB84445AFD70,
 			5A5D1B557FB469A33CB100DB,
 			A14C93EEB14493776551AD9A,
@@ -233,30 +317,49 @@
 			A02F2E1ADAB51FADD6B9BA64,
 			AB3468B2186C715D4967F5A8,
 			5B68CFC642C7A47E60BE4F67,
+			968C338807A3F94678CDC2D3,
+			EA6308A516405C292A8A7C71,
+			0EFB3D092EDC4BA424EF2568,
+			01395B2FFA387DB465C81CA6,
+			8D76F26C463827252BBEB729,
+			355251F31CC1A75A76DEA3ED,
 			7B35994AE5DC133BEC6C4CA1,
+			6D82EA3DA519A26C740C67DF,
 			6408DE9F0B7A2B7FC0A80FC6,
 			97EDCFFD1346302EC0F5ABB2,
 			548910587AC3041BA51B3575,
 			8911B45313C250E1010DE8C7,
+			304FA75DCFD09F9F5FCF1EE7,
 			FCC7EF7FD803162902DAD62D,
 			36B05E384DC94234E45BE394,
 			F63FDBCC2F371E9DE25CA0BA,
+			3B9BBCE153A1AF517B2920F8,
 			11EEB4C6F0C855DA13124392,
 			6669615577729E50F7AF1B1A,
 			F4659E52CE51AC8E52091D7D,
 		); runOnlyForDeploymentPostprocessing = 0; };
 		846A64CD9838DB7DA8B7EDB2 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			DEC3C0B7EA132844FB0A36F4,
+			CE4398E375A0921487735C6D,
 			80091952F4D6C09419D3E737,
+			BC445F7C7A3E4F97C5F331B7,
 			0B0D91EC7C034AB27B9F93C0,
+			9AF5B14115B1CDAA41538156,
 			0EF04E41150586625BAE661D,
 			4E5D8161E66B5A1ED429CD47,
 			42B123550F0946E917EF3B84,
 			276C418BF8701DDAF7C58534,
 		); runOnlyForDeploymentPostprocessing = 0; };
+		61405BB3A23B91A6C2578EA2 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			783A71458094440E8D4127F7,
+			8DE3AF6A64953AD88DE315F2,
+			E3ECF50D2725B0767BD3214B,
+		); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
 		8CFBA420312FFF96387C788A = {isa = PBXTargetDependency; target = 3CF92D32E5C5A22CDC3CB9A1; targetProxy = 423748177F73D3C6D119F5C3; };
+		DBEBCC19791E916B7B9D10A7 = {isa = PBXTargetDependency; target = 84BA07F25CCD0B55B0A773A8; targetProxy = 29818483B84B4DA477386676; };
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -283,12 +386,16 @@
 			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 			ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 			CODE_SIGN_STYLE = Automatic;
+			CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements";
+			INFOPLIST_KEY_CFBundleURLTypes = "({ CFBundleURLSchemes = (brouwplanner); })";
 			CURRENT_PROJECT_VERSION = 1;
 			GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UIRequiresFullScreen = NO;
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 			MARKETING_VERSION = 1.0;
 			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner;
@@ -304,12 +411,16 @@
 			ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 			ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 			CODE_SIGN_STYLE = Automatic;
+			CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements";
+			INFOPLIST_KEY_CFBundleURLTypes = "({ CFBundleURLSchemes = (brouwplanner); })";
 			CURRENT_PROJECT_VERSION = 1;
 			GENERATE_INFOPLIST_FILE = YES;
 			INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 			INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 			INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			INFOPLIST_KEY_UIRequiresFullScreen = NO;
 			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 			MARKETING_VERSION = 1.0;
 			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner;
@@ -344,6 +455,38 @@
 			SWIFT_VERSION = 5.0;
 			TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Brouwplanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Brouwplanner";
 		}; name = Release; };
+		1BA2176918CF1874648C7926 = {isa = XCBuildConfiguration; buildSettings = {
+			CODE_SIGN_STYLE = Automatic;
+			CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements";
+			CURRENT_PROJECT_VERSION = 1;
+			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_FILE = "BrouwplannerWidgets/Info.plist";
+			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner.widgets;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SKIP_INSTALL = YES;
+			SWIFT_EMIT_LOC_STRINGS = YES;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+			SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			SWIFT_OPTIMIZATION_LEVEL = -Onone;
+		}; name = Debug; };
+		38FD0C8BA362EE1C55692338 = {isa = XCBuildConfiguration; buildSettings = {
+			CODE_SIGN_STYLE = Automatic;
+			CODE_SIGN_ENTITLEMENTS = "Brouwplanner/Brouwplanner.entitlements";
+			CURRENT_PROJECT_VERSION = 1;
+			GENERATE_INFOPLIST_FILE = YES;
+			INFOPLIST_FILE = "BrouwplannerWidgets/Info.plist";
+			LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+			PRODUCT_BUNDLE_IDENTIFIER = nl.sepper337.brouwplanner.widgets;
+			PRODUCT_NAME = "$(TARGET_NAME)";
+			SKIP_INSTALL = YES;
+			SWIFT_EMIT_LOC_STRINGS = YES;
+			TARGETED_DEVICE_FAMILY = "1,2";
+			SWIFT_COMPILATION_MODE = wholemodule;
+			SWIFT_OPTIMIZATION_LEVEL = -O;
+			VALIDATE_PRODUCT = YES;
+		}; name = Release; };
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -358,6 +501,10 @@
 		DD5E963B9723E1BE133CBFC9 = {isa = XCConfigurationList; buildConfigurations = (
 			7BB10A25BF6101D717352BAF,
 			B081F0D52B2C2B27B69E611D,
+		); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		BD03522DF242C67D33AD61E1 = {isa = XCConfigurationList; buildConfigurations = (
+			1BA2176918CF1874648C7926,
+			38FD0C8BA362EE1C55692338,
 		); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 /* End XCConfigurationList section */
 	};

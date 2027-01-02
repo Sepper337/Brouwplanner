@@ -299,7 +299,7 @@ class Page:
     def finish(self):
         if not self.cover:
             self.line(LEFT, 43, PAGE_WIDTH - RIGHT, 43, BORDER, 0.6)
-            self.text(LEFT, 28, "Brouwplanner  •  iOS 17+", 7, "F1", MUTED)
+            self.text(LEFT, 28, "Brouwplanner  •  iOS/iPadOS 17+", 7, "F1", MUTED)
             self.text_right(PAGE_WIDTH - RIGHT, 28, f"Pagina {self.number}", 7, "F1", MUTED)
 
 
@@ -346,7 +346,7 @@ class Renderer:
             y -= 30
         page.rect(LEFT, 196, CONTENT_WIDTH, 82, AMBER_LIGHT)
         page.rect(LEFT, 196, 4, 82, AMBER)
-        quote = wrap_segments(parse_inline("De kern werkt zonder internet. Je recepten en eigen ingrediënten blijven lokaal op je iPhone."), CONTENT_WIDTH - 28, 10)
+        quote = wrap_segments(parse_inline("De kern werkt zonder internet. Je recepten en eigen ingrediënten blijven lokaal op je iPhone of iPad."), CONTENT_WIDTH - 28, 10)
         y = 252
         for tokens in quote:
             page.rich_line(LEFT + 16, y, tokens, 10, TEXT)
