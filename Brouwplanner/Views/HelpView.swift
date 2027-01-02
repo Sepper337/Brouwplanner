@@ -289,7 +289,7 @@ struct UnitConvertersView: View {
             Text(title)
                 .foregroundStyle(BrewTheme.text)
             TextField(title, text: text)
-                .keyboardType(.decimalPad)
+                .keyboardType(.numbersAndPunctuation)
                 .multilineTextAlignment(.trailing)
                 .textInputAutocapitalization(.never)
                 .frame(minWidth: 80, maxWidth: 160)

@@ -162,7 +162,7 @@ struct CustomIngredientEditorView: View {
         } else {
             LabeledContent(label(for: key)) {
                 TextField(key.placeholder, text: valueBinding(for: key))
-                    .keyboardType(key.isNumeric ? .decimalPad : .default)
+                    .keyboardType(key.isNumeric ? .numbersAndPunctuation : .default)
                     .multilineTextAlignment(.trailing)
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(key.isNumeric ? .never : .sentences)

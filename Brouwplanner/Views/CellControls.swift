@@ -39,7 +39,7 @@ struct CellNumberField: View {
     var body: some View {
         LabeledContent(title) {
             TextField(title, text: model.numberBinding(forKey: key))
-                .keyboardType(.decimalPad)
+                .keyboardType(.numbersAndPunctuation)
                 .multilineTextAlignment(.trailing)
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)

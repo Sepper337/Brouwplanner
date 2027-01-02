@@ -33,7 +33,7 @@ struct GeneralSection: View {
                 LabeledContent("Extractefficiëntie") {
                     HStack {
                         TextField("Extractefficiëntie", text: model.percentageBinding(forKey: CellKey.planner("G2")))
-                            .keyboardType(.decimalPad)
+                            .keyboardType(.numbersAndPunctuation)
                             .multilineTextAlignment(.trailing)
                             .textInputAutocapitalization(.never)
                             .frame(minWidth: 90)

@@ -146,6 +146,59 @@ final class AppModelTests: XCTestCase {
         XCTAssertFalse(model.engine.value(forKey: CellKey.planner("B8")).isError)
     }
 
+    func testNumericBindingsAcceptBothDecimalSeparators() throws {
+        let store = TestSupport.temporaryStore()
+        let ingredientStore = TestSupport.temporaryIngredientStore()
+        defer {
+            try? FileManager.default.removeItem(at: store.fileURL.deletingLastPathComponent())
+            try? FileManager.default.removeItem(at: ingredientStore.fileURL.deletingLastPathComponent())
+        }
+        let model = AppModel(store: store, engine: try TestSupport.makeEngine(), ingredientStore: ingredientStore)
+        model.createRecipe()
+        let numberKey = CellKey.planner("C36")
+        let percentageKey = CellKey.planner("G2")
+        let flexibleKey = CellKey.planner("E36")
+        let numberBinding = model.numberBinding(forKey: numberKey)
+        let percentageBinding = model.percentageBinding(forKey: percentageKey)
+        let flexibleBinding = model.flexibleBinding(forKey: flexibleKey)
+
+        for separator in [".", ","] {
+            numberBinding.wrappedValue = "12"
+            numberBinding.wrappedValue = "12\(separator)"
+            XCTAssertEqual(numberBinding.wrappedValue, "12\(separator)")
+            numberBinding.wrappedValue = "12\(separator)5"
+            XCTAssertEqual(numberBinding.wrappedValue, "12\(separator)5")
+            XCTAssertEqual(model.engine.double(forKey: numberKey), 12.5)
+            XCTAssertNil(model.validationMessage)
+
+            percentageBinding.wrappedValue = "75"
+            percentageBinding.wrappedValue = "75\(separator)"
+            XCTAssertEqual(percentageBinding.wrappedValue, "75\(separator)")
+            percentageBinding.wrappedValue = "75\(separator)5"
+            XCTAssertEqual(percentageBinding.wrappedValue, "75\(separator)5")
+            XCTAssertEqual(model.engine.double(forKey: percentageKey), 0.755, accuracy: 0.000001)
+            XCTAssertNil(model.validationMessage)
+
+            flexibleBinding.wrappedValue = "60"
+            flexibleBinding.wrappedValue = "60\(separator)"
+            XCTAssertEqual(flexibleBinding.wrappedValue, "60\(separator)")
+            flexibleBinding.wrappedValue = "60\(separator)5"
+            XCTAssertEqual(flexibleBinding.wrappedValue, "60\(separator)5")
+            XCTAssertEqual(model.engine.double(forKey: flexibleKey), 60.5)
+        }
+
+        numberBinding.wrappedValue = ",5"
+        XCTAssertEqual(numberBinding.wrappedValue, ",5")
+        XCTAssertEqual(model.engine.double(forKey: numberKey), 0.5)
+        XCTAssertFalse(model.engine.value(forKey: CellKey.planner("F36")).isError)
+        flexibleBinding.wrappedValue = "FWH"
+        XCTAssertEqual(flexibleBinding.wrappedValue, "FWH")
+        model.resetCell(numberKey)
+        XCTAssertEqual(numberBinding.wrappedValue, model.engine.displayString(forKey: numberKey))
+        XCTAssertFalse(DecimalInput.isIncomplete("1,,"))
+        XCTAssertFalse(DecimalInput.isIncomplete("1,2,"))
+    }
+
     func testFermentationMeasurementValidationPersistenceAndDuplicate() throws {
         let store = TestSupport.temporaryStore()
         let ingredientStore = TestSupport.temporaryIngredientStore()

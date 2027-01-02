@@ -1,5 +1,51 @@
 import SwiftUI
 
+enum DecimalInput {
+    static func normalized(_ text: String) -> String {
+        text.trimmingCharacters(in: .whitespacesAndNewlines)
+            .replacingOccurrences(of: ",", with: ".")
+    }
+
+    static func number(_ text: String) -> Double? {
+        var value = normalized(text)
+        guard value.contains(where: { $0.isNumber }) else {
+            return nil
+        }
+        if value.hasPrefix("-.") {
+            value = "-0" + String(value.dropFirst())
+        } else if value.hasPrefix("+.") {
+            value = "+0" + String(value.dropFirst())
+        } else if value.hasPrefix(".") {
+            value = "0" + value
+        }
+        if value.hasSuffix(".") {
+            value += "0"
+        }
+        guard let number = Double(value), number.isFinite else {
+            return nil
+        }
+        return number
+    }
+
+    static func isIncomplete(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed == "-" || trimmed == "+" {
+            return true
+        }
+        guard let last = trimmed.last, last == "." || last == "," else {
+            return false
+        }
+        let prefix = String(trimmed.dropLast())
+        if prefix.isEmpty || prefix == "-" || prefix == "+" {
+            return true
+        }
+        guard !prefix.contains(".") && !prefix.contains(",") else {
+            return false
+        }
+        return number(prefix) != nil
+    }
+}
+
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case recipes
     case recipe
@@ -65,6 +111,7 @@ final class AppModel: ObservableObject {
     private let widgetSnapshotStore: WidgetSnapshotStore?
     private var canModifyRecipes = false
     private var canModifyIngredients = false
+    private var decimalDrafts: [String: String] = [:]
 
     var maltOptions: [PickerOption] {
         ingredientOptions(for: .malt)
@@ -179,6 +226,7 @@ final class AppModel: ObservableObject {
 
     func selectRecipe(_ id: Recipe.ID, showEditor: Bool = true) {
         let recipe = recipes.first { $0.id == id }
+        decimalDrafts.removeAll()
         engine.reset(with: recipe?.cells ?? [:])
         selectedRecipeID = id
         validationMessage = nil
@@ -218,6 +266,7 @@ final class AppModel: ObservableObject {
         recipes.removeAll { $0.id == id }
         if selectedRecipeID == id {
             selectedRecipeID = recipes.first?.id
+            decimalDrafts.removeAll()
             engine.reset(with: selectedRecipe?.cells ?? [:])
         }
         persist()
@@ -430,6 +479,10 @@ final class AppModel: ObservableObject {
         updateCells([(key, value)])
     }
 
+    private func updateDecimalCell(_ key: String, _ value: StoredValue?, text: String) {
+        updateCells([(key, value)], draftKey: key, draftText: text)
+    }
+
     func resetCell(_ key: String) {
         if isCustomIngredientProperty(key), let nameKey = ingredientNameKey(forPropertyKey: key) {
             selectIngredient(named: engine.value(forKey: nameKey).textValue, forKey: nameKey)
@@ -456,21 +509,25 @@ final class AppModel: ObservableObject {
 
     func numberBinding(forKey key: String) -> Binding<String> {
         Binding(
-            get: { self.engine.displayString(forKey: key) },
+            get: { self.decimalDrafts[key] ?? self.engine.displayString(forKey: key) },
             set: { text in
                 let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if trimmed.isEmpty {
                     self.validationMessage = nil
-                    self.updateCell(key, .empty)
+                    self.updateDecimalCell(key, .empty, text: text)
                     return
                 }
-                let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                if let number = Double(normalized), number.isFinite {
+                if DecimalInput.isIncomplete(trimmed) {
                     self.validationMessage = nil
-                    self.updateCell(key, .number(number))
+                    self.updateDecimalCell(key, .string(text), text: text)
+                    return
+                }
+                if let number = DecimalInput.number(trimmed) {
+                    self.validationMessage = nil
+                    self.updateDecimalCell(key, .number(number), text: text)
                 } else {
                     self.validationMessage = "Voer een geldig getal in voor \(key)."
-                    self.updateCell(key, .string(text))
+                    self.updateDecimalCell(key, .string(text), text: text)
                 }
             }
         )
@@ -478,18 +535,21 @@ final class AppModel: ObservableObject {
 
     func flexibleBinding(forKey key: String) -> Binding<String> {
         Binding(
-            get: { self.engine.displayString(forKey: key) },
+            get: { self.decimalDrafts[key] ?? self.engine.displayString(forKey: key) },
             set: { text in
                 let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if trimmed.isEmpty {
-                    self.updateCell(key, .empty)
+                    self.updateDecimalCell(key, .empty, text: text)
                     return
                 }
-                let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                if let number = Double(normalized), number.isFinite {
-                    self.updateCell(key, .number(number))
+                if DecimalInput.isIncomplete(trimmed) {
+                    self.updateDecimalCell(key, .string(text), text: text)
+                    return
+                }
+                if let number = DecimalInput.number(trimmed) {
+                    self.updateDecimalCell(key, .number(number), text: text)
                 } else {
-                    self.updateCell(key, .string(text))
+                    self.updateDecimalCell(key, .string(text), text: text)
                 }
             }
         )
@@ -498,24 +558,35 @@ final class AppModel: ObservableObject {
     func percentageBinding(forKey key: String) -> Binding<String> {
         Binding(
             get: {
+                if let draft = self.decimalDrafts[key] {
+                    return draft
+                }
+                let displayed = self.engine.displayString(forKey: key)
+                if DecimalInput.isIncomplete(displayed) {
+                    return displayed
+                }
                 guard let number = self.engine.double(forKey: key) else {
-                    return self.engine.displayString(forKey: key)
+                    return displayed
                 }
                 return ExcelValue.formatNumber(number * 100)
             },
             set: { text in
                 let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                 if trimmed.isEmpty {
-                    self.updateCell(key, .empty)
+                    self.updateDecimalCell(key, .empty, text: text)
                     return
                 }
-                let normalized = trimmed.replacingOccurrences(of: ",", with: ".")
-                guard let number = Double(normalized), number.isFinite else {
+                if DecimalInput.isIncomplete(trimmed) {
+                    self.validationMessage = nil
+                    self.updateDecimalCell(key, .string(text), text: text)
+                    return
+                }
+                guard let number = DecimalInput.number(trimmed) else {
                     self.validationMessage = "Voer een geldig percentage in voor \(key)."
                     return
                 }
                 self.validationMessage = nil
-                self.updateCell(key, .number(number / 100))
+                self.updateDecimalCell(key, .number(number / 100), text: text)
             }
         )
     }
@@ -749,7 +820,11 @@ final class AppModel: ObservableObject {
         return true
     }
 
-    private func updateCells(_ updates: [(String, StoredValue?)]) {
+    private func updateCells(
+        _ updates: [(String, StoredValue?)],
+        draftKey: String? = nil,
+        draftText: String? = nil
+    ) {
         guard requireRecipeMutation() else {
             return
         }
@@ -762,6 +837,12 @@ final class AppModel: ObservableObject {
         }
         for (key, value) in updates {
             updatedRecipes[index].set(value, forKey: key)
+            if key != draftKey {
+                decimalDrafts.removeValue(forKey: key)
+            }
+        }
+        if let draftKey, let draftText {
+            decimalDrafts[draftKey] = draftText
         }
         engine.reset(with: updatedRecipes[index].cells)
         recipes = updatedRecipes

@@ -59,7 +59,7 @@ struct AdditivesSection: View {
                         CellNumberField("Hoeveelheid", key: CellKey.planner("J\(row)"), model: model)
                         LabeledContent("Na aantal minuten") {
                             TextField("minuten", text: model.flexibleBinding(forKey: CellKey.planner("L\(row)")))
-                                .keyboardType(.decimalPad)
+                                .keyboardType(.numbersAndPunctuation)
                                 .multilineTextAlignment(.trailing)
                                 .textInputAutocapitalization(.never)
                         }
@@ -167,11 +167,11 @@ struct FermentationLogSection: View {
             BrewFormGrid(minimumColumnWidth: 260, maximumColumnCount: 3) {
                 DatePicker("Meetdatum", selection: $measurementDate, displayedComponents: .date)
                 TextField("SG (bijvoorbeeld 1.020)", text: $sgText)
-                    .keyboardType(.decimalPad)
+                    .keyboardType(.numbersAndPunctuation)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 TextField("Temperatuur in °C (optioneel)", text: $temperatureText)
-                    .keyboardType(.decimalPad)
+                    .keyboardType(.numbersAndPunctuation)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
